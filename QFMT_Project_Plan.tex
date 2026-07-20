@@ -1,0 +1,968 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.82in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+
+\definecolor{QFMTNavy}{HTML}{132238}
+\definecolor{QFMTBlue}{HTML}{245C8A}
+\definecolor{QFMTCyan}{HTML}{2A9D8F}
+\definecolor{QFMTGold}{HTML}{E9A23B}
+\definecolor{QFMTInk}{HTML}{202A35}
+\definecolor{QFMTGray}{HTML}{667085}
+\definecolor{QFMTLight}{HTML}{F2F6F9}
+\definecolor{QFMTRed}{HTML}{A63A50}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=QFMTBlue,
+  citecolor=QFMTCyan,
+  urlcolor=QFMTBlue,
+  pdftitle={Quantum Fourier--Mukai Transform Research Program},
+  pdfauthor={Sean Mahdavian},
+  pdfsubject={Overarching research plan and proof-carrying toolchain},
+  pdfkeywords={Fourier--Mukai, TQFT, condensed mathematics, Lean, anyons, formal verification}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{QFMTGray}{QFMT Research Program}}
+\rhead{\textcolor{QFMTGray}{Private Working Plan v0.1}}
+\cfoot{\textcolor{QFMTGray}{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{QFMTNavy}}
+  {\thesection}{0.65em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{QFMTBlue}}
+  {\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{QFMTCyan}}
+  {\thesubsubsection}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[itemize]{leftmargin=1.35em,itemsep=0.25em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=0.25em,topsep=0.25em}
+\renewcommand{\arraystretch}{1.2}
+
+\newcommand{\term}[1]{\textbf{\textcolor{QFMTBlue}{#1}}}
+\newcommand{\status}[1]{\textsc{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\FM}{Fourier--Mukai}
+\newcommand{\QFMT}{QFMT}
+\newcommand{\CondAb}{\mathrm{CondensedAb}}
+\newcommand{\Defect}{\mathrm{Defect}_{\mathrm{top}}}
+\newcommand{\Kern}{\mathrm{Kern}^{\mathrm{adm}}_{\mathrm{FM}}}
+
+\newenvironment{projectbox}[1]
+{%
+  \begin{center}
+  \begin{minipage}{0.94\textwidth}
+  \color{QFMTInk}
+  \noindent\textbf{\textcolor{QFMTCyan}{#1}}\par
+  \vspace{0.25em}\hrule\vspace{0.45em}
+}
+{%
+  \vspace{0.35em}\hrule
+  \end{minipage}
+  \end{center}
+}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \pagecolor{QFMTNavy}
+  \color{white}
+  \vspace*{1.0cm}
+
+  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.1}
+
+  \vspace{1.3cm}
+  {\Huge\bfseries Quantum Fourier--Mukai\\[0.18em] Transform Research Program\par}
+
+  \vspace{0.65cm}
+  {\LARGE\color{white!82}
+  A Proof-Carrying Roadmap from Derived Kernels\\
+  to Topological Quantum Operations\par}
+
+  \vspace{1.15cm}
+  \noindent\textcolor{QFMTCyan}{\rule{\textwidth}{2pt}}
+
+  \vspace{0.65cm}
+  {\large\itshape
+  Build, formalize, compile, and experimentally test finite shadows of
+  Fourier--Mukai equivalences as topological defects or logical quantum
+  processes---then extend the construction toward derived, condensed, and
+  homological-mirror-symmetric settings.\par}
+
+  \vfill
+  \begin{tabular}{@{}ll@{}}
+    \textbf{Program lead:} & Sean Mahdavian \\
+    \textbf{Prepared:} & July 19, 2026 \\
+    \textbf{Status:} & Foundational program design; no physical QFMT claimed \\
+    \textbf{Primary formal language:} & Lean 4 / Mathlib \\
+    \textbf{Initial physical target:} & Finite topological codes and defects
+  \end{tabular}
+
+  \vspace{0.8cm}
+  {\small\color{white!65}
+  Synthesized from the existing Liquid-TQFT and applied-experiments
+  repositories, the supplied sheaf-theoretic materials, and primary research
+  literature. Research and drafting were assisted by OpenAI Codex; formal
+  proofs remain subject to Lean kernel checking and semantic review.}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\nopagecolor
+
+\tableofcontents
+\newpage
+
+\section{Executive Decision}
+
+There is a serious research program here, but its first scientific claim must
+be narrower than ``build a D-brane computer.'' The recommended program is:
+
+\begin{projectbox}{Program thesis}
+Construct a proof-carrying pipeline that takes an admissible
+Fourier--Mukai kernel, realizes a finite and physically meaningful shadow as
+an invertible topological defect or logical quantum process, compiles that
+process to a checkable diagram and circuit, and validates it using explicit
+operational observables.
+\end{projectbox}
+
+The categorical approach is central. Condensed mathematics is an enabling
+analytic and homological layer, especially for continuous or
+infinite-dimensional systems, but it should not be the first hardware-facing
+layer. The near-term project should begin with a finite model in which every
+map can be typed, computed, verified, and measured.
+
+The strongest distinctive contribution would not be another analogy between
+mirror symmetry and quantum computing. It would be an explicit, compositional,
+machine-checked bridge:
+
+\[
+\begin{aligned}
+\text{geometric kernel}
+&\longrightarrow \text{categorical transform}
+\longrightarrow \text{finite physical realization} \\
+&\longrightarrow \text{defect/diagram}
+\longrightarrow \text{circuit and data}.
+\end{aligned}
+\]
+
+\section{The Mathematical and Physical Contract}
+
+Let $X$ and $Y$ be suitable spaces or varieties and let
+$K\in D^b\!\operatorname{Coh}(X\times Y)$ be a kernel. The associated
+Fourier--Mukai functor is
+
+\begin{equation}
+\Phi_K(\mathcal F)
+=
+Rp_{Y*}\!\left(Lp_X^*\mathcal F\otimes^L K\right).
+\label{eq:fm}
+\end{equation}
+
+Equation~\eqref{eq:fm} is a functor between derived categories. It is not, by
+itself, a quantum gate. A genuine \QFMT{} instance must also supply finite
+encodings and a physical process satisfying a correctness relation of the
+form
+
+\begin{equation}
+U_K\circ \operatorname{Enc}_X
+\simeq
+\operatorname{Enc}_Y\circ \Phi_K
+\label{eq:commuting}
+\end{equation}
+
+on a precisely selected subcategory, quotient, or invariant. Depending on the
+operational setting, $U_K$ must be:
+
+\begin{itemize}
+  \item unitary for a closed-system gate;
+  \item an isometry when input and output code spaces have different sizes; or
+  \item a completely positive trace-preserving channel for an open,
+        adaptive, or measurement-based process.
+\end{itemize}
+
+The equation must be exact or carry a quantitative approximation bound. In
+particular, derived pushforward is not to be called a partial trace, and sheaf
+gluing is not to be called wavefunction collapse, unless a realization theorem
+derives that interpretation.
+
+\subsection{The higher-categorical target}
+
+The long-term theorem target is a realization functor
+
+\begin{equation}
+\mathcal R:\Kern\longrightarrow\Defect
+\end{equation}
+
+that preserves composition and identities:
+
+\begin{equation}
+\mathcal R(K_2\star K_1)
+\simeq
+\mathcal R(K_2)\boxtimes\mathcal R(K_1).
+\label{eq:realization}
+\end{equation}
+
+Fourier--Mukai kernels compose by convolution; topological walls compose by
+fusion. Kitaev and Kong give a concrete physical--categorical dictionary in
+which phases arise from unitary tensor categories, boundaries from module
+categories, and transparent domain walls from Morita equivalences
+\cite{kitaevkong}. Equation~\eqref{eq:realization} is therefore the natural
+bridge to attempt, not an ornamental categorical reformulation.
+
+\section{Evidence Base and Starting Assets}
+
+\subsection{Existing formal infrastructure}
+
+The \emph{Liquid-TQFT-lean-CMCM} repository is the strongest current
+foundation \cite{liquidrepo}. Its reusable contributions include:
+
+\begin{itemize}
+  \item an abstract braided-monoidal TQFT interface and transfer theorem;
+  \item a symmetric monoidal structure on $\CondAb$ using Mathlib sheaf
+        localization infrastructure;
+  \item a faithful and left-exact embedding from seminormed groups into
+        condensed abelian groups, together with explicit negative results;
+  \item algebraic Frobenius presentations with lawful monoidal and symmetric
+        quotients;
+  \item finite diagonal torus/genus evaluations; and
+  \item ribbon-category identities for quantum trace, dimension, and
+        $S$-pairing.
+\end{itemize}
+
+Its limits are equally important. It does not yet formalize a geometric
+bordism category, a universal Frobenius classification theorem, a modular
+tensor category, a conventional finite-group/cocycle Dijkgraaf--Witten state
+sum, a Fukaya category, Fourier--Mukai kernels, or an anyonic encoding. Its
+tensor on $\CondAb$ is the ambient sheaf tensor rather than the liquid tensor,
+and tensor exactness is not established by the present code.
+
+\subsection{Existing experimental infrastructure}
+
+The \emph{Applied-Experiments-of-CMCM} repository supplies a valuable
+experimental prototype \cite{appliedrepo}:
+
+\begin{itemize}
+  \item PyZX-checked baseline/optimized circuit pairs;
+  \item QASM emission and interleaved IBM hardware execution;
+  \item noisy and noiseless simulation;
+  \item preregistered controls and explicit falsification branches; and
+  \item a broader methodology of retaining transformation witnesses rather
+        than only endpoints.
+\end{itemize}
+
+The central missing engineering link is formal extraction. The Lean
+Frobenius laws and PyZX certificates are presently conceptually related but
+independently implemented. A new project must turn this into one traceable
+chain from theorem to diagram to circuit.
+
+\subsection{What the sheaf sources do and do not establish}
+
+Constantin's thesis develops sheaves and presheaves over measurement contexts,
+a hierarchy of contextuality, global-section tests, and contextual entropy
+\cite{constantin}. These are ideal ingredients for an operational
+certification layer. They are not coherent sheaves on an algebraic variety and
+do not provide Fourier--Mukai, TQFT, HMS, anyon, or D-brane machinery.
+
+The supplied Fedorova--Zeitlin material proposes Hilbert-valued sheaves with
+multiscale internal structure \cite{fedorova}. This can motivate a later
+filtered or condensed workstream, but its physical hypotheses require a Born
+rule, dynamics, finite truncations, convergence estimates, and experimentally
+distinguishable predictions before they can become project axioms.
+
+\subsection{External infrastructure that changes feasibility}
+
+Several developments make the proposed program better timed than it would
+have been even a few years ago:
+
+\begin{itemize}
+  \item Mathlib now contains substantial derived-category, sheaf, homological,
+        and algebraic-geometry infrastructure \cite{mathlibderived}.
+  \item Lean-Quantum provides finite-dimensional systems, states, channels,
+        tensor products, partial traces, Choi operators, Kraus representations,
+        and Stinespring representations in Lean \cite{leanquantum}.
+  \item Lean-QEC supplies a scalable, machine-checked foundation for
+        stabilizer codes and distance certificates \cite{leanqec}.
+  \item Ribbon ZX calculus now links Hopf--Frobenius algebra, 2D TQFT,
+        gauge theory, and quantum diagrams \cite{ribbonzx}.
+  \item Processors have prepared nonabelian topological order and used
+        braiding, fusion, and charge measurement to implement
+        logical gates \cite{loanyon}.
+\end{itemize}
+
+These results support a digital topological-defect program. They do not yet
+establish passive material-level protection or literal D-brane hardware.
+
+\section{The First Benchmark: Elliptic Curve to Finite Anyon Model}
+
+The initial geometry should be an elliptic curve rather than a general
+Calabi--Yau. Let $E$ be an elliptic curve, $\widehat E$ its dual, and
+$\mathcal P$ the Poincar\'e bundle on $E\times\widehat E$. This setting offers:
+
+\begin{itemize}
+  \item a genuine invertible Fourier--Mukai transform;
+  \item a computable action on numerical charge data;
+  \item a detailed elliptic-curve HMS dictionary \cite{polishchukzaslow}; and
+  \item a well-established relation to torus duality and D-brane charges
+        \cite{andreasruiperez}.
+\end{itemize}
+
+The proposed finite bridge is:
+
+\begin{enumerate}
+  \item Compute the Poincar\'e transform on the numerical rank--degree or
+        charge lattice.
+  \item Reduce selected charge labels modulo $n$, with the loss of information
+        explicitly documented.
+  \item Compare the resulting finite symplectic action with the electric and
+        magnetic labels of the quantum double $D(\mathbb Z_n)$.
+  \item Construct the candidate anyon-permuting wall, modular operation, or
+        encoded logical process.
+  \item Prove equation~\eqref{eq:commuting} on this finite invariant.
+  \item Compile the verified operation to a ribbon/ZX representation and then
+        to a simulator and hardware circuit.
+\end{enumerate}
+
+This benchmark does not assume that $D^b\operatorname{Coh}(E)$ is the
+toric-code phase. It tests a narrower and potentially publishable statement:
+whether a finite charge shadow of the Fourier--Mukai transform is realized by
+the same symplectic transformation as an electric--magnetic topological
+defect. Anyon-permuting domain walls already have explicit tensor-network
+realizations in toric and color codes \cite{bridgeman}.
+
+\section{Program Workstreams}
+
+\begin{longtable}{@{}p{0.16\textwidth}p{0.39\textwidth}p{0.37\textwidth}@{}}
+\toprule
+\textbf{Workstream} & \textbf{Purpose} & \textbf{First concrete output} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Workstream} & \textbf{Purpose} & \textbf{First concrete output} \\
+\midrule
+\endhead
+Kernel and defect mathematics & Define admissible kernels, convolution,
+identities, adjoints, invertibility, and a candidate realization into phases
+and walls. & A type-correct categorical specification and a theorem dependency
+graph. \\
+\addlinespace
+Lean formalization & Extend the canonical TQFT package with finite kernels,
+charge actions, finite-group Frobenius/Hopf data, dagger or channel
+obligations, and realization laws. & A placeholder-free elliptic charge-shadow
+module with pinned Mathlib. \\
+\addlinespace
+Proof-carrying compiler & Define a typed IR from categorical morphisms to
+ribbon/ZX diagrams and circuits, with a certificate for each rewrite and
+lowering step. & One end-to-end certified $D(\mathbb Z_n)$ transform. \\
+\addlinespace
+Anyon/TQFT realization & Start with $D(\mathbb Z_n)$, then twisted abelian
+Dijkgraaf--Witten models, then selected small non-Abelian groups. & Simulated
+anyon permutation and logical process with explicit resource counts. \\
+\addlinespace
+Operational certification & Use measurement contexts, no-signalling,
+contextuality, entropy, process fidelity, and logical-error observables. & A
+preregistered simulator and hardware protocol with controls. \\
+\addlinespace
+Condensed and multiscale & Study derived condensed objects, exact tensor
+questions, dualizable/unitary subcategories, filtered Hilbert sheaves, and
+truncation bounds. & A theorem or obstruction explaining when continuous
+objects admit finite physical approximations. \\
+\addlinespace
+HMS and D-branes & Use string theory as a source of candidate kernels and
+interpretations, without making near-term hardware claims. & A selected-case
+dictionary reviewed by an HMS/string-theory expert. \\
+\bottomrule
+\end{longtable}
+
+\section{Milestone Roadmap}
+
+The phases overlap. Advancement is governed by evidence gates rather than by
+calendar time alone.
+
+\begin{longtable}{@{}p{0.13\textwidth}p{0.10\textwidth}p{0.34\textwidth}p{0.34\textwidth}@{}}
+\toprule
+\textbf{Phase} & \textbf{Window} & \textbf{Deliverable} & \textbf{Decision gate} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Phase} & \textbf{Window} & \textbf{Deliverable} & \textbf{Decision gate} \\
+\midrule
+\endhead
+Specification & 0--2 mo. & \code{QFMT-SPEC}, glossary, category/type diagram,
+claim ledger, bibliography, and one selected benchmark. & Every arrow is
+type-correct; every physical claim names an observable and falsification
+condition. \\
+\addlinespace
+Finite FM shadow & 2--6 mo. & Poincar\'e transform on numerical charges and
+reduction modulo $n$, formalized in Lean. & Exact action, inverse/composition
+law, and a semantic review of the formal theorem statement. \\
+\addlinespace
+Encoding and IR & 5--10 mo. & $D(\mathbb Z_n)$ encoding, ribbon/ZX IR, and
+certified lowering. & The encoded process is unitary, isometric, or CPTP; the
+comparison square commutes. \\
+\addlinespace
+Simulation & 8--12 mo. & Tensor-network and noisy-circuit experiments with
+preregistered controls. & Predicted charge/anyon transformation survives the
+registered noise regime. \\
+\addlinespace
+Hardware & 10--18 mo. & Interleaved device runs with raw counts, transpiled
+circuits, layouts, calibration, provenance, and certificates. & Repetition
+across transpiler seeds and preferably two device windows. \\
+\addlinespace
+Generalized defects & 12--24 mo. & Twisted DW and selected non-Abelian models. &
+Composition, fusion, and operational semantics remain formally correct. \\
+\addlinespace
+Condensed extension & 18--36 mo. & Derived/condensed target and truncation
+theorems. & A dagger/positive realization or CPTP semantics and quantitative
+convergence exist. \\
+\addlinespace
+HMS/D-brane program & 3+ yr. & Selected geometric equivalences interpreted
+through defects. & Physical language is used only where an explicit realization
+functor has been constructed. \\
+\bottomrule
+\end{longtable}
+
+\section{Research and Verification Toolchain}
+
+The project should be organized as a chain of complementary tools with clear
+authority boundaries. No language model is the final mathematical judge.
+
+\begin{projectbox}{Authority chain}
+Human researchers choose the question and audit meaning. Codex maps the
+system, integrates code, runs experiments, and coordinates bounded agents.
+Aristotle attacks formalization and Lean proof obligations. The Lean kernel
+checks proof terms. Continuous integration reproduces builds and artifact
+checks. Experimental data tests physical predictions.
+\end{projectbox}
+
+\subsection{Division of labor}
+
+\begin{longtable}{@{}p{0.19\textwidth}p{0.20\textwidth}p{0.27\textwidth}p{0.25\textwidth}@{}}
+\toprule
+\textbf{Task} & \textbf{Primary tool/role} & \textbf{Support} &
+\textbf{Acceptance evidence} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Task} & \textbf{Primary tool/role} & \textbf{Support} &
+\textbf{Acceptance evidence} \\
+\midrule
+\endhead
+Research question and definitions & Human mathematician/physicist & Codex for
+literature mapping and counterexample search & Signed-off specification with
+assumptions and nonclaims \\
+\addlinespace
+Theorem statements & Human lead plus Codex & Aristotle can suggest a
+formalization & Independent semantic audit; examples and counterexamples \\
+\addlinespace
+Lean proof search & Aristotle & Codex for API reconnaissance, decomposition,
+repair, and integration & \code{lake build}, no proof admissions, axiom audit \\
+\addlinespace
+Formal library engineering & Codex & Aristotle on isolated hard lemmas & Clean
+dependency graph, tests, documentation, reproducible CI \\
+\addlinespace
+Exact finite computation & SageMath/Python & Lean for theorem-level results &
+Exact arithmetic, property tests, checked reference cases \\
+\addlinespace
+Diagram rewriting & PyZX and typed QFMT IR & Codex for adapters and certificate
+plumbing & Independently checked rewrite trace and semantic equivalence \\
+\addlinespace
+Tensor-network model & quimb/ITensor-style tooling or a small custom model &
+Codex for experiments; human physics review & Known limits reproduced; charge
+and fusion observables checked \\
+\addlinespace
+Circuit and hardware & Qiskit Runtime initially & PyZX, Aer, device calibration
+analysis & Raw counts, hashes, job metadata, controls, preregistered analysis \\
+\addlinespace
+Contextuality analysis & SAT/linear programming plus custom presheaf code &
+Lean-Quantum for states/channels where feasible & Global-section certificates,
+no-signalling checks, uncertainty intervals \\
+\addlinespace
+Publication & Human authors & Codex for structure, consistency, and source
+checking & Reproducible artifact, claim ledger, expert and peer review \\
+\bottomrule
+\end{longtable}
+
+\subsection{How to use Codex}
+
+Codex should serve as the program integrator and engineering agent, not as the
+source of mathematical truth. Its highest-value roles are:
+
+\begin{itemize}
+  \item mapping large repositories and identifying reusable APIs;
+  \item splitting independent literature, proof, code, and experiment audits
+        among specialized subagents;
+  \item drafting formal definitions and theorem dependency graphs;
+  \item writing and refactoring Lean, Python, experiment, and documentation
+        code;
+  \item running builds, tests, linters, searches, axiom audits, and artifact
+        verification;
+  \item maintaining a claim ledger and checking that the paper matches the
+        code and data; and
+  \item preparing issues, pull requests, release notes, and reproducibility
+        packages.
+\end{itemize}
+
+OpenAI's current guidance recommends durable repository instructions in
+\code{AGENTS.md}, explicit completion criteria, relevant testing and review,
+and parallel subagents primarily for bounded independent work
+\cite{codexmanual}. This repository therefore includes an \code{AGENTS.md}
+that makes the evidence hierarchy and build checks persistent.
+
+Recommended Codex agent roles are:
+
+\begin{itemize}
+  \item \term{Geometry agent}: kernels, derived functors, charge lattices, and
+        HMS source checking;
+  \item \term{Formalization agent}: Mathlib API reconnaissance, theorem
+        decomposition, builds, and axiom audits;
+  \item \term{TQFT/anyon agent}: module categories, domain walls, fusion,
+        lattice models, and topological observables;
+  \item \term{Compiler agent}: IR design, rewrite certificates, PyZX, QASM,
+        and resource accounting;
+  \item \term{Skeptical audit agent}: attempts to break statements, locate
+        mismatched types, and find simpler non-topological explanations; and
+  \item \term{Experiment agent}: preregistration, controls, hardware metadata,
+        statistics, and reproducibility.
+\end{itemize}
+
+Parallel writes to the same Lean modules should be avoided. Parallel agents
+are best used for read-heavy research, independent proof attempts, test runs,
+and adversarial review, followed by controlled integration in the main thread.
+
+\subsection{How to use Aristotle}
+
+Aristotle combines informal reasoning, lemma generation/formalization, and
+Lean proof search, and accepts English problems or Lean project files
+\cite{aristotlepaper,aristotleapi}. It should be used as a powerful proof
+closer and autoformalization collaborator. A robust project loop is:
+
+\begin{enumerate}
+  \item Human and Codex define the intended theorem, hypotheses, universes,
+        imports, and concrete sanity checks.
+  \item Place one bounded proof obligation in a minimal Lean file pinned to the
+        project's exact Lean and Mathlib revision.
+  \item Ask Aristotle to prove or edit that obligation, preferably supplying
+        the informal proof idea and nearby API conventions.
+  \item Rebuild the whole project locally and in CI.
+  \item Run an admission and axiom audit, including searches for
+        \code{sorry}, \code{admit}, unsafe custom axioms, or strengthened
+        unintended hypotheses.
+  \item Have Codex and a human reviewer compare the Lean statement to the
+        original mathematical claim and test it on examples and boundary
+        cases.
+  \item Refactor the returned proof into stable library lemmas only after the
+        statement and dependencies are accepted.
+  \item Record tool, prompt/task, version, commit, build result, and reviewer
+        provenance.
+\end{enumerate}
+
+The Lean kernel guarantees that a proof term inhabits the formal statement. It
+does not guarantee that the statement faithfully expresses the researcher's
+intended theorem. Semantic review of the statement is therefore mandatory,
+especially for natural-language autoformalization.
+
+Good Aristotle targets in this program include:
+
+\begin{itemize}
+  \item kernel convolution associativity and identity lemmas after definitions
+        are fixed;
+  \item functoriality and naturality obligations;
+  \item finite-group algebra, character, and symplectic-action lemmas;
+  \item Frobenius/Hopf compatibility and ribbon trace calculations;
+  \item equivalence, inverse-kernel, and commuting-square proof obligations;
+  \item boundedness/exactness sublemmas in the condensed extension; and
+  \item compiler certificate soundness once the IR semantics are specified.
+\end{itemize}
+
+Poor initial targets include ``formalize HMS,'' ``build a modular tensor
+category,'' or ``prove the QFMT is physical.'' Those are research programs,
+not bounded proof obligations.
+
+Before unpublished mathematics is submitted to a hosted proof service, the
+program lead should review its current data terms, enable any available
+training opt-out, and remove personal or third-party-confidential material.
+Aristotle jobs should retain the submitted theorem card, service/SDK version,
+job identifier, returned diff, local build result, and human reviewer. The
+public command-line interface supports project-level proof repair and
+LaTeX-to-Lean formalization, but theorem-sized, statement-frozen jobs are the
+recommended unit of work for this program \cite{aristotlesdk,aristotleterms}.
+
+\subsection{Lean and proof-quality gates}
+
+Every formal release should pass at least:
+
+\begin{itemize}
+  \item a pinned \code{lake build};
+  \item no executable proof admissions;
+  \item \code{\#print axioms} audits for headline theorems;
+  \item documented use of classical choice, quotients, or noncomputability;
+  \item small executable or finite examples where applicable;
+  \item a theorem-to-paper cross-reference table; and
+  \item independent review of theorem statements, not only their proofs.
+\end{itemize}
+
+Formal status labels should be mechanically meaningful:
+
+\begin{itemize}
+  \item \status{Lean-verified}: the exact stated theorem builds with the
+        permitted axioms;
+  \item \status{verified computation}: a deterministic checker validates an
+        artifact, but the checker may not be kernel-verified;
+  \item \status{experimental}: supported by registered data and uncertainty
+        analysis;
+  \item \status{conjecture}: mathematically precise but unproved; and
+  \item \status{speculation}: motivating interpretation without a formal bridge.
+\end{itemize}
+
+\subsection{Computation, diagrams, and hardware}
+
+The recommended initial software stack is:
+
+\begin{itemize}
+  \item \term{Lean 4 / Mathlib}: categorical definitions, exact finite
+        statements, proofs, and compiler-certificate soundness;
+  \item \term{Lean-Quantum}: states, channels, tensor products,
+        partial trace, and information-theoretic definitions;
+  \item \term{Lean-QEC}: stabilizer and distance foundations where the
+        selected model enters its scope;
+  \item \term{SageMath/Python}: exact elliptic and charge-lattice calculations,
+        finite groups, characters, modular arithmetic, and prototype data;
+  \item \term{PyZX}: ZX simplification and independently checkable circuit
+        equivalence during the prototype phase;
+  \item \term{Qiskit Aer and Runtime}: noisy simulation, transpilation, IBM
+        hardware execution, and comparison with the existing experiment
+        harness;
+  \item \term{tensor networks}: string-net/domain-wall state preparation,
+        matrix-product operators, fusion-space simulation, and finite-size
+        scaling; and
+  \item \term{SAT/SMT/linear programming}: contextuality global-section tests,
+        finite constraint search, and certificate generation.
+\end{itemize}
+
+PyZX or a numerical simulator is not automatically part of the trusted kernel.
+The intended architecture is certificate-producing computation: external tools
+perform expensive searches and emit compact witnesses that Lean or a small
+deterministic checker validates.
+
+\section{First Ninety Days}
+
+\subsection*{Days 1--15: specification and governance}
+
+\begin{itemize}
+  \item Write \code{QFMT-SPEC.md}: types, categories, encodings, physical
+        processes, observables, and nonclaims.
+  \item Select $E$, $\widehat E$, the Poincar\'e kernel, the numerical
+        invariant, and the first modulus $n$.
+  \item Create a claim ledger with five statuses: Lean-verified, verified
+        computation, experimental, conjecture, speculation.
+  \item Pin Lean, Mathlib, Python, PyZX, Qiskit, and TeX dependencies.
+  \item Recruit or identify reviewers in algebraic geometry/HMS,
+        higher-category/TQFT, formalization, and quantum codes.
+\end{itemize}
+
+\subsection*{Days 16--45: finite mathematical shadow}
+
+\begin{itemize}
+  \item Compute the induced Poincar\'e action on selected numerical charges.
+  \item Define the finite reduction and prove exactly what structure it
+        preserves.
+  \item Formalize the charge action, inverse, and composition in Lean.
+  \item Use Aristotle on isolated algebraic and category-theoretic obligations.
+  \item Perform a semantic theorem audit with explicit test objects.
+\end{itemize}
+
+\subsection*{Days 46--70: defect and compiler prototype}
+
+\begin{itemize}
+  \item Define the $D(\mathbb Z_n)$ label space and candidate wall action.
+  \item State the comparison square and separate the proven part from the
+        conjectural physical realization.
+  \item Build a minimal typed ribbon/ZX IR.
+  \item Emit a circuit and independent equivalence witness.
+  \item Record logical qudits, gate counts, depth, measurements, and ancillas.
+\end{itemize}
+
+\subsection*{Days 71--90: falsifiable demonstration}
+
+\begin{itemize}
+  \item Run exact, noiseless, and calibrated-noise simulations.
+  \item Add charge-permutation, process-fidelity, logical-error, and
+        contextuality observables.
+  \item Preregister controls and decision branches before hardware access.
+  \item Package source, proofs, circuits, raw outputs, and checkers.
+  \item Draft the first technical note:
+        \emph{A Proof-Carrying Finite Shadow of a Fourier--Mukai Transform as
+        an Anyon-Permuting Topological Defect}.
+\end{itemize}
+
+\section{Repository Architecture and Governance}
+
+The new repository should orchestrate rather than duplicate the existing
+formal and experimental repositories:
+
+\begin{verbatim}
+QFMT-Research-Program/
+  spec/                 formal problem and claim specifications
+  formal/               Lean package and theorem cross-references
+  ir/                   typed kernel/defect/diagram intermediate representation
+  models/elliptic/      Poincare and numerical-charge benchmark
+  models/quantum_double/ finite anyon and domain-wall models
+  compiler/             certificate-producing lowering and checkers
+  experiments/          simulator, hardware, preregistration, raw artifacts
+  contextuality/        measurement covers and global-section analysis
+  papers/               manuscripts and figures
+  registrations/        frozen predictions and analysis plans
+\end{verbatim}
+
+The present plan and its compiled PDF live at the repository root. One
+canonical formal package must be selected; copied Lean snapshots should not be
+maintained in the experimental tree.
+
+Each material result should retain:
+
+\begin{itemize}
+  \item source, theorem, and dependency commit hashes;
+  \item the exact rewrite trace and certificate;
+  \item compiler, simulator, and runtime versions;
+  \item emitted and transpiled circuits, layouts, and seeds;
+  \item raw shot counts, job identifiers, and calibration snapshots;
+  \item registered predictions and decision rules; and
+  \item human and automated review provenance.
+\end{itemize}
+
+\section{Scientific Risks and No-Go Rules}
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.34\textwidth}p{0.31\textwidth}@{}}
+\toprule
+\textbf{Risk} & \textbf{Why it matters} & \textbf{Gate or response} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Risk} & \textbf{Why it matters} & \textbf{Gate or response} \\
+\midrule
+\endhead
+Category object versus quantum state & Derived objects do not automatically
+carry normalization, amplitudes, positivity, or a Born rule. & Require an
+explicit finite encoding and unitary/isometric/CPTP semantics. \\
+\addlinespace
+Functor versus gate & A generic Fourier--Mukai functor need not be invertible or
+norm-preserving. & If physical admissibility fails, call it a categorical
+transform rather than a quantum gate. \\
+\addlinespace
+False operational analogy & $Rp_*$ is not generally partial trace and gluing is
+not collapse. & Use those terms only after proving a realization theorem. \\
+\addlinespace
+Finite/infinite mismatch & Derived coherent categories can be infinite and
+non-semisimple; standard anyon models are finite and unitary. & State exactly
+which invariant or truncation is represented and bound what is lost. \\
+\addlinespace
+Ordinary Fourier duality only & The wall may implement electric--magnetic
+Fourier duality without realizing the selected FM shadow. & Publish it as a
+precursor if the comparison square fails; do not use the QFMT label. \\
+\addlinespace
+Autoformalization drift & A Lean proof may be valid while its statement
+misrepresents the intended theorem. & Human semantic audit, examples,
+counterexamples, and theorem-to-prose cross-reference. \\
+\addlinespace
+Digital versus passive topology & Preparing topological order on qubits does
+not prove material-level passive protection. & Report digital simulation and
+active error correction using their correct names. \\
+\addlinespace
+Condensed mathematics as decoration & Shared vocabulary does not establish a
+physical advantage. & Admit condensed structure only when it proves continuity,
+exactness, convergence, or a new realization result. \\
+\addlinespace
+D-brane overclaim & T-duality has a serious FM relationship, but no near-term
+D-brane device architecture follows. & Keep D-branes in the theoretical horizon
+until a finite operational realization is explicit. \\
+\bottomrule
+\end{longtable}
+
+\section{Success Criteria}
+
+\subsection{First-year success}
+
+A successful first year produces one complete chain:
+
+\[
+\begin{aligned}
+\text{genuine FM kernel}
+&\longrightarrow \text{finite invariant}
+\longrightarrow \text{formal defect semantics} \\
+&\longrightarrow \text{certified diagram/circuit}
+\longrightarrow \text{falsifiable data}.
+\end{aligned}
+\]
+
+Minimum acceptance criteria are:
+
+\begin{itemize}
+  \item a mathematically reviewed benchmark and explicit nonclaims;
+  \item a placeholder-free Lean theorem for the finite shadow;
+  \item an axiom and dependency audit;
+  \item a checkable certificate across every compiler boundary;
+  \item exact and noisy simulation with preregistered controls;
+  \item a reproducible artifact package; and
+  \item a paper whose prose matches the formal theorem and data.
+\end{itemize}
+
+\subsection{Long-term success}
+
+The strongest long-term outcome is a family of realization theorems explaining
+which geometric kernels admit topological, unitary, or channel-level physical
+representations, together with obstructions showing why others do not. A
+negative classification theorem would be as valuable as a device proposal.
+
+\section{Conclusion}
+
+The intuition can be turned into a disciplined research program by making
+``kernel as defect'' the central hypothesis and by demanding a certified path
+from category to observable. The elliptic-curve/$D(\mathbb Z_n)$ benchmark is
+small enough to formalize and simulate, yet rich enough to connect genuine
+Fourier--Mukai mathematics, torus duality, topological defects, ZX/Frobenius
+structure, and current quantum hardware.
+
+The immediate next artifact is \code{QFMT-SPEC.md}; the immediate theorem
+target is the finite Poincar\'e charge action; and the immediate experimental
+target is a certified anyon-permuting defect. Condensed mathematics, HMS, and
+D-branes then become increasingly ambitious extensions of a verified spine,
+not unsupported starting assumptions.
+
+\clearpage
+\small
+\begin{thebibliography}{99}
+
+\bibitem{andreasruiperez}
+B. Andreas and D. Hern\'andez Ruip\'erez,
+\emph{Fourier Mukai Transforms and Applications to String Theory},
+arXiv:math/0412328, 2005.
+\url{https://arxiv.org/abs/math/0412328}
+
+\bibitem{appliedrepo}
+S. Mahdavian,
+\emph{Applied Experiments of CMCM}, GitHub repository, accessed July 2026.
+\url{https://github.com/seanm27lol/Applied-Experiments-of-CMCM}
+
+\bibitem{aristotleapi}
+Harmonic,
+\emph{Aristotle: Formal Reasoning Agent and API}, accessed July 2026.
+\url{https://aristotle.harmonic.fun/}
+
+\bibitem{aristotlepaper}
+T. Achim et al.,
+\emph{Aristotle: IMO-level Automated Theorem Proving},
+arXiv:2510.01346, 2025.
+\url{https://arxiv.org/abs/2510.01346}
+
+\bibitem{aristotlesdk}
+Harmonic,
+\emph{Aristotle SDK (aristotlelib)}, accessed July 2026.
+\url{https://pypi.org/project/aristotlelib/}
+
+\bibitem{aristotleterms}
+Harmonic,
+\emph{Aristotle Terms of Use}, accessed July 2026.
+\url{https://aristotle.harmonic.fun/terms}
+
+\bibitem{bauer}
+A. Bauer,
+\emph{Low-overhead non-Clifford fault-tolerant circuits for all non-chiral
+abelian topological phases}, arXiv:2403.12119, 2025.
+\url{https://arxiv.org/abs/2403.12119}
+
+\bibitem{bridgeman}
+J. C. Bridgeman, S. D. Bartlett, and A. C. Doherty,
+\emph{Tensor Networks with a Twist: Anyon-permuting domain walls and defects
+in PEPS}, arXiv:1708.08930, 2017.
+\url{https://arxiv.org/abs/1708.08930}
+
+\bibitem{codexmanual}
+OpenAI,
+\emph{Codex Manual and Best Practices}, accessed July 2026.
+\url{https://developers.openai.com/codex/codex-manual.md}
+
+\bibitem{coeckeduncan}
+B. Coecke and R. Duncan,
+\emph{Interacting Quantum Observables: Categorical Algebra and Diagrammatics},
+arXiv:0906.4725, 2011.
+\url{https://arxiv.org/abs/0906.4725}
+
+\bibitem{constantin}
+C. M. Constantin,
+\emph{Sheaf-Theoretic Methods in Quantum Mechanics and Quantum Information
+Theory}, Oxford Ph.D. thesis, arXiv:1510.02561, 2015.
+\url{https://arxiv.org/abs/1510.02561}
+
+\bibitem{fedorova}
+A. N. Fedorova and M. G. Zeitlin,
+\emph{Quantum States/Patterns as Sheaves}, supplied SPIE presentation, 2011.
+
+\bibitem{kitaevkong}
+A. Kitaev and L. Kong,
+\emph{Models for Gapped Boundaries and Domain Walls},
+arXiv:1104.5047, 2012.
+\url{https://arxiv.org/abs/1104.5047}
+
+\bibitem{leanqec}
+M. Ehatamm, Y. Lee, X. Wu, and R. Tao,
+\emph{End-to-End Formalization of Quantum Error Correction},
+arXiv:2605.16523, 2026.
+\url{https://arxiv.org/abs/2605.16523}
+
+\bibitem{leanquantum}
+K. Kasaura et al.,
+\emph{Lean-Quantum: Toward AI-Assisted Formalization of Quantum Information},
+arXiv:2607.05492, 2026.
+\url{https://arxiv.org/abs/2607.05492}
+
+\bibitem{liquidrepo}
+S. Mahdavian,
+\emph{Condensed Targets for TQFTs: A Lean 4 Investigation}, GitHub repository,
+accessed July 2026.
+\url{https://github.com/seanm27lol/Liquid-TQFT-lean-CMCM}
+
+\bibitem{loanyon}
+C. F. B. Lo et al.,
+\emph{Universal Gates from Braiding and Fusing Anyons on Quantum Hardware},
+arXiv:2601.20956, 2026.
+\url{https://arxiv.org/abs/2601.20956}
+
+\bibitem{mathlibderived}
+Lean Community,
+\emph{Mathlib: Derived Category Library}, accessed July 2026.
+\url{https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Algebra/Homology/DerivedCategory}
+
+\bibitem{polishchukzaslow}
+A. Polishchuk and E. Zaslow,
+\emph{Categorical Mirror Symmetry: The Elliptic Curve},
+arXiv:math/9801119, 2000.
+\url{https://arxiv.org/abs/math/9801119}
+
+\bibitem{ribbonzx}
+G. Wong, R. A. Shaikh, and W. Donnelly,
+\emph{A Ribbon ZX Calculus for Gauge Theory}, arXiv:2606.13551, 2026.
+\url{https://arxiv.org/abs/2606.13551}
+
+\end{thebibliography}
+
+\end{document}
