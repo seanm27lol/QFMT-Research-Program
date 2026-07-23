@@ -12,6 +12,8 @@ experimental observable.
 
 - `QFMT_Project_Plan.tex` -- full LaTeX research plan and toolchain.
 - `QFMT_Project_Plan.pdf` -- compiled working report.
+- `LANGLANDS_AND_IUT_BRIDGES.md` -- a skeptical map of possible geometric
+  Langlands contributions and the much more limited relationship to IUT.
 - `AGENTS.md` -- durable evidence, build, and review rules for coding agents.
 
 ## Build
