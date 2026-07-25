@@ -14,14 +14,14 @@ theorem that failed.
 
 ## Current position
 
-Rung 0 is the specification and governance release. It includes exactly one
-narrow Lean-verified coordinate-arithmetic result,
-`QFMT-SCAFFOLD-001`; that result supplies no Fourier--Mukai, geometric,
-anyonic, or physical semantics. Rung 0 completion is determined by the gates
-below, not merely by the presence of files. Rungs 1 through 10 are unopened
-research gates until Rung 0 passes. Existing CMCM formalization is an
-important dependency and source of reusable APIs; it does not by itself prove
-any QFMT realization claim.
+Rung 0 is a completed `PASS` specification and governance release. Rung 1 has
+a recorded `RECLASSIFY` decision: its coefficient-level Weierstrass model,
+coordinate algebra, modular reduction, and exact checker are released, while
+the geometric Poincaré/Fourier--Mukai/numerical-\(K\) bridge required for a
+positive `PASS` remains unconstructed. Rung 2 is therefore still locked, and
+Rungs 2 through 10 remain unopened research gates under this dependency
+ladder. Existing CMCM formalization is an important dependency and source of
+reusable APIs; it does not by itself prove any QFMT realization claim.
 
 ## Evidence vocabulary
 
@@ -331,6 +331,16 @@ turn a conjectural arrow into an assumed field.
 
 ## Rung 1 — Verify the finite numerical Fourier–Mukai shadow
 
+**Recorded decision (2026-07-25): `RECLASSIFY`.** The unconditional
+coefficient-level Weierstrass model, integral and modular coordinate algebra,
+reduction laws, examples, and independent exact checker are complete and
+released. The pinned Mathlib audit found no normalized Poincaré-bundle,
+Fourier--Mukai, or numerical-\(K\) bridge from which to prove
+`QFMT-FM-001`. That claim and the geometric `QFMT-FIN-001` therefore remain
+Conjecture, the algebraic work is a precursor rather than a positive Rung-1
+PASS, and Rung 2 remains locked. See
+`spec/RUNG1_GEOMETRY_AUDIT.md` and `reviews/rung-1-gate.md`.
+
 **Evidence level sought:** Lean-verified exact coordinate algebra, supported
 by an independent verified computation. The geometric claim
 `QFMT-FM-001` becomes Lean-verified only if the selected curve, numerical
@@ -353,7 +363,12 @@ properties.
   sign convention against primary sources.
 - The formal package and CMCM/Mathlib revisions are pinned.
 
-### Exact artifacts
+### Positive-`PASS` target artifacts
+
+The list below is the full positive-exit contract. The released
+`RECLASSIFY` precursor intentionally implements only the coordinate portion;
+an existing filename does not imply that every target assigned to that file
+has been constructed.
 
 - `formal/QFMT/EllipticGeometry.lean`: the selected curve, numerical
   \(K\)-group coordinates, normalized kernel/transform, and the actual
@@ -374,6 +389,18 @@ properties.
 - `formal/AXIOM_AUDIT.md`: literal `#print axioms` output for headline
   theorems.
 - `reviews/rung-1-gate.md`.
+
+The released precursor has narrower contents:
+
+- `EllipticGeometry.lean` contains the coefficient-level complex
+  Weierstrass model, discriminant, and ellipticity proof, but no scheme,
+  numerical \(K\)-group, Poincaré bundle, or transform.
+- `EllipticFiniteDescent.lean` proves descent of the explicitly defined
+  coordinate automorphism, not of a separately constructed geometric action.
+- `EllipticKernelNumerics.lean` proves matrix inverse, order, and pairing
+  identities, not kernel convolution or a reverse-transform theorem.
+- The charge, example, checker, axiom-audit, source-audit, and gate artifacts
+  implement and verify the remaining algebraic release described above.
 
 ### Theorem, computation, and experiment targets
 

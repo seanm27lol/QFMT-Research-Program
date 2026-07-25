@@ -10,8 +10,11 @@ becomes **Lean-verified** only when
 its exact statement builds under the pinned formal toolchain and its axioms
 and meaning have been audited. Compiler artifacts may instead become
 **Verified computation**, and device results may become **Experimental**.
-The sole Lean-verified node at this checkpoint is the coordinate-arithmetic
-scaffold `R1a` (`QFMT-SCAFFOLD-001`); it supplies no geometric semantics.
+The Rung-1 algebraic release now verifies `A0`, `S1`, the coordinate parts of
+`I1`, and the original coordinate-arithmetic scaffold `R1a`. It also verifies
+the coefficient-level nonsingular Weierstrass model and records an independent
+exact computation. `G1`, geometric `R1b`, and categorical `C1` remain
+Conjecture, so these results supply no Fourier--Mukai provenance.
 
 In particular, this document does not claim that a Fourier--Mukai functor is a
 quantum gate, that a finite charge shadow determines the derived functor, or
@@ -210,7 +213,7 @@ functors or kernels.
 
 ### A0 — integral algebra of the candidate matrix
 
-**Targets: Conjecture, contributing to `QFMT-FM-002`.**
+**Status: Lean-verified `QFMT-MAT-001` at the coordinate boundary.**
 
 \[
 \det S_{\mathbb Z}=1,\quad
@@ -219,9 +222,9 @@ functors or kernels.
 S_{\mathbb Z}^2=-I,\quad S_{\mathbb Z}^4=I.
 \]
 
-**Gate:** placeholder-free Lean proofs, edge examples including zero and
-negative coordinates, axiom audit. These elementary algebra results do not
-close `G1`.
+**Gate result:** placeholder-free Lean proofs, zero and negative-coordinate
+examples, independent exact checks, and the axiom audit pass. These elementary
+algebra results do not close `G1`.
 
 ### R1a — coordinate reduction scaffold
 
@@ -276,22 +279,24 @@ quotient of numerical charges, not a functor from
 
 ### S1 — finite symplectic preservation
 
-**Target: Conjecture.**
+**Status: Lean-verified as part of `QFMT-FINCALC-001`.**
 
 \[
 \omega_n(S_nx,S_ny)=\omega_n(x,y).
 \]
 
-**Gate:** Lean theorem derived from definitions or `A0`/`R1a`, plus exhaustive
-finite checking for the first modulus as independent verified computation.
-This establishes preservation of the chosen alternating form only.
+**Gate result:** the Lean theorem holds for every Mathlib `ZMod n`, and the
+independent checker exhausts moduli 1 through 8. This establishes preservation
+of the chosen alternating form only.
 
 It does **not** by itself establish preservation of the fusion, braiding,
 topological-spin, dagger, or positivity data of \(D(\mathbb Z_n)\).
 
 ### I1 — inverse and finite composition identities
 
-**Targets: Conjecture `QFMT-FM-002` at the integral/categorical boundary.**
+**Split status:** the integral and modular matrix identities are
+Lean-verified by `QFMT-MAT-001` and `QFMT-FINCALC-001`; their interpretation
+as `QFMT-FM-002` remains Conjecture at the categorical boundary.
 
 \[
 S_n^{-1}=-S_n,\qquad S_n^2=-I,\qquad S_n^4=I.

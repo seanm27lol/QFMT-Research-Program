@@ -172,6 +172,22 @@ The audited machine has Python `3.12.12`. Falling back to the host's Python
 `uv 0.11.32`; the retired `0.9.7` executable is also not permitted for a
 release gate.
 
+### Rung-1 Python-lock extension
+
+Rung 1 adds the exact checker test dependency `pytest==8.4.2`. After that
+addition, `uv.lock` has SHA-256
+`d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153`.
+This does not rewrite the historical Rung-0 lock observation above; it
+records the current release input. The current validation commands are:
+
+```bash
+uv lock --check
+uv sync --frozen
+uv run --frozen python models/elliptic/reference.py \
+  --check models/elliptic/reference_vectors.json
+uv run --frozen python -m pytest models/elliptic/tests
+```
+
 ## Future optional tools and their first-use gates
 
 Rung 0 may select an optional version before installing it, but “latest” is

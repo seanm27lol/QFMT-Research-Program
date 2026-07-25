@@ -1,4 +1,4 @@
-name: Validate rung 0
+name: Validate QFMT through rung 1
 
 on:
   push:
@@ -66,8 +66,8 @@ jobs:
         working-directory: formal
         run: lake exe cache get
 
-      - name: Run complete rung-zero gate
-        run: make rung0
+      - name: Run complete current gate
+        run: make rung1
 
       - name: Confirm reproducible tracked outputs
         run: git diff --exit-code

@@ -7,9 +7,9 @@ SOURCE_DATE_EPOCH ?= 1784937600
 SOURCE := QFMT_Project_Plan.tex
 PDF := QFMT_Project_Plan.pdf
 
-.PHONY: all toolchain pdf formal axioms python-lock pre-gate spec rung0 clean
+.PHONY: all toolchain pdf formal axioms python-lock pre-gate spec rung0 rung1-python rung1 clean
 
-all: rung0
+all: rung1
 
 toolchain:
 	@test "$$($(TECTONIC) --version)" = "Tectonic 0.16.9"
@@ -32,12 +32,19 @@ python-lock:
 	$(UV) run --frozen python -VV
 
 pre-gate:
-	$(UV) run --frozen python scripts/validate_rung0.py --allow-pending
+	$(UV) run --frozen python scripts/validate_rung1.py --allow-pending
 
 spec:
-	$(UV) run --frozen python scripts/validate_rung0.py
+	$(UV) run --frozen python scripts/validate_rung1.py
 
-rung0: toolchain pdf formal axioms python-lock spec
+rung0: toolchain pdf formal axioms python-lock
+	$(UV) run --frozen python scripts/validate_rung0.py --allow-pending
+
+rung1-python:
+	$(UV) run --frozen python models/elliptic/reference.py --check models/elliptic/reference_vectors.json
+	$(UV) run --frozen python -m pytest models/elliptic/tests
+
+rung1: rung0 rung1-python spec
 
 clean:
 	$(TECTONIC) -X clean

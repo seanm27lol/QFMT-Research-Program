@@ -6,7 +6,7 @@ diagrams or circuits, and falsifiable observables.
 
 ## Current checkpoint
 
-Rung 0 freezes one deliberately small benchmark:
+Rung 0 froze one deliberately small benchmark:
 
 - \(E:y^2z=x^3-xz^2\) over \(\mathbb C\), with \(O=[0:1:0]\);
 - the normalized Poincaré transform \(E\to\widehat E\);
@@ -19,14 +19,25 @@ The acceptance contract is [QFMT-SPEC.md](QFMT-SPEC.md). The execution plan is
 [RUNGS.md](RUNGS.md), and every material claim is tracked in the
 [claim ledger](spec/CLAIM_LEDGER.md).
 
-The only current **Lean-verified** result is the narrow arithmetic scaffold
-`QFMT.reduceCharge_numericalPoincareAction`: coordinatewise modular reduction
-commutes with the defined formula \((r,d)\mapsto(d,-r)\). It does not establish
-the geometric provenance of that formula or an anyonic or physical
-realization. Those claims remain **Conjecture** or **Speculation** exactly as
-recorded in the ledger.
+Rung 1 now has decision **RECLASSIFY**: its complete algebraic precursor is
+released, but the unconditional geometric promotion is blocked by missing
+formal infrastructure. Lean verifies:
 
-## Rung-zero artifacts
+- the selected complex Weierstrass equation has discriminant \(64\) and is
+  nonsingular in Mathlib's coefficient-level model;
+- the rank--degree matrix has determinant one, inverse \(-S\), square
+  \(-I\), fourth power \(I\), and preserves the alternating form;
+- the corresponding modular laws and reduction square for every Mathlib
+  `ZMod n`, with `n=0` explicitly infinite and `n=1` trivial.
+
+An independent exact checker passes frozen sign-sensitive vectors, 9,384
+exhaustive modular checks, and 729 reduction checks. The repository does not
+construct the selected curve as the required projective scheme, its Picard
+dual and normalized Poincaré bundle, a Fourier--Mukai functor, or numerical
+\(K\)-theory. Consequently `QFMT-FM-001` and its geometric descent remain
+**Conjecture**, and Rung 2 is not unlocked.
+
+## Checkpoint artifacts
 
 - [QFMT-SPEC.md](QFMT-SPEC.md) -- frozen benchmark, types, theorem cards,
   observables, falsifiers, and nonclaims.
@@ -38,6 +49,13 @@ recorded in the ledger.
   arrows, and proof order.
 - [Lean package](formal/README.md) -- canonical formal source and its current
   scope.
+- [Rung-1 geometry audit](spec/RUNG1_GEOMETRY_AUDIT.md) -- source convention,
+  exact sign anchors, available Mathlib infrastructure, and the blocking
+  frontier.
+- [Rung-1 gate](reviews/rung-1-gate.md) -- algebraic-release evidence and the
+  `RECLASSIFY` decision.
+- [Exact checker](models/elliptic/CHECKS.md) -- frozen vectors, exhaustive
+  finite checks, and trust boundary.
 - [Research plan](QFMT_Project_Plan.pdf) -- compiled program report; source is
   `QFMT_Project_Plan.tex`.
 - [Langlands and IUT bridge note](LANGLANDS_AND_IUT_BRIDGES.md) -- a skeptical
@@ -46,10 +64,10 @@ recorded in the ledger.
 
 ## Validate
 
-The complete Rung 0 gate is:
+The current complete gate is:
 
 ```bash
-make rung0
+make rung1
 ```
 
 Its components can be run separately:
@@ -58,8 +76,12 @@ Its components can be run separately:
 make pdf
 make formal
 make python-lock
+make rung1-python
 make spec
 ```
+
+`make rung0` retains the historical base checks without attempting to
+re-certify the immutable Rung-0 reviewed-content digest against later work.
 
 The formal package pins Lean and Mathlib to v4.28.0. Python and all optional
 quantum-tool dependencies are exact-pinned in `.python-version`,
@@ -75,9 +97,10 @@ Each material result has exactly one status:
 - **Conjecture**
 - **Speculation**
 
-This repository does not claim that a Fourier--Mukai functor is a quantum
-gate, that a physical QFMT or D-brane computer exists, or that the selected
-finite coordinate comparison constructs an anyon wall.
+This repository does not claim that the coordinate matrix has been derived
+from a Lean-constructed Fourier--Mukai functor, that such a functor is a
+quantum gate, that a physical QFMT or D-brane computer exists, or that the
+selected finite coordinate comparison constructs an anyon wall.
 
 ## Related repositories
 

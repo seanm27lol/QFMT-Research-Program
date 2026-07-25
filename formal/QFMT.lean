@@ -1,2 +1,7 @@
 import QFMT.Specification
+import QFMT.EllipticGeometry
+import QFMT.EllipticCharge
+import QFMT.EllipticFiniteDescent
+import QFMT.EllipticKernelNumerics
+import QFMT.EllipticChargeExamples
 import QFMT.AxiomAudit

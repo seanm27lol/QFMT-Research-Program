@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "convention": {
+    "coordinate_order": ["rank", "degree"],
+    "matrix": [[0, 1], [-1, 0]],
+    "action": "(r,d) -> (d,-r)",
+    "zmod_zero": "integers"
+  },
+  "integral_cases": [
+    {
+      "name": "zero",
+      "input": [0, 0],
+      "action": [0, 0],
+      "inverse": [0, 0]
+    },
+    {
+      "name": "structure_sheaf_charge",
+      "input": [1, 0],
+      "action": [0, -1],
+      "inverse": [0, 1]
+    },
+    {
+      "name": "point_sheaf_charge",
+      "input": [0, 1],
+      "action": [1, 0],
+      "inverse": [-1, 0]
+    },
+    {
+      "name": "sign_sensitive",
+      "input": [2, -3],
+      "action": [-3, -2],
+      "inverse": [3, 2]
+    },
+    {
+      "name": "large_exact",
+      "input": [12345678901234567890, -9876543210987654321],
+      "action": [-9876543210987654321, -12345678901234567890],
+      "inverse": [9876543210987654321, 12345678901234567890]
+    }
+  ],
+  "modular_cases": [
+    {
+      "name": "zmod_zero_is_integral",
+      "modulus": 0,
+      "input": [2, -3],
+      "action": [-3, -2]
+    },
+    {
+      "name": "zmod_one_is_trivial",
+      "modulus": 1,
+      "input": [97, -41],
+      "action": [0, 0]
+    },
+    {
+      "name": "toric_code_e_to_m",
+      "modulus": 2,
+      "input": [1, 0],
+      "action": [0, 1]
+    },
+    {
+      "name": "mod_three_sign",
+      "modulus": 3,
+      "input": [2, 1],
+      "action": [1, 1]
+    },
+    {
+      "name": "mod_five_normalization",
+      "modulus": 5,
+      "input": [-2, 7],
+      "action": [2, 2]
+    }
+  ],
+  "exhaustive_moduli": [1, 2, 3, 4, 5, 6, 7, 8],
+  "reduction_moduli": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
