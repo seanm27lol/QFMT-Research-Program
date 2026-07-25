@@ -18,6 +18,10 @@ FORBIDDEN_LEAN = re.compile(
     r"\b(?:sorry|admit|sorryAx|native_decide|unsafe)\b|^\s*axiom\b",
     re.MULTILINE,
 )
+PROJECT_LEAN_FILES = [
+    ROOT / "formal/QFMT.lean",
+    *sorted((ROOT / "formal/QFMT").rglob("*.lean")),
+]
 GATE_DIGEST = re.compile(r"Reviewed content digest: `sha256:([0-9a-f]{64})`")
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 EXPECTED_UV_LOCK_SHA256 = "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
@@ -121,7 +125,7 @@ lock_digest = hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest()
 if lock_digest != EXPECTED_UV_LOCK_SHA256:
     fail(f"unexpected uv.lock digest: {lock_digest}")
 
-for lean_file in sorted((ROOT / "formal").rglob("*.lean")):
+for lean_file in PROJECT_LEAN_FILES:
     source = lean_file.read_text(encoding="utf-8")
     match = FORBIDDEN_LEAN.search(source)
     if match:

@@ -13,7 +13,7 @@ Review date: 2026-07-25
 Rung-0 release base:
 `989592f6cf8e521492d7ebf5467f056a0e323510`
 
-Reviewed content digest: `sha256:cda8bf61e873b273b7e903f914b8f58f1eccadc2275518e1afb27cfd7ff25136`
+Reviewed content digest: `sha256:1cd19367cec5d780b9ebff075ce49ade2d02fcafe9a1791958fe26bfd1d7d039`
 
 Independent internal reviewers:
 
@@ -133,6 +133,21 @@ git diff --check
 
 Every command returned exit status zero. The full package build completed
 1,611 jobs. The Python environment used CPython 3.12.12 and pytest 8.4.2.
+
+### CI source-scan correction
+
+After the first remote run, the structural scanners were narrowed from every
+Lean file recursively under `formal/` to the canonical project sources
+`formal/QFMT.lean` and `formal/QFMT/**/*.lean`. On a fresh CI checkout,
+`formal/.lake/packages/` contains dependency source, and scanning it treated
+an `unsafe` declaration inside `LeanSearchClient` as if it belonged to QFMT.
+The Lean build itself had completed all 1,611 jobs successfully.
+
+The corrected scanners retain the complete no-admission policy for QFMT-owned
+source while excluding pinned third-party dependency implementation. Both
+pre-gate validators, the strict Rung-1 validator, and `make rung1` pass with
+the refreshed content digest above. No mathematical declaration or evidence
+status changed in this correction.
 
 ## Promotion blocker
 

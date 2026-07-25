@@ -83,6 +83,10 @@ FORBIDDEN_LEAN = re.compile(
     r"\b(?:sorry|admit|sorryAx|native_decide|unsafe)\b|^\s*axiom\b",
     re.MULTILINE,
 )
+PROJECT_LEAN_FILES = [
+    ROOT / "formal/QFMT.lean",
+    *sorted((ROOT / "formal/QFMT").rglob("*.lean")),
+]
 MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 GATE_PATH = Path("reviews/rung-0-gate.md")
 GATE_DIGEST = re.compile(r"Reviewed content digest: `sha256:([0-9a-f]{64})`")
@@ -308,7 +312,7 @@ for speculative_id in (
     if status_by_id.get(speculative_id) != "Speculation":
         fail(f"{speculative_id} must remain Speculation at the rung-zero gate")
 
-for lean_file in sorted((ROOT / "formal").rglob("*.lean")):
+for lean_file in PROJECT_LEAN_FILES:
     text = lean_file.read_text()
     match = FORBIDDEN_LEAN.search(text)
     if match:
