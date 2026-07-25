@@ -12,8 +12,10 @@ Every material claim must be labeled as exactly one of:
 
 1. **Lean-verified** -- the precise theorem builds under the documented axioms.
 2. **Verified computation** -- a deterministic checker validates the artifact.
-3. **Experimental** -- supported by registered data and uncertainty analysis.
-4. **Conjecture** -- mathematically precise but unproved.
+3. **Experimental** -- supported by preregistered physical-device or
+   physical-system observations, retained raw data, and uncertainty analysis.
+4. **Conjecture** -- a precise mathematical or operational target with fixed
+   definitions and hypotheses but no accepted proof or validation.
 5. **Speculation** -- motivating interpretation without a formal bridge.
 
 Never describe a derived functor as a quantum gate unless an explicit encoding

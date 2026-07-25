@@ -1,15 +1,43 @@
 TECTONIC ?= tectonic
+UV ?= uv
+TECTONIC_BUNDLE ?= https://relay.fullyjustified.net/default_bundle_v33.tar
+TECTONIC_BUNDLE_DIGEST := 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c
+TECTONIC_BUNDLE_CACHE_KEY := https,58,,47,,47,relay.fullyjustified.net,47,default_bundle_v33.tar
+SOURCE_DATE_EPOCH ?= 1784937600
 SOURCE := QFMT_Project_Plan.tex
 PDF := QFMT_Project_Plan.pdf
 
-.PHONY: all pdf clean
+.PHONY: all toolchain pdf formal axioms python-lock pre-gate spec rung0 clean
 
-all: pdf
+all: rung0
 
-pdf: $(PDF)
+toolchain:
+	@test "$$($(TECTONIC) --version)" = "Tectonic 0.16.9"
+	@test "$$($(UV) --version | cut -d ' ' -f 1-2)" = "uv 0.11.32"
+	@$(UV) run --frozen python -c 'import platform; assert platform.python_version() == "3.12.12"'
+	@CACHE_DIR="$$($(TECTONIC) -X show user-cache-dir)"; test "$$(cat "$$CACHE_DIR/hashes/$(TECTONIC_BUNDLE_CACHE_KEY)")" = "$(TECTONIC_BUNDLE_DIGEST)"
 
-$(PDF): $(SOURCE)
-	$(TECTONIC) $(SOURCE)
+pdf:
+	SOURCE_DATE_EPOCH=$(SOURCE_DATE_EPOCH) $(TECTONIC) --only-cached --bundle $(TECTONIC_BUNDLE) $(SOURCE)
+
+formal:
+	cd formal && lake build
+
+axioms:
+	cd formal && lake env lean QFMT/AxiomAudit.lean
+
+python-lock:
+	$(UV) lock --check
+	$(UV) sync --frozen
+	$(UV) run --frozen python -VV
+
+pre-gate:
+	$(UV) run --frozen python scripts/validate_rung0.py --allow-pending
+
+spec:
+	$(UV) run --frozen python scripts/validate_rung0.py
+
+rung0: toolchain pdf formal axioms python-lock spec
 
 clean:
 	$(TECTONIC) -X clean

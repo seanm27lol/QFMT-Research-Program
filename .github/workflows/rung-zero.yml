@@ -1,0 +1,73 @@
+name: Validate rung 0
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TECTONIC_BUNDLE: https://relay.fullyjustified.net/default_bundle_v33.tar
+      TECTONIC_BUNDLE_DIGEST: 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c
+      SOURCE_DATE_EPOCH: "1784937600"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: "0.11.32"
+
+      - name: Provision exact Python
+        run: |
+          uv python install 3.12.12
+          uv lock --check
+          uv sync --frozen
+          uv run --frozen python -c 'import platform; assert platform.python_version() == "3.12.12"'
+
+      - name: Install exact Tectonic release
+        run: |
+          curl -L \
+            https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.16.9/tectonic-0.16.9-x86_64-unknown-linux-gnu.tar.gz \
+            -o /tmp/tectonic.tar.gz
+          echo "f3c825128095dc3399ea11c08c18035b33050a216930c295c79e8eb11bd21de4  /tmp/tectonic.tar.gz" |
+            sha256sum -c -
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf /tmp/tectonic.tar.gz -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Prime and verify exact TeX bundle
+        run: |
+          "$HOME/.local/bin/tectonic" --version
+          "$HOME/.local/bin/tectonic" --bundle "$TECTONIC_BUNDLE" QFMT_Project_Plan.tex
+          CACHE_DIR="$("$HOME/.local/bin/tectonic" -X show user-cache-dir)"
+          test -d "$CACHE_DIR/data/$TECTONIC_BUNDLE_DIGEST"
+          test "$(cat "$CACHE_DIR/hashes/https,58,,47,,47,relay.fullyjustified.net,47,default_bundle_v33.tar")" = "$TECTONIC_BUNDLE_DIGEST"
+
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf |
+            sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lean dependencies
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.elan/toolchains
+            formal/.lake
+          key: qfmt-${{ hashFiles('formal/lake-manifest.json') }}
+
+      - name: Fetch Mathlib cache
+        working-directory: formal
+        run: lake exe cache get
+
+      - name: Run complete rung-zero gate
+        run: make rung0
+
+      - name: Confirm reproducible tracked outputs
+        run: git diff --exit-code

@@ -1,0 +1,513 @@
+# Finite Poincaré-shadow theorem dependency graph
+
+This is the rung-0 dependency contract for the first QFMT benchmark. It is a
+map of theorem targets and evidence gates, not a report of completed
+formalization. Each node carries the status assigned in
+`spec/CLAIM_LEDGER.md`: precise mathematical targets and frozen operational
+predictions may begin as **Conjecture**, while untyped or unconstructed
+physical-realization and compiler bridges begin as **Speculation**. A node
+becomes **Lean-verified** only when
+its exact statement builds under the pinned formal toolchain and its axioms
+and meaning have been audited. Compiler artifacts may instead become
+**Verified computation**, and device results may become **Experimental**.
+The sole Lean-verified node at this checkpoint is the coordinate-arithmetic
+scaffold `R1a` (`QFMT-SCAFFOLD-001`); it supplies no geometric semantics.
+
+In particular, this document does not claim that a Fourier--Mukai functor is a
+quantum gate, that a finite charge shadow determines the derived functor, or
+that preservation of one bilinear form constructs a topological wall.
+
+## Frozen benchmark types
+
+The convention card must select an elliptic curve \(E\), its dual
+\(\widehat E\), projections, a normalized Poincaré kernel \(\mathcal P\), and
+the shift/sign convention used for its Fourier--Mukai transform. The frozen
+numerical-coordinate map is intended to record
+
+\[
+\nu_E([\mathcal F])
+  =(\operatorname{rank}\mathcal F,\deg\mathcal F)\in\mathbb Z^2
+\]
+
+on \(N(E)=K_0^{\mathrm{num}}(E)\), with an analogous
+\(\nu_{\widehat E}\) on the target.
+
+The candidate integral action is
+
+\[
+S_{\mathbb Z}(r,d)=(d,-r),\qquad
+S_{\mathbb Z}=
+\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+
+This matrix is a theorem target, not a convention that may be assumed to prove
+the geometric claim. Changing kernel normalization, transform direction, or
+derived shift can change signs. The source theorem and sanity checks on
+skyscraper and degree-zero line bundles must fix the convention before node
+`G1` can close.
+
+The primary modulus is \(n_0=2\). More generally, for \(n\ge 2\), define
+
+\[
+L_n=(\mathbb Z/n\mathbb Z)^2,\qquad
+\rho_n:\mathbb Z^2\longrightarrow L_n,
+\]
+
+and the alternating forms
+
+\[
+\omega_{\mathbb Z}((r,d),(r',d'))=rd'-dr',
+\quad
+\omega_n=\omega_{\mathbb Z}\pmod n.
+\]
+
+The condition \(n\ge2\) is part of a finite operational benchmark. Lean may
+also prove algebraic lemmas for broader `ZMod n` conventions, but those must
+not be used to call \(n=0\) or \(n=1\) a nontrivial finite anyon model.
+Modulus \(2\) deliberately erases the sign because \(-1=1\); therefore
+\(n=3\) is the mandatory sign-sensitive reference calculation, but not yet an
+operational \(D(\mathbb Z_3)\) wall target.
+
+## Dependency DAG
+
+```mermaid
+flowchart TD
+  G0["G0: normalization and numerical-charge specification"]
+  G1["G1: Poincaré transform induces S_Z"]
+  A0["A0: integral algebra of S_Z"]
+  R1a["R1a: coordinate formula commutes with reduction"]
+  R1b["R1b: geometric numerical action descends mod 2"]
+  S1["S1: S_n preserves omega_n"]
+  I1["I1: inverse and order laws"]
+  C1["C1: numerical composition law"]
+  E0["E0: explicit finite label encoding"]
+  E1["E1: encoded commuting square"]
+  T0["T0: fusion/braiding/twist audit"]
+  H0["H0: formal label-register unitary"]
+  Q0["Q0: physical unitary/isometric/CPTP realization"]
+  IR0["IR0: typed IR and denotational semantics"]
+  L0["L0: certified lowering correctness"]
+  V0["V0: exact/noiseless validation"]
+  X0["X0: frozen preregistration and controls"]
+  X1["X1: reproducible noisy software simulation"]
+  X2["X2: hardware evidence"]
+
+  G0 --> G1
+  G0 --> A0
+  G1 --> R1b
+  R1a -. "arithmetic lemma only; G1 is mandatory" .-> R1b
+  A0 --> S1
+  R1a --> S1
+  R1a --> I1
+  A0 --> I1
+  G1 --> C1
+  I1 --> C1
+  E0 --> E1
+  R1b --> E1
+  E1 --> T0
+  E1 --> H0
+  T0 --> Q0
+  E1 --> Q0
+  H0 --> Q0
+  H0 --> IR0
+  Q0 -. "required for defect/physical scope" .-> IR0
+  IR0 --> L0
+  L0 --> V0
+  V0 --> X0
+  X0 --> X1
+  X1 --> X2
+```
+
+The arrows are proof/evidence dependencies. They are not all functors and do
+not assert that experimental evidence proves upstream mathematics.
+`A0`, `S1`, `I1`, and `C1` are also mandatory rung-1 review gates before the
+program promotes encoding work, although the bare definition of the
+independent label set `E0` does not logically depend on those matrix theorems.
+
+## Planned formal and evidence modules
+
+These are ownership boundaries, not claims that the files or theorems already
+exist. Names may change only together with this graph and the claim ledger.
+
+| Nodes | Planned primary artifact | Boundary |
+|---|---|---|
+| `G0`, `G1` | `formal/QFMT/EllipticGeometry.lean` plus a reviewed source card | Selected curve, numerical \(K\)-group coordinates, kernel convention, and the geometric-to-numerical theorem; do not replace missing geometry with the matrix definition |
+| `R1a` | existing `formal/QFMT/Specification.lean` | Lean-verified coordinate formula/reduction compatibility only; no \(E\), \(K\)-theory, or Fourier--Mukai semantics |
+| `A0`, `S1`, `I1` | `formal/QFMT/EllipticCharge.lean` | Exact integral and `ZMod` algebra, including mod-2 and mod-3 examples |
+| `R1b` | `formal/QFMT/EllipticFiniteDescent.lean` | Transfer from the separately proved geometric numerical action to the mod-2 numerical quotient |
+| `C1` | `formal/QFMT/EllipticKernelNumerics.lean` | Numerical shadow of identity, convolution order, and inverse transform |
+| `E0`, `T0` | `formal/QFMT/QuantumDoubleLabels.lean` | \(D(\mathbb Z_2)\) labels, character convention, fusion, braiding, and twist |
+| `E1` | `formal/QFMT/FiniteComparison.lean` | The four-element comparison square, depending on both finite charge and label modules |
+| `H0` | `formal/QFMT/LabelRegister.lean` | Formal finite Hilbert-space permutation only |
+| `Q0` | `formal/QFMT/PhysicalRealization.lean` | A future explicitly selected code/defect/process; must not be populated with an assumed bridge |
+| `IR0` | `formal/QFMT/IR/Syntax.lean` and `formal/QFMT/IR/Semantics.lean` | Typed syntax and denotation, with label-only and physical scopes distinguished |
+| `L0` | `formal/QFMT/CompilerSoundness.lean` and `compiler/` | Lowering relation, checker soundness, emitted artifact, and certificate |
+| `V0` | `models/elliptic/`, `models/quantum_double/`, and `experiments/simulation/` | Exact reference vectors and pinned noiseless checks |
+| `X0` | `registrations/` | Immutable protocol, prediction, controls, and decision rule |
+| `X1` | `experiments/simulation/` | Reproducible noisy software artifacts and analysis; eligible for Verified computation, not Experimental |
+| `X2` | `experiments/hardware/` | Registered physical-device observations, raw data, calibration provenance, uncertainty analysis, and decision |
+
+The rung-zero file `formal/QFMT/Specification.lean` verifies one elementary
+well-typed coordinate identity. That scaffold result does not discharge
+`G1`, `R1b`, `E0`, `Q0`, or any other semantic bridge in this table.
+
+## Node contracts and gates
+
+### G0 — normalization and numerical-charge specification
+
+**Artifact, not a theorem.** Record \(E\), \(\widehat E\), \(\mathcal P\),
+projection and transform direction, numerical \(K\)-group convention, basis
+order, and derived-shift sign. Cite the exact source proposition used for
+`G1`. The frozen curve is
+\(y^2z=x^3-xz^2\) with \(O=[0:1:0]\), as specified in `QFMT-SPEC.md`.
+
+**Gate:** review by an algebraic geometer or an equally explicit source audit;
+compute the predicted images of at least a skyscraper sheaf and a normalized
+degree-zero line bundle. A basis matrix written without these choices does not
+pass.
+
+### G1 — geometric-to-numerical action
+
+**Target: Conjecture `QFMT-FM-001`.** For the selected admissible objects,
+
+\[
+\nu_{\widehat E}\!\left(
+  N(\Phi_{\mathcal P})([\mathcal F])
+\right)
+=S_{\mathbb Z}\,\nu_E([\mathcal F]).
+\]
+
+There are two sharply different formal outcomes:
+
+1. A theorem that accepts the geometric action as an explicit hypothesis or
+   imported reviewed premise is only a **conditional Lean theorem**. The Lean
+   kernel checks the implication from that premise; it does not check the
+   premise. Such a result may support later conditional development, but it
+   does not upgrade `QFMT-FM-001`, which remains a Conjecture.
+2. An unconditional Lean-verified `QFMT-FM-001` requires actual formal
+   definitions of the selected elliptic curve, numerical \(K\)-groups,
+   normalized Poincaré kernel, derived transform, and induced numerical map,
+   followed by a proof of the displayed equality without assuming that
+   equality or an equivalent geometric-action premise.
+
+If the geometric bridge is absent, a proved matrix formula must be named and
+documented as an algebraic model or conditional theorem, not as a
+machine-checked Fourier--Mukai theorem. An explicit hypothesis can leave a
+clean `#print axioms` result, so the semantic hypothesis audit is mandatory.
+
+**Gate for the Conjecture before full formalization:** source-level proof or
+precise cited theorem, including the frozen anchors
+\(\Phi_{\mathcal P}(\mathcal O_E)\simeq k(0)[-1]\) and
+\(\Phi_{\mathcal P}(k(x))\simeq\mathcal P_x\), plus semantic review. This
+review does not itself award Lean-verified status.
+
+**Additional gate to upgrade `QFMT-FM-001` to Lean-verified:** the actual
+geometric/derived bridge described above is formalized; the unconditional
+theorem builds without admissions or a project axiom; `#print axioms` is
+recorded; and reviewers confirm that no hypothesis restates the desired
+action. The rank-degree shadow remains non-faithful and does not identify
+functors or kernels.
+
+### A0 — integral algebra of the candidate matrix
+
+**Targets: Conjecture, contributing to `QFMT-FM-002`.**
+
+\[
+\det S_{\mathbb Z}=1,\quad
+\omega_{\mathbb Z}(S_{\mathbb Z}x,S_{\mathbb Z}y)
+=\omega_{\mathbb Z}(x,y),\quad
+S_{\mathbb Z}^2=-I,\quad S_{\mathbb Z}^4=I.
+\]
+
+**Gate:** placeholder-free Lean proofs, edge examples including zero and
+negative coordinates, axiom audit. These elementary algebra results do not
+close `G1`.
+
+### R1a — coordinate reduction scaffold
+
+**Status: Lean-verified `QFMT-SCAFFOLD-001`.** For the structures and maps
+defined in `formal/QFMT/Specification.lean`, there is a well-typed coordinate
+formula \(S_n:L_n\to L_n\) such that
+
+\[
+\rho_n(S_{\mathbb Z}x)=S_n(\rho_n x)
+\]
+
+for every \(n\) and every defined coordinate charge \(x\). The checked
+declaration is `QFMT.reduceCharge_numericalPoincareAction`; its recorded axiom
+audit is `[propext, Quot.sound]`.
+
+This theorem mentions neither the selected elliptic curve nor a numerical
+\(K\)-group, Poincaré bundle, Fourier--Mukai functor, or induced geometric
+map. The name of the coordinate formula is not evidence that geometry induces
+it. In particular, `R1a` does **not** prove `G1` or `R1b`.
+
+**Maintenance gate:** pinned full build and direct compile pass, no forbidden
+admissions, the stated axiom audit is reproduced, and the theorem retains its
+coordinate-only docstring and hypotheses.
+
+### R1b — geometric finite descent
+
+**Target: Conjecture `QFMT-FIN-001` at \(n=2\), dependent on
+`QFMT-FM-001`.** Construct the quotient homomorphism induced by the actual
+numerical action
+
+\[
+\overline\Phi_{\mathcal P}:
+\overline N_2(E)\longrightarrow\overline N_2(\widehat E)
+\]
+
+and prove that it is \((\bar r,\bar d)\mapsto(\bar d,\bar r)\) in the frozen
+coordinates. Also state exactly what the quotient map forgets:
+charges differing by \(2\mathbb Z^2\) become indistinguishable, and no object-
+or morphism-level derived information is recovered from the quotient.
+
+`R1a` may close the final coordinate calculation only after `G1` identifies
+the actual numerical transform with the defined matrix. Without `G1`, reusing
+`R1a` merely re-proves a fact about a chosen formula and leaves
+`QFMT-FIN-001` a Conjecture.
+
+**Gate:** `QFMT-FM-001` has passed its geometric and semantic gate; the
+numerical quotient map and induced homomorphism are constructed; the Lean
+descent square passes; all four mod-2 inputs are checked; and the separate
+mod-3 calculation preserves the integral sign convention. Reduction is a
+quotient of numerical charges, not a functor from
+\(D^b\operatorname{Coh}(E)\) unless such a functor is separately constructed.
+
+### S1 — finite symplectic preservation
+
+**Target: Conjecture.**
+
+\[
+\omega_n(S_nx,S_ny)=\omega_n(x,y).
+\]
+
+**Gate:** Lean theorem derived from definitions or `A0`/`R1a`, plus exhaustive
+finite checking for the first modulus as independent verified computation.
+This establishes preservation of the chosen alternating form only.
+
+It does **not** by itself establish preservation of the fusion, braiding,
+topological-spin, dagger, or positivity data of \(D(\mathbb Z_n)\).
+
+### I1 — inverse and finite composition identities
+
+**Targets: Conjecture `QFMT-FM-002` at the integral/categorical boundary.**
+
+\[
+S_n^{-1}=-S_n,\qquad S_n^2=-I,\qquad S_n^4=I.
+\]
+
+Composition must use a declared order, so that matrix multiplication, function
+composition, kernel convolution, IR sequencing, and circuit sequencing are
+not silently reversed.
+
+**Gate:** Lean inverse and composition theorems, left/right inverse tests, and
+boundary cases such as \(n=2\), where \(-I=I\). Matrix invertibility does not
+prove that the original derived functor is an equivalence.
+
+### C1 — compatibility with geometric composition
+
+**Target: Conjecture `QFMT-FM-002`.** For each separately admissible pair of
+kernels whose
+convolution is defined, numerical actions compose in the declared order:
+
+\[
+A_{K_2\star K_1}=A_{K_2}A_{K_1}.
+\]
+
+For the initial Poincaré benchmark, the minimal consequence is agreement of
+the numerical inverse/composite with the reviewed inverse-transform
+convention. This node is stronger than `I1`: it connects matrix algebra back
+to kernels.
+
+**Gate:** precise hypotheses on kernels and transforms, identity kernel,
+inverse candidate, and convolution order; source or formal proof; semantic
+review. Do not infer equality or natural isomorphism of functors from equality
+of their \(2\times2\) numerical matrices.
+
+### E0 — explicit finite label encoding
+
+The primary simple algebraic label set \(L_2\) must be related to the actual
+label convention for \(D(\mathbb Z_2)\), naturally
+\(\widehat{\mathbb Z_2}\times\mathbb Z_2\), with electric label first. The
+frozen identification is \(j(e)(m)=(-1)^{em}\). A later identification
+\(\widehat{\mathbb Z_n}\cong\mathbb Z_n\) must record the chosen character,
+root of unity, flux/electric order, and sign.
+
+**Target: Conjecture `QFMT-ANY-001`.** A bijection `encodeLabel` with an
+explicit inverse, not an analogy between coordinate pairs.
+
+**Gate:** Lean bijection and inverse laws; checked enumeration for the first
+modulus. No Hilbert-space or hardware language is licensed yet.
+
+### E1 — encoded finite commuting square
+
+**Target: Conjecture `QFMT-CMP-001`.** The frozen mod-2 electric--magnetic
+swap \(W_{\mathrm{EM}}(e,m)=(m,e)\) satisfies
+
+\[
+W_{\mathrm{EM}}\circ\operatorname{encodeLabel}
+=\operatorname{encodeLabel}\circ S_2.
+\]
+
+**Gate:** Lean pointwise or function equality and exhaustive finite check.
+This is the first finite QFMT-shadow comparison square. It says nothing yet
+about whether \(W_{\mathrm{EM}}\) is a lawful topological defect or physical
+process.
+
+### T0 — topological-data audit
+
+**Targets: Conjectures `QFMT-ANY-001` and `QFMT-ODD-001`.** Determine, rather
+than assume, whether the mod-2 \(W_{\mathrm{EM}}\), or any later selected
+\(W_n\), preserves:
+
+1. vacuum and fusion;
+2. the full braiding/modular pairing;
+3. topological spin; and
+4. any required orientation or dagger structure.
+
+At \(n=2\), the frozen swap is intended to preserve the selected fusion,
+quadratic, and braiding functions, but this remains to be checked on all
+finite cases. The alternating form on rank-degree charges is not automatically the
+bilinear/quadratic data of the quantum double. In particular, a sign that is
+harmless for symplectic algebra can reverse topological spin. If the audit
+finds an anti-braided or orientation-reversing action, the result must be
+reported with that type; it must not be advertised as a transparent
+orientation-preserving wall.
+
+**Gate:** formulas and finite tests first, then Lean theorems for the selected
+model. A failed spin/braiding gate is a valid negative result and blocks the
+strong wall claim without invalidating `G1`--`E1`.
+
+### H0 — formal label-register unitary
+
+**Target: Conjecture `QFMT-LAB-001`.** Linearly extend the four-element
+permutation \(W_{\mathrm{EM}}\) to the explicitly defined basis of
+\(\ell^2(A_2)\), and prove that this finite permutation matrix is unitary.
+
+A permutation of a finite orthonormal basis gives a unitary algebraic model
+once that Hilbert-space encoding is defined. That fact alone does not prove
+fault tolerance, locality, realizability by a domain wall, or passive
+topological protection.
+
+**Gate:** typed label-register Hilbert space, inner product, normalization,
+inverse/unitarity proof, and explicit basis-action comparison. The theorem and
+prose must retain “formal label register” scope.
+
+### Q0 — physical realization
+
+**Current status: Speculation `QFMT-REAL-001`.** To upgrade it to a precise
+conjecture, construct an explicit process on a stated physical/code state
+space and freeze a theorem asserting it is unitary, isometric, or CPTP, with
+encoding/decoding correctness extending `E1`.
+
+**Gate:** typed physical state space, preparation and sector observables,
+locality/defect data actually claimed, unitary/isometric/channel semantics,
+normalization or trace-preservation proof, and an explicit comparison
+theorem. Without this node, use “finite charge-label action” or “label-register
+unitary,” not “QFMT gate” or “topological wall.”
+
+### IR0 — typed intermediate representation
+
+**Current status: Speculation `QFMT-COMP-001`.** To upgrade it to a
+conjecture, define a minimal IR whose denotation includes the selected
+\(W_{\mathrm{EM}}\); prove identity and sequence semantics and represent the
+encoding convention without an untyped QASM string. A label-register-only IR
+may depend on `H0` without claiming `Q0`; a defect/physical IR must also depend
+on `Q0`.
+
+**Gate:** Lean-verified denotational semantics or an equivalently small
+trusted checker, round-trip tests, and explicit global-phase policy. No rewrite
+rule is accepted merely because PyZX performs it.
+
+### L0 — certified lowering
+
+**Current status: Speculation `QFMT-COMP-001`.** Once the syntax, semantics,
+and checker statement are frozen, the target conjecture is that lowering
+emits a circuit \(c\) and certificate \(\pi\) such that the pinned checker
+verifies
+
+\[
+\llbracket c\rrbracket
+=\llbracket \text{IR operation}\rrbracket
+\]
+
+under the declared qubit/qudit encoding and global-phase convention.
+
+**Gate:** exact compiler/checker versions, deterministic certificate check,
+negative corrupted-certificate tests, retained IR/circuit/certificate hashes,
+gate set, ancillas, measurements, and resource counts. A PyZX success message
+without the retained witness and checker invocation is insufficient.
+
+If Qiskit subsequently transpiles \(c\), retain both circuits, the seed,
+backend basis and layout, and a new semantic/equivalence check. The certificate
+for the pre-transpiled circuit does not automatically certify the transpiled
+artifact.
+
+### V0 — exact and noiseless validation
+
+**Target status after completion: Verified computation.** Exhaustively compare
+the finite label action where feasible, evaluate the emitted circuit on the
+full basis for the first modulus, and reproduce the intended noiseless
+observable.
+
+**Gate:** pinned environment, deterministic seeds, machine-readable outputs,
+hashes, independent checker result, and deliberate failure tests. Simulation
+corroborates the lowering; it does not replace `L0`.
+
+### X0 — preregistration
+
+**Artifact, not evidence after the fact.** Before calibrated-noise or hardware
+runs, freeze the primary observable, predicted transformation, effect-size or
+equivalence threshold, shot count, device eligibility, transpiler settings and
+seeds, controls, exclusions, uncertainty method, and decision branches.
+
+**Gate:** timestamped immutable registration whose hash is referenced by every
+result. Hardware access must not occur first.
+
+### X1 — noisy simulation
+
+**Target status after completion: Verified computation.** Test the frozen
+charge-label/process observable across pinned software noise models and
+controls. Sampling does not make a software run Experimental when its
+environment, pseudorandom seeds, inputs, and checker are exactly reproducible.
+
+**Gate:** raw and summarized outputs, uncertainty intervals, all seeds and
+noise parameters, exact circuit hashes, and comparison with the preregistered
+decision rule. A favorable simulation is not evidence for the geometric node
+`G1`.
+
+### X2 — physical-device run
+
+**Target status after completion: Experimental.** Observe a physical quantum
+device using interleaved controls and candidate circuits under the
+preregistered protocol. This label requires registered physical observations
+and uncertainty analysis; a simulator cannot earn it.
+
+**Gate:** raw counts, backend and job identifiers, submitted and transpiled
+circuits, final layouts, calibration snapshots, sessions, seeds, timestamps,
+exclusions, uncertainty analysis, and preferably a second device window.
+Device agreement supports the operational implementation under tested
+conditions; it does not prove a D-brane realization or a general
+Fourier--Mukai-to-anyon functor.
+
+## Evidence stop rules
+
+- If `G1` lacks a reviewed sign/shift convention, later code may test the
+  abstract matrix \(S\), but it may not call it the Poincaré action.
+- If only `R1a` is available, all claims remain about a defined coordinate
+  formula; even a correct modular truth table is not a finite
+  Fourier--Mukai shadow.
+- If `R1b` is available without any later encoding, claims stop at a lossy
+  numerical quotient.
+- If `T0` fails braiding or spin preservation, classify the precise
+  orientation/anti-braided behavior or stop at the finite charge action.
+- If `Q0` is absent, do not use “gate,” “channel,” or “physical QFMT.”
+- If `L0` lacks a checked certificate, experiments use an uncertified
+  implementation and must say so.
+- If `X0` was not frozen before access, results are exploratory, not
+  preregistered confirmatory evidence. In particular, a physical-device result
+  cannot receive **Experimental** status under this program's gate.
+
+These branches are intended outcomes of the research design, not excuses to
+weaken a theorem statement after observing a failure.

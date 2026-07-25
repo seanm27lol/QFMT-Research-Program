@@ -1,0 +1,104 @@
+# QFMT Claim Ledger
+
+Version: 0.1
+
+Specification: [`../QFMT-SPEC.md`](../QFMT-SPEC.md)
+
+## Status policy
+
+Every material claim has exactly one status:
+
+- **Lean-verified**
+- **Verified computation**
+- **Experimental**
+- **Conjecture**
+- **Speculation**
+
+The status describes evidence present in this repository, not general
+acceptance in the literature. Definitions and benchmark decisions are not
+claims. Literature references establish provenance only. A claim is upgraded
+only when its complete upgrade gate is satisfied; a partial artifact does not
+change the label.
+
+Ledger version 0.1 has exactly one **Lean-verified** claim:
+`QFMT-SCAFFOLD-001`, a coordinate-arithmetic compatibility theorem. It also
+has exactly one narrow **Verified computation** claim, `QFMT-TOOL-001`, for
+the recorded reproducibility audit. It has no **Experimental** claim. Neither
+result upgrades any geometric, Fourier--Mukai, anyon, defect, or physical
+bridge.
+
+## Ledger
+
+| Stable ID | Exact claim | Status | Current evidence artifact | Dependencies | Falsification or upgrade gate |
+|---|---|---|---|---|---|
+| `QFMT-GEO-001` | The cubic \(y^2z=x^3-xz^2\) with \(O=[0:1:0]\) is the selected smooth projective elliptic curve over \(\mathbb C\), with the stated principal polarization and normalized Poincaré bundle. | **Conjecture** | Theorem card only: `QFMT-SPEC.md §8`; external provenance in `QFMT_Project_Plan.tex` | none | **Falsify:** singularity, wrong origin, or failed normalization. **Upgrade:** named Lean theorem(s), or a deterministic exact algebraic checker plus reviewed construction of the remaining geometric data. |
+| `QFMT-NUM-001` | Rank and degree descend to, and jointly give, the selected isomorphisms \(N(E)\simeq\mathbb Z^2\) and \(N(\widehat E)\simeq\mathbb Z^2\). | **Conjecture** | Theorem card only: `QFMT-SPEC.md §8`; no local proof artifact | `QFMT-GEO-001` | **Falsify:** numerical equivalence retains an additional class or identifies distinct rank--degree pairs. **Upgrade:** exact Lean theorem or reviewed deterministic calculation from a precise presentation of numerical \(K_0\). |
+| `QFMT-FM-001` | For the frozen transform convention and rank--degree column vectors, \(N(\Phi_{\mathcal P})(r,d)=(d,-r)\), with matrix \(\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\). | **Conjecture** | Theorem card only: `QFMT-SPEC.md §8`; no local proof artifact | `QFMT-GEO-001`, `QFMT-NUM-001` | **Falsify:** either sign anchor gives a different column, or a reviewed convention audit finds a shift/projection mismatch. **Upgrade:** placeholder-free Lean theorem with `lake build`, axiom audit, and semantic review; a checked exact computation may independently earn status `Verified computation` if the ledger splits that claim. |
+| `QFMT-MAT-001` | The defined integral matrix satisfies \(S_{\mathrm{FM}}^2=-I\), \(S_{\mathrm{FM}}^4=I\), and \(S_{\mathrm{FM}}^{-1}=-S_{\mathrm{FM}}\). | **Conjecture** | Theorem card only: `QFMT-SPEC.md §8`; no local proof artifact | none; this is matrix algebra about the frozen formula | **Falsify:** any matrix identity fails on exact multiplication. **Upgrade:** placeholder-free Lean theorem with direct examples and axiom audit. This claim cannot upgrade `QFMT-FM-002`. |
+| `QFMT-FM-002` | The reverse normalized Poincaré transform and kernel convolution satisfy the frozen categorical inverse/composite statement, including inversion pullback and cohomological shift; its numerical consequence agrees with the selected matrix convention. | **Conjecture** | Theorem card only: `QFMT-SPEC.md §8`; no kernel or natural-isomorphism artifact | `QFMT-GEO-001`, `QFMT-FM-001`, `QFMT-MAT-001` | **Falsify:** the convolution order, reverse kernel, inversion pullback, shift, or induced numerical action differs from the frozen statement. **Upgrade:** construct the kernels/functors and natural isomorphisms, prove the convolution/composite theorem, run Lean and axiom audits where formalized, and perform semantic review. Matrix multiplication alone is insufficient. |
+| `QFMT-SCAFFOLD-001` | For the coordinate structures and maps defined in `formal/QFMT/Specification.lean`, reduction modulo every \(n\) commutes with the defined formula \((r,d)\mapsto(d,-r)\). | **Lean-verified** | `QFMT.reduceCharge_numericalPoincareAction` in `formal/QFMT/Specification.lean`; direct Lean 4.28/Mathlib v4.28 compile passes; axiom audit: `[propext, Quot.sound]` | none; this is about defined coordinates only | **Falsify/downgrade:** the exact file fails the pinned build, gains a forbidden admission, or its statement changes. This claim cannot upgrade `QFMT-FM-001` or `QFMT-FIN-001` without a separate geometric/numerical bridge theorem. |
+| `QFMT-TOOL-001` | The exact lock resolution, selected tool versions, and named reproducibility/build checks recorded for rung 0 produced the results stated in the toolchain audit and gate. | **Verified computation** | `TOOLCHAIN.md`, lockfiles, and `reviews/rung-0-gate.md`; deterministic version, lock, document-build, Lean-build/source-audit, and structural-check outputs recorded there | the exact audited files, hashes, commands, and host/tool versions named by those artifacts | **Falsify/downgrade:** a recorded command/output is inaccurate, the locks or hashes differ, or the checks fail to reproduce under the stated environment. Re-run the full audit after every pin change. This claim cannot upgrade any mathematical, compiler-semantic, physical, or experimental claim. |
+| `QFMT-FIN-001` | The numerical action descends to \(\overline N_2(E)\to\overline N_2(\widehat E)\) and is exactly \((\bar r,\bar d)\mapsto(\bar d,\bar r)\). | **Conjecture** | Frozen truth table: `QFMT-SPEC.md §6`; no checker output yet | `QFMT-FM-001` | **Falsify:** quotient descent fails or any truth-table row differs. **Upgrade:** Lean proof or deterministic exact checker with version, source hash, four-row output, and independently reviewed semantics. |
+| `QFMT-ODD-001` | For \(n>1\), \(q_n(e,m)=\zeta_n^{em}\) and \(S_n(e,m)=(m,-e)\) satisfy \(q_n(S_nx)=q_n(x)^{-1}\); for every \(n>2\), \(x=(1,1)\) witnesses failure of \(q_n\)-preservation. | **Conjecture** | Exact target and witness: `QFMT-SPEC.md §§2.4,8`; no local proof artifact | none; this is finite algebra under the frozen definitions | **Falsify:** the inverse-twist identity fails or the witness does not separate \(\zeta_n^{-1}\) from \(\zeta_n\) for some \(n>2\). **Upgrade:** placeholder-free Lean theorem or a deterministic symbolic certificate, including the \(n=2\) boundary case and all quantified hypotheses. |
+| `QFMT-ODDSEM-001` | The inverse-twist odd-\(n\) action has a correct categorical interpretation as an anti-braided, orientation-reversing, opposite-theory, or other precisely selected target. | **Speculation** | Semantic alternatives only: `QFMT-SPEC.md §§2.4,8`; no category, functor, or compatibility statement selected | `QFMT-ODD-001` plus future categorical input | **Falsify:** a proposed interpretation is ill-typed or fails its declared coherence/twist law. Upgrade to `Conjecture`: freeze one exact source category, target category, functor/defect, variance, and compatibility theorem. The algebraic claim alone does not upgrade this status. |
+| `QFMT-ANY-001` | The map \(W_{\mathrm{EM}}(\chi_e,m)=(j(m),j^{-1}(\chi_e))\) is an involutive fusion-label automorphism for \(D(\mathbb Z_2)\) preserving the selected quadratic and braiding data. | **Conjecture** | Typed definition: `QFMT-SPEC.md §4`; no local proof artifact | none | **Falsify:** failure on any of the four labels, fusion pairs, twist values, or braiding pairs. **Upgrade:** Lean theorem or exhaustive deterministic certificate covering every finite case and a convention audit. |
+| `QFMT-CMP-001` | The finite Fourier--Mukai shadow and electric--magnetic label permutation satisfy \(\iota_{\widehat E}\circ\overline\Phi_{\mathcal P}=W_{\mathrm{EM}}\circ\iota_E\). | **Conjecture** | Frozen square and truth table: `QFMT-SPEC.md §6`; no checked artifact | `QFMT-FIN-001`, `QFMT-ANY-001` | **Falsify:** one side is ill-typed or any truth-table row differs. **Upgrade:** extensional Lean proof plus deterministic truth-table certificate; record each artifact separately if they receive different evidence labels. |
+| `QFMT-LAB-001` | The linear extension of \(W_{\mathrm{EM}}\) is a unitary permutation on the formal label Hilbert space \(\ell^2(A_2)\). | **Conjecture** | Theorem card only: `QFMT-SPEC.md §8` | `QFMT-ANY-001` | **Falsify:** the matrix is not a bijective permutation or fails \(U^\dagger U=I\). **Upgrade:** Lean-verified finite-dimensional theorem or deterministic exact matrix certificate. The result must retain “label-register” scope. |
+| `QFMT-REAL-001` | The finite label comparison admits an explicit operational encoding and a unitary, isometric, or CPTP process satisfying the frozen operational square or channel equation. | **Speculation** | Operational contracts only: `QFMT-SPEC.md §§6.1,8,9`; no encoding or process | `QFMT-CMP-001`, `QFMT-LAB-001` | **Falsify:** no type-correct encoding exists, the process is not of its declared unitary/isometric/CPTP type, or the operational square/bound fails. Upgrade to `Conjecture`: freeze exact Hilbert spaces, encoding maps, process, input domain, equality/norm, and theorem. This claim has no topological-wall content. |
+| `QFMT-DEFECT-001` | The selected \(D(\mathbb Z_2)\) phase admits a genuine invertible categorical/topological defect whose coherent action on simple labels is \(W_{\mathrm{EM}}\). | **Speculation** | Categorical-defect contract only: `QFMT-SPEC.md §§6.2,8`; no defect category, wall object, or coherence theorem | `QFMT-CMP-001`, `QFMT-ANY-001` plus a precise \(D(\mathbb Z_2)\) categorical phase | **Falsify:** no such typed defect exists or its fusion/coherence/braiding/twist action differs. Upgrade to `Conjecture`: freeze the phase/category, defect hom-category, wall object, invertibility data, and induced-action theorem. An operational circuit or label permutation is insufficient. |
+| `QFMT-COMP-001` | A typed compiler can lower a declared label, operational, or defect input to diagrams and circuits while preserving that declared scope's semantics through checked certificates. | **Speculation** | Architecture only: `QFMT_Project_Plan.tex`; no QFMT IR or certificate checker | `QFMT-LAB-001` for label scope; `QFMT-REAL-001` for operational scope; `QFMT-DEFECT-001` for defect scope | **Falsify:** an untyped boundary, scope inflation, unchecked rewrite, or endpoint-only comparison. Upgrade to `Conjecture`: freeze IR syntax, scope-indexed denotation, lowering relation, and checker theorem. |
+| `QFMT-EXP-001` | A future preregistered implementation may realize the four-row label transition within a threshold and controls that have not yet been frozen. | **Speculation** | Observable/falsifier protocol skeleton: `QFMT-SPEC.md §9`; no immutable preregistration, threshold, or data | `QFMT-REAL-001`, `QFMT-COMP-001` | **Falsify:** after preregistration, any registered rejection branch fires. Upgrade to `Conjecture`: freeze the complete prediction, threshold, shots, controls, and analysis. Upgrade a separately versioned result to `Experimental` only with raw counts, circuits, layouts, seeds, calibration, job IDs, hashes, uncertainty analysis, controls, and a decision-rule pass. |
+| `QFMT-COND-001` | A condensed or liquid enhancement will add a proved continuity, exactness, convergence, or realization result relevant to QFMT. | **Speculation** | Long-term program only: `QFMT_Project_Plan.tex`; no bridge artifact | future finite realization | **Falsify:** proposed condensed structure adds no theorem or observable distinction. Upgrade to `Conjecture`: state a precise typed enhancement and theorem/obstruction target. |
+| `QFMT-DBRANE-001` | The verified finite pipeline may eventually support a D-brane realization or device interpretation. | **Speculation** | Motivation only: `QFMT_Project_Plan.tex`; explicit nonclaim in `QFMT-SPEC.md §10` | `QFMT-DEFECT-001`, `QFMT-REAL-001`, and an HMS/string-theory bridge as required by the exact future claim | **Falsify:** the selected categorical or operational model has no derived/D-brane semantics. Upgrade to `Conjecture`: provide an explicit finite realization functor and expert-reviewed theorem statement without conflating categorical and device claims. |
+| `QFMT-LANG-001` | The kernel and proof-carrying infrastructure may later contribute to a deliberately developed geometric-Langlands program. | **Speculation** | `LANGLANDS_AND_IUT_BRIDGES.md`; no Langlands object or functor implemented | substantial new curve/group/dual-group and categorical infrastructure | **Falsify:** no Hecke/eigensheaf/spectral compatibility target can be typed. Upgrade to `Conjecture`: freeze a selected \(C,G,\check G\), categories, functor, and a genuinely Langlands theorem target. |
+| `QFMT-IUT-001` | QFMT's proof-engineering discipline and limited elliptic/theta prerequisites may be useful in a separate IUT-literacy track. | **Speculation** | `LANGLANDS_AND_IUT_BRIDGES.md`; explicit nonclaim in `QFMT-SPEC.md §10` | none | **Falsify:** the proposed exercise does not faithfully model even the stated prerequisite/interface. **Upgrade:** requires an IUT-specific typed dependency and expert-reviewed theorem target; no QFMT result alone upgrades this claim. |
+
+## Dependency spine
+
+The first benchmark's scientific dependency order is:
+
+```text
+QFMT-MAT-001 ------------------------------> QFMT-FM-002
+                                                   ^
+                                                   |
+QFMT-GEO-001 --> QFMT-NUM-001 --> QFMT-FM-001 ----+
+                                          |
+                                          v
+                                  QFMT-FIN-001
+                                          |
+                                          v
+QFMT-ANY-001 ----------------------> QFMT-CMP-001
+      |                              /           \
+      v                             v             v
+QFMT-LAB-001 ----------------> QFMT-REAL-001   QFMT-DEFECT-001
+      \                             |             /
+       +----------------------------+------------+
+                                    |
+                                    v
+                             QFMT-COMP-001 --> QFMT-EXP-001
+
+QFMT-ODD-001 ----------------------> QFMT-ODDSEM-001
+
+QFMT-SCAFFOLD-001  [independent coordinate-arithmetic lemma; it may be
+                     reused only after the geometric bridge is proved]
+QFMT-TOOL-001      [independent reproducibility audit; no scientific edge]
+```
+
+`QFMT-LAB-001` can be completed as a formal label-register result without
+upgrading `QFMT-REAL-001` or `QFMT-DEFECT-001`. Operational realization and
+categorical-defect realization are separate branches; neither automatically
+upgrades the other. Likewise, a verified finite comparison does not
+automatically upgrade any physical, D-brane, Langlands, IUT, or condensed
+claim.
+
+## Status-change record
+
+| Date | Claim ID | Old status | New status | Evidence artifact and reviewer |
+|---|---|---|---|---|
+| 2026-07-25 | `QFMT-SCAFFOLD-001` | unregistered | **Lean-verified** | `formal/QFMT/Specification.lean`; direct compile and axiom audit |
+| 2026-07-25 | `QFMT-TOOL-001` | unregistered | **Verified computation** | `TOOLCHAIN.md`, lockfiles, and `reviews/rung-0-gate.md`; reproducibility audit only |
+| 2026-07-25 | all other listed claims | unregistered | status shown above | Rung-0 specification registration; no evidence upgrade |
+
+Future rows are append-only. If a claim changes materially, allocate a new
+stable ID or version the exact statement rather than silently rewriting its
+meaning.

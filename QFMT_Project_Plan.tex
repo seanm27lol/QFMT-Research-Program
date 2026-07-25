@@ -39,7 +39,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\textcolor{QFMTGray}{QFMT Research Program}}
-\rhead{\textcolor{QFMTGray}{Private Working Plan v0.1}}
+\rhead{\textcolor{QFMTGray}{Private Working Plan v0.2}}
 \cfoot{\textcolor{QFMTGray}{\thepage}}
 \renewcommand{\headrulewidth}{0.3pt}
 
@@ -90,7 +90,7 @@
   \color{white}
   \vspace*{1.0cm}
 
-  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.1}
+  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.2}
 
   \vspace{1.3cm}
   {\Huge\bfseries Quantum Fourier--Mukai\\[0.18em] Transform Research Program\par}
@@ -113,8 +113,8 @@
   \vfill
   \begin{tabular}{@{}ll@{}}
     \textbf{Program lead:} & Sean Mahdavian \\
-    \textbf{Prepared:} & July 19, 2026 \\
-    \textbf{Status:} & Foundational program design; no physical QFMT claimed \\
+    \textbf{Prepared:} & July 25, 2026 \\
+    \textbf{Status:} & Rung 0 specification complete; no physical QFMT claimed \\
     \textbf{Primary formal language:} & Lean 4 / Mathlib \\
     \textbf{Initial physical target:} & Finite topological codes and defects
   \end{tabular}
@@ -233,7 +233,7 @@ bridge to attempt, not an ornamental categorical reformulation.
 
 \subsection{Existing formal infrastructure}
 
-The \emph{Liquid-TQFT-lean-CMCM} repository is the strongest current
+The \emph{Liquid-TQFT-CMCM-cont.} implementation repository is the strongest current
 foundation \cite{liquidrepo}. Its reusable contributions include:
 
 \begin{itemize}
@@ -244,17 +244,25 @@ foundation \cite{liquidrepo}. Its reusable contributions include:
         condensed abelian groups, together with explicit negative results;
   \item algebraic Frobenius presentations with lawful monoidal and symmetric
         quotients;
+  \item a machine-checked algebraic commutative-Frobenius universal
+        equivalence;
+  \item a finite surface normal-form category, signature, and connected
+        reification results;
   \item finite diagonal torus/genus evaluations; and
   \item ribbon-category identities for quantum trace, dimension, and
         $S$-pairing.
 \end{itemize}
 
-Its limits are equally important. It does not yet formalize a geometric
-bordism category, a universal Frobenius classification theorem, a modular
-tensor category, a conventional finite-group/cocycle Dijkgraaf--Witten state
-sum, a Fukaya category, Fourier--Mukai kernels, or an anyonic encoding. Its
-tensor on $\CondAb$ is the ambient sheaf tensor rather than the liquid tensor,
-and tensor exactness is not established by the present code.
+Its limits are equally important. Its universal result is for the algebraic
+generators-and-relations source, not an equivalence with the geometric
+oriented bordism category. An unoriented geometric prelude exists, but
+orientation, collars, gluing, the geometric category, and its comparison with
+the algebraic source remain open. The repository also does not formalize a
+modular tensor category, a conventional finite-group/cocycle
+Dijkgraaf--Witten state sum, a Fukaya category, Fourier--Mukai kernels, or an
+anyonic encoding. Its tensor on $\CondAb$ is the ambient sheaf tensor rather
+than the liquid tensor, and tensor exactness is not established by the present
+code.
 
 \subsection{Existing experimental infrastructure}
 
@@ -408,9 +416,10 @@ calendar time alone.
 \midrule
 \endhead
 Specification & 0--2 mo. & \code{QFMT-SPEC}, glossary, category/type diagram,
-claim ledger, bibliography, and one selected benchmark. & Every arrow is
-type-correct; every physical claim names an observable and falsification
-condition. \\
+claim ledger, bibliography, one selected benchmark, and a reproducible
+toolchain. \textbf{Rung 0 complete July 25, 2026.} & Internal artifact gate
+passed; later scientific claim upgrades still require the named domain and
+semantic reviews. \\
 \addlinespace
 Finite FM shadow & 2--6 mo. & Poincar\'e transform on numerical charges and
 reduction modulo $n$, formalized in Lean. & Exact action, inverse/composition
@@ -420,9 +429,9 @@ Encoding and IR & 5--10 mo. & $D(\mathbb Z_n)$ encoding, ribbon/ZX IR, and
 certified lowering. & The encoded process is unitary, isometric, or CPTP; the
 comparison square commutes. \\
 \addlinespace
-Simulation & 8--12 mo. & Tensor-network and noisy-circuit experiments with
-preregistered controls. & Predicted charge/anyon transformation survives the
-registered noise regime. \\
+Simulation & 8--12 mo. & Tensor-network and noisy-circuit simulations with
+frozen controls. & Exact predictions survive the registered noise model; the
+result remains verified computation, not experimental evidence. \\
 \addlinespace
 Hardware & 10--18 mo. & Interleaved device runs with raw counts, transpiled
 circuits, layouts, calibration, provenance, and certificates. & Repetition
@@ -628,9 +637,10 @@ Formal status labels should be mechanically meaningful:
         permitted axioms;
   \item \status{verified computation}: a deterministic checker validates an
         artifact, but the checker may not be kernel-verified;
-  \item \status{experimental}: supported by registered data and uncertainty
-        analysis;
-  \item \status{conjecture}: mathematically precise but unproved; and
+  \item \status{experimental}: supported by registered physical-system data
+        and uncertainty analysis;
+  \item \status{conjecture}: a precise mathematical or operational target with
+        fixed definitions and hypotheses but no accepted proof or validation; and
   \item \status{speculation}: motivating interpretation without a formal bridge.
 \end{itemize}
 
@@ -666,16 +676,28 @@ deterministic checker validates.
 
 \section{First Ninety Days}
 
+\begin{projectbox}{Rung 0 checkpoint --- completed July 25, 2026}
+The repository now contains \code{QFMT-SPEC.md}, \code{RUNGS.md}, a typed
+object-and-arrow diagram, a stable claim ledger, source and review ledgers,
+exact toolchain pins, and the canonical Lean package. The selected benchmark
+is the square elliptic curve $y^2z=x^3-xz^2$ with modulus $n=2$. The sole
+Lean-verified result at this checkpoint is a narrow coordinate theorem:
+reduction modulo $n$ commutes with the defined formula
+$(r,d)\mapsto(d,-r)$. It does not establish the Fourier--Mukai provenance of
+that formula or an anyonic or physical realization.
+\end{projectbox}
+
 \subsection*{Days 1--15: specification and governance}
 
 \begin{itemize}
-  \item Write \code{QFMT-SPEC.md}: types, categories, encodings, physical
+  \item Maintain \code{QFMT-SPEC.md}: types, categories, encodings, physical
         processes, observables, and nonclaims.
-  \item Select $E$, $\widehat E$, the Poincar\'e kernel, the numerical
-        invariant, and the first modulus $n$.
-  \item Create a claim ledger with five statuses: Lean-verified, verified
+  \item Preserve the frozen selection of $E$, $\widehat E$, the Poincar\'e
+        kernel, the numerical invariant, and the first modulus $n=2$.
+  \item Maintain a claim ledger with five statuses: Lean-verified, verified
         computation, experimental, conjecture, speculation.
-  \item Pin Lean, Mathlib, Python, PyZX, Qiskit, and TeX dependencies.
+  \item Keep Lean, Mathlib, Python, uv, PyZX, Qiskit, and TeX dependencies
+        exactly pinned.
   \item Recruit or identify reviewers in algebraic geometry/HMS,
         higher-category/TQFT, formalization, and quantum codes.
 \end{itemize}
@@ -696,7 +718,7 @@ deterministic checker validates.
 \begin{itemize}
   \item Define the $D(\mathbb Z_n)$ label space and candidate wall action.
   \item State the comparison square and separate the proven part from the
-        conjectural physical realization.
+        speculative, unconstructed physical realization.
   \item Build a minimal typed ribbon/ZX IR.
   \item Emit a circuit and independent equivalence witness.
   \item Record logical qudits, gate counts, depth, measurements, and ancillas.
@@ -711,8 +733,8 @@ deterministic checker validates.
   \item Preregister controls and decision branches before hardware access.
   \item Package source, proofs, circuits, raw outputs, and checkers.
   \item Draft the first technical note:
-        \emph{A Proof-Carrying Finite Shadow of a Fourier--Mukai Transform as
-        an Anyon-Permuting Topological Defect}.
+        \emph{A Proof-Carrying Finite Shadow of a Fourier--Mukai Transform and
+        Its Candidate Anyon-Label Action}.
 \end{itemize}
 
 \section{Repository Architecture and Governance}
@@ -722,6 +744,9 @@ formal and experimental repositories:
 
 \begin{verbatim}
 QFMT-Research-Program/
+  QFMT-SPEC.md          frozen benchmark and evidence contract
+  RUNGS.md              evidence-gated execution ladder
+  TOOLCHAIN.md          exact pins and provenance
   spec/                 formal problem and claim specifications
   formal/               Lean package and theorem cross-references
   ir/                   typed kernel/defect/diagram intermediate representation
@@ -842,9 +867,14 @@ small enough to formalize and simulate, yet rich enough to connect genuine
 Fourier--Mukai mathematics, torus duality, topological defects, ZX/Frobenius
 structure, and current quantum hardware.
 
-The immediate next artifact is \code{QFMT-SPEC.md}; the immediate theorem
-target is the finite Poincar\'e charge action; and the immediate experimental
-target is a certified anyon-permuting defect. Condensed mathematics, HMS, and
+Rung 0 now supplies the specification and reproducibility contract. The
+immediate theorem target is the geometric provenance of the finite
+Poincar\'e charge action---beginning with the selected elliptic curve,
+numerical rank--degree coordinates, and the signed integral action. The first
+finite comparison and label-level unitary remain later mathematical targets;
+a genuine anyon-permuting defect is a separate categorical target, and a
+device implementation becomes a physical and experimental target only after
+an explicit operational realization exists. Condensed mathematics, HMS, and
 D-branes then become increasingly ambitious extensions of a verified spine,
 not unsupported starting assumptions.
 
@@ -937,9 +967,9 @@ arXiv:2607.05492, 2026.
 
 \bibitem{liquidrepo}
 S. Mahdavian,
-\emph{Condensed Targets for TQFTs: A Lean 4 Investigation}, GitHub repository,
-accessed July 2026.
-\url{https://github.com/seanm27lol/Liquid-TQFT-lean-CMCM}
+\emph{Liquid-TQFT-CMCM-cont.}, GitHub implementation repository, accessed
+July 2026.
+\url{https://github.com/seanm27lol/Liquid-TQFT-CMCM-cont.}
 
 \bibitem{loanyon}
 C. F. B. Lo et al.,

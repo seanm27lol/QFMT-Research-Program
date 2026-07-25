@@ -51,9 +51,12 @@ Its most relevant proposed mathematical ingredients are:
 - a strict evidence hierarchy separating theorems, computations,
   experiments, conjectures, and speculation.
 
-The repository does not yet contain a Lean package, a formal Fourier--Mukai
-kernel, a Langlands category, an IUT definition, or a proved bridge to either
-program. The claims below are therefore proposed research routes.
+The repository now contains a minimal Lean package whose sole verified result
+is the coordinate-reduction scaffold
+`QFMT.reduceCharge_numericalPoincareAction`. It does not contain a formal
+Fourier--Mukai kernel, a Langlands category, an IUT definition, or a proved
+bridge to either program. The claims below are therefore proposed research
+routes; the arithmetic scaffold supplies none of their missing semantics.
 
 ## 2. The credible Langlands bridge
 
