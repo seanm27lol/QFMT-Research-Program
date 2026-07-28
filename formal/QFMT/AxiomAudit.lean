@@ -1,11 +1,16 @@
 import QFMT.EllipticGeometry
 import QFMT.EllipticChargeExamples
+import QFMT.PoincareCohomology
+import QFMT.QuantumTorus
+import QFMT.FiniteFourier
+import QFMT.FiniteFrobeniusShadow
 
 /-!
-# Rung-one axiom audit
+# Abelian QFM Corridor axiom audit
 
 This file keeps the kernel dependencies of the Rung-0 scaffold and the
-Rung-1 geometric-model and coordinate-algebra headlines visible in the
+Rung-1 algebraic release, together with the cohomological, quantum-torus,
+finite-Fourier, and finite-CMCM-shadow corridor headlines, visible in the
 ordinary package build and in CI.
 -/
 
@@ -31,3 +36,22 @@ ordinary package build and in CI.
 #print axioms QFMT.numericalPoincareMatrix_sq
 #print axioms QFMT.numericalPoincareMatrix_fourth
 #print axioms QFMT.numericalPoincareMatrix_preserves_pairing
+#print axioms QFMT.PoincareCohomology.transform_one
+#print axioms QFMT.PoincareCohomology.transform_omega
+#print axioms QFMT.PoincareCohomology.transform_sourceEvenClass
+#print axioms QFMT.PoincareCohomology.transform_eq_numericalPoincareMatrix
+#print axioms QFMT.QuantumTorus.U_mul_V
+#print axioms QFMT.QuantumTorus.quantumFourier_monomial
+#print axioms QFMT.QuantumTorus.quantumFourier_fourth
+#print axioms QFMT.finiteFourier_weyl_intertwining
+#print axioms QFMT.finiteFourier_conj_U
+#print axioms QFMT.finiteFourier_conj_V
+#print axioms QFMT.modTwo_fourier_conj_U
+#print axioms QFMT.modThree_fourier_conj_U
+#print axioms QFMT.oddPhaseCoefficient_spec
+#print axioms QFMT.even_no_phaseCoefficient
+#print axioms QFMT.reduceLattice_quantumFourierRotate
+#print axioms QFMT.finitePoincare_relabel_basis
+#print axioms QFMT.finiteFrobeniusShadow_Z_genus_eq_smul_id
+#print axioms QFMT.finiteFrobeniusShadow_two_Z_genus
+#print axioms QFMT.finiteFrobeniusShadow_three_Z_genus

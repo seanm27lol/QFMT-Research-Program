@@ -9,7 +9,7 @@ finite quantum gate.
 flowchart LR
   HE["H_even exterior model of E<br/>span_Z{1, ω}"]
   HEh["H_even exterior model of Ê<br/>span_Z{1, ω̂}"]
-  HE -->|"T_F: wedge with K_F, then source coefficient<br/>QFMT-COHFM-001: Conjecture"| HEh
+  HE -->|"T_F: wedge with K_F, then source coefficient<br/>QFMT-COHFM-001: Lean-verified invariant model"| HEh
 
   NE["N(E)"]
   NEh["N(Ê)"]
@@ -58,7 +58,10 @@ H_even(E) ------- T_F -------> H_even(Ê)
  Z²  -------- (r,d)↦(d,−r) --->  Z²
 ```
 
-Only the bottom coordinate action is currently Lean-verified. The
-exterior-algebra middle arrow is `QFMT-COHFM-001` Conjecture. The upper row
-and both geometric vertical comparisons remain part of the Rung-1
-Fourier--Mukai/numerical-\(K\) blocker.
+The bottom coordinate action and the exterior-algebra middle arrow are
+currently Lean-verified at their stated algebraic types. In particular,
+`QFMT-COHFM-001` proves the determinant-minor/fiber-integration calculation
+inside the frozen exterior model. It does not construct a Poincaré line
+bundle, a derived Fourier--Mukai functor, a geometric Chern character, or
+numerical \(K\)-theory. The upper row and both geometric vertical comparisons
+therefore remain part of the Rung-1 Fourier--Mukai/numerical-\(K\) blocker.

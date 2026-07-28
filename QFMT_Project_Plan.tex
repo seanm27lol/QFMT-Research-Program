@@ -39,7 +39,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\textcolor{QFMTGray}{QFMT Research Program}}
-\rhead{\textcolor{QFMTGray}{Private Working Plan v0.4}}
+\rhead{\textcolor{QFMTGray}{Private Working Plan v0.5}}
 \cfoot{\textcolor{QFMTGray}{\thepage}}
 \renewcommand{\headrulewidth}{0.3pt}
 
@@ -91,7 +91,7 @@
   \color{white}
   \vspace*{1.0cm}
 
-  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.4}
+  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.5}
 
   \vspace{1.3cm}
   {\Huge\bfseries Quantum Fourier--Mukai\\[0.18em] Transform Research Program\par}
@@ -114,8 +114,8 @@
   \vfill
   \begin{tabular}{@{}ll@{}}
     \textbf{Program lead:} & Sean Mahdavian \\
-    \textbf{Updated:} & July 27, 2026 \\
-    \textbf{Status:} & Rung 1 algebraic precursor released; no physical QFMT claimed \\
+    \textbf{Updated:} & July 28, 2026 \\
+    \textbf{Status:} & Abelian corridor preview; Rung 1 remains \code{RECLASSIFY} \\
     \textbf{Primary formal language:} & Lean 4 / Mathlib \\
     \textbf{Initial physical target:} & Finite topological codes and defects
   \end{tabular}
@@ -295,15 +295,16 @@ K_F=(1+e_1\wedge\widehat e_1)
     (1+e_2\wedge\widehat e_2).
 \]
 
-With source-fiber integration normalized by $\int_E\omega=1$, the precise
-cohomological target is
+With source-fiber integration normalized by $\int_E\omega=1$, the
+Lean-verified cohomological model proves
 
 \[
 T_F(r+d\omega)=d-r\widehat\omega.
 \]
 
-If proved, this would derive the selected matrix from an integral Poincar\'e kernel class
-without dividing by two. It remains an invariant-level precursor: the
+This derives the selected matrix from an integral Poincar\'e kernel class
+inside the frozen exterior-algebra model without dividing by two. It remains
+an invariant-level precursor: the
 algebraic Poincar\'e bundle, derived transform, Chern-character/GRR square,
 and numerical $K$-group comparison are still required for the geometric
 Rung-1 theorem.
@@ -376,13 +377,76 @@ homology places this symmetry in a category-valued surface theory
 2-Fourier--Mukai compatibility must not be reported as a proved general
 equivalence when the source calls that equivalence expected.
 
-The preferred first QFMT target is therefore bounded and algebraic: freeze a
-quantum torus or elliptic double, prove that its modular-$S$ map preserves the
-defining relations, compute its power law, and only then compare a selected
-exponent invariant with the existing rank--degree matrix. This is
-\status{Speculation} until the algebra, hypotheses, invariant, bases, and
-comparison equality are fixed. It is not a quantum-computing QFT, circuit, or
-unitary without a separate finite encoding and realization theorem.
+The first project-local version of that bounded algebraic target is now
+Lean-verified. For a commutative ring $R$, a unit $q$, and finitely supported
+coefficients on $\mathbb Z^2$, the twisted multiplication and Fourier map are
+\[
+e_{(a,b)}e_{(c,d)}=q^{-bc}e_{(a+c,b+d)},\qquad
+\mathcal S_q(e_{(a,b)})=q^{ab}e_{(b,-a)}.
+\]
+The formal development proves the ring and algebra laws, the relation
+$UV=qVU$, the generator images, inverse, square on basis terms, and
+fourth-power law. This local algebraic result does not identify the model
+with a Brochier--Jordan elliptic double or factorization-homology category;
+that broader invariant comparison remains \status{Speculation}. It is not a
+quantum-computing QFT, circuit, or unitary without a separate finite encoding
+and realization theorem.
+
+\subsection{Abelian QFM Corridor preview and five certificates}
+
+Four placeholder-free Lean modules now form an \emph{Abelian QFM Corridor}
+preview:
+
+\begin{enumerate}
+  \item the integral exterior-algebra Poincar\'e-kernel calculation proves
+        $T_F(r+d\omega)=d-r\widehat\omega$;
+  \item the twisted Laurent algebra carries the exact phase-corrected
+        quarter-turn
+        $e_{(a,b)}\mapsto q^{ab}e_{(b,-a)}$;
+  \item Mathlib's algebraically normalized positive-exponent inverse DFT
+        satisfies
+        \[
+        F(U_aV_b)F^{-1}=\chi(ab)U_bV_{-a}
+        \]
+        for every nonzero modulus, with checked $n=2$ and sign-sensitive
+        $n=3$ benchmarks and a proved odd/even boundary for solving
+        $2c=-1$; and
+  \item the Lake-pinned CMCM finite diagonal Frobenius theory relabels
+        $\delta_x$ by the same modular quarter-turn and evaluates every
+        connected genus word to $n^2$ times the unit identity, including
+        the explicit values $4$ and $9$ for $n=2$ and $n=3$.
+\end{enumerate}
+
+The third result is an exact complex-linear equivalence under an algebraic
+normalization; no unitary normalization or physical implementation is
+claimed. The fourth is an ordinary one-categorical algebraic TQFT shadow. It
+forgets the central phase and is not factorization homology, a defect theory,
+or a comparison with the smooth oriented bordism category. The exact CMCM
+revision is recorded by the QFMT Lake dependency in the integrated source,
+not by a copied source snapshot.
+
+The title \emph{Fully Realized Selected-Case QFMT} is reserved until one
+selected case carries all five of the following certificates:
+
+\begin{enumerate}
+  \item a \textbf{mathematical/geometric certificate}: construction of the
+        actual geometric transform and proof of its retained invariant;
+  \item a \textbf{quantum-algebraic certificate}: construction of the chosen
+        deformation and its Fourier automorphism;
+  \item an \textbf{operational certificate}: an explicit finite encoding and
+        a unitary, isometric, or CPTP realization;
+  \item a \textbf{topological certificate}: a bordism,
+        factorization-homology, or defect gluing theorem at the correct
+        categorical level; and
+  \item a \textbf{comparison certificate}: checked commuting maps joining
+        the preceding four layers without discarding unreported structure.
+\end{enumerate}
+
+The corridor supplies rigorous pieces of the first two certificates, an exact
+finite linear-algebra comparison, and a narrow phase-forgetting ordinary-TQFT
+shadow. It does not supply the geometric, operational, higher-topological, or
+full comparison certificates. It therefore does not change the Rung-1
+\code{RECLASSIFY} decision or unlock Rung 2.
 
 \subsection{Existing experimental infrastructure}
 
@@ -1035,6 +1099,16 @@ factorization theories, algebraic quantum Fourier automorphisms,
 2-Fourier--Mukai equivalences, and finite quantum-computing QFTs. Its two
 registered comparison claims remain Speculation until their exact higher
 theories, algebras, invariant extractions, and equalities are fixed.
+
+The Abelian QFM Corridor preview is the first checked vertical slice across
+these forks. Its exterior-kernel, twisted-Laurent, finite-Weyl, and CMCM
+diagonal-Frobenius results agree on the retained quarter-turn while explicitly
+tracking where the central phase is forgotten. This is meaningful progress,
+but it is not the derived geometric transform, the global nonabelian quantum
+Langlands equivalence, a unitary operational gate, a higher
+factorization-homology comparison, or a geometric-bordism theorem. The five
+certificate rule keeps the phrase ``Fully Realized Selected-Case QFMT''
+reserved until those missing bridges are actually constructed.
 
 \clearpage
 \small

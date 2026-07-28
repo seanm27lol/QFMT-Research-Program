@@ -13,7 +13,7 @@ Review date: 2026-07-25
 Rung-0 release base:
 `989592f6cf8e521492d7ebf5467f056a0e323510`
 
-Reviewed content digest: `sha256:16d00879c47be1f888cdf173e1fab233cc5a99c1bfa742966dfbd84df629aa71`
+Reviewed content digest: `sha256:909b39c8bfd5611166c9df6735f9a88bbd407d65a8d9b884b15751b3b8b4d10d`
 
 Independent internal reviewers:
 
@@ -226,6 +226,45 @@ still contains only subsets of `propext`, `Classical.choice`, and
 
 The algebraic release remains accepted, geometric promotion remains blocked,
 the decision remains **RECLASSIFY**, and Rung 2 remains locked.
+
+### Abelian QFM Corridor addendum
+
+On 2026-07-28, the reviewed corpus added four placeholder-free, narrowly
+typed Lean results without changing the Rung-1 decision:
+
+- `QFMT-COHFM-001` is now **Lean-verified** for the frozen integral
+  exterior-algebra kernel and fiber-integration model only;
+- `QFMT-QTORUS-ALG-001` is **Lean-verified** for the project-local
+  finite-support twisted Laurent algebra and its phase-corrected
+  quarter-turn automorphism;
+- `QFMT-FINDFT-001` is **Lean-verified** for Mathlib's algebraically
+  normalized inverse DFT and the exact finite Weyl conjugation formula; and
+- `QFMT-CMCMFIN-001` is **Lean-verified** for the phase-forgetting finite
+  diagonal Frobenius shadow imported from CMCM.
+
+The QFMT Lake package pins CMCM at immutable revision
+`5a40a4091c02b72055f8a79801b84126a1ebd23b`. The complete QFMT build,
+including the cross-repository target, completed 8,048 jobs. The expanded
+axiom audit reports only subsets of `propext`, `Classical.choice`, and
+`Quot.sound`; no declaration depends on `sorryAx` or a custom project axiom.
+
+The new release vocabulary reserves **Fully Realized Selected-Case QFMT**
+until a single selected case has mathematical/geometric, quantum-algebraic,
+operational, topological, and comparison certificates. The present corridor
+does not construct the derived geometric transform, a unitary physical
+implementation, factorization homology or defect gluing, or a structure-
+preserving comparison across all layers. The broader `QFMT-QTORUS-001` and
+`QFMT-CATDEC-001` claims therefore remain **Speculation**.
+
+The v0.5 plan PDF has 22 pages and SHA-256
+`597b9fc0f34f22b498160eb7bb6e55fe19f7aabeb9bd2269dc2f1176955f18b0`.
+The title page, corridor/five-certificate section, and conclusion were
+rendered and visually inspected. The dedicated evidence record is
+`reviews/abelian-qfm-corridor-gate.md`.
+
+The algebraic preview is accepted at its stated types. Geometric promotion
+remains blocked, the decision remains **RECLASSIFY**, and Rung 2 remains
+locked.
 
 ## Promotion blocker
 

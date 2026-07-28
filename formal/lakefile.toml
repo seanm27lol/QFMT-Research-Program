@@ -7,5 +7,10 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.28.0"
 
+[[require]]
+name = "RibbonLean"
+git = "https://github.com/seanm27lol/Liquid-TQFT-CMCM-cont."
+rev = "5a40a4091c02b72055f8a79801b84126a1ebd23b"
+
 [[lean_lib]]
 name = "QFMT"

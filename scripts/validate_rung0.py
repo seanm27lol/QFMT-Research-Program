@@ -53,7 +53,7 @@ EVIDENCE_LABELS = {
     "Speculation",
 }
 
-REQUIRED_CLAIM_IDS = {
+REQUIRED_SPEC_CLAIM_IDS = {
     "QFMT-GEO-001",
     "QFMT-NUM-001",
     "QFMT-FM-001",
@@ -83,9 +83,18 @@ REQUIRED_CLAIM_IDS = {
     "QFMT-IUT-001",
 }
 
+REQUIRED_LEDGER_CLAIM_IDS = REQUIRED_SPEC_CLAIM_IDS | {
+    "QFMT-GEOMODEL-001",
+    "QFMT-FINCALC-001",
+    "QFMT-CHECK-001",
+    "QFMT-QTORUS-ALG-001",
+    "QFMT-FINDFT-001",
+    "QFMT-CMCMFIN-001",
+}
+
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 EXPECTED_UV_LOCK_SHA256 = "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
-EXPECTED_PLAN_PDF_SHA256 = "68377ada79dd0faa2f3c65a6579445f26e1df24c643ee7a1d13244094e039295"
+EXPECTED_PLAN_PDF_SHA256 = "597b9fc0f34f22b498160eb7bb6e55fe19f7aabeb9bd2269dc2f1176955f18b0"
 EXPECTED_SOURCE_DATE_EPOCH = "1784937600"
 
 FORBIDDEN_LEAN = re.compile(
@@ -273,7 +282,7 @@ for branch_marker in (
     if branch_marker not in string_branch:
         fail(f"string-theory branch is missing evidence-boundary marker: {branch_marker}")
 for type_marker in (
-    "QFMT-COHFM-001: Conjecture",
+    "QFMT-COHFM-001: Lean-verified invariant model",
     "QFMT-STDEF-001: Speculation",
     "QFMT-RRFM-001: Speculation",
     "QFMT-CMCMDEF-001: Speculation",
@@ -286,8 +295,12 @@ langlands_horizon = (
     ROOT / "spec/CATEGORIFIED_LANGLANDS_HORIZON.md"
 ).read_text()
 for horizon_marker in (
+    "QFMT-QTORUS-ALG-001",
+    "QFMT-FINDFT-001",
+    "QFMT-CMCMFIN-001",
     "QFMT-QTORUS-001",
     "QFMT-CATDEC-001",
+    "Fully Realized Selected-Case QFMT",
     "It is not the ordinary",
     "conventional finite-group/cocycle",
     "quantum-computing circuit or a finite",
@@ -332,21 +345,37 @@ for label in EVIDENCE_LABELS:
     if f"- **{label}**" not in ledger:
         fail(f"claim ledger status policy is missing {label}")
 
-missing_claim_ids = sorted(
+missing_spec_claim_ids = sorted(
     claim_id
-    for claim_id in REQUIRED_CLAIM_IDS
-    if claim_id not in spec or claim_id not in ledger
+    for claim_id in REQUIRED_SPEC_CLAIM_IDS
+    if claim_id not in spec
 )
-if missing_claim_ids:
+if missing_spec_claim_ids:
     fail(
-        "specification and ledger must both contain the rung-zero claim IDs; missing "
-        + ", ".join(missing_claim_ids)
+        "specification is missing frozen claim IDs: "
+        + ", ".join(missing_spec_claim_ids)
+    )
+
+missing_ledger_claim_ids = sorted(
+    claim_id
+    for claim_id in REQUIRED_LEDGER_CLAIM_IDS
+    if claim_id not in ledger
+)
+if missing_ledger_claim_ids:
+    fail(
+        "claim ledger is missing required claim IDs: "
+        + ", ".join(missing_ledger_claim_ids)
     )
 
 ledger_rows = [
-    line for line in ledger.splitlines() if re.match(r"^\| `QFMT-[A-Z]+-\d{3}` \|", line)
+    line
+    for line in ledger.splitlines()
+    if re.match(r"^\| `QFMT-[A-Z]+(?:-[A-Z]+)*-\d{3}` \|", line)
 ]
-ledger_ids = [re.search(r"`(QFMT-[A-Z]+-\d{3})`", row).group(1) for row in ledger_rows]
+ledger_ids = [
+    re.search(r"`(QFMT-[A-Z]+(?:-[A-Z]+)*-\d{3})`", row).group(1)
+    for row in ledger_rows
+]
 if len(ledger_ids) != len(set(ledger_ids)):
     fail("claim ledger contains a duplicate stable claim ID")
 for row, claim_id in zip(ledger_rows, ledger_ids, strict=True):
@@ -361,6 +390,19 @@ if status_by_id.get("QFMT-SCAFFOLD-001") != "Lean-verified":
     fail("QFMT-SCAFFOLD-001 must retain its narrow Lean-verified status")
 if status_by_id.get("QFMT-TOOL-001") != "Verified computation":
     fail("QFMT-TOOL-001 must record the deterministic reproducibility audit")
+for lean_verified_id in (
+    "QFMT-GEOMODEL-001",
+    "QFMT-MAT-001",
+    "QFMT-FINCALC-001",
+    "QFMT-COHFM-001",
+    "QFMT-QTORUS-ALG-001",
+    "QFMT-FINDFT-001",
+    "QFMT-CMCMFIN-001",
+):
+    if status_by_id.get(lean_verified_id) != "Lean-verified":
+        fail(f"{lean_verified_id} must have Lean-verified status in ledger v0.5")
+if status_by_id.get("QFMT-CHECK-001") != "Verified computation":
+    fail("QFMT-CHECK-001 must retain its Verified computation status")
 for speculative_id in (
     "QFMT-ODDSEM-001",
     "QFMT-REAL-001",

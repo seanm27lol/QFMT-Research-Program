@@ -25,6 +25,7 @@ PROJECT_LEAN_FILES = [
 GATE_DIGEST = re.compile(r"Reviewed content digest: `sha256:([0-9a-f]{64})`")
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 EXPECTED_UV_LOCK_SHA256 = "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
+EXPECTED_CMCM_REV = "5a40a4091c02b72055f8a79801b84126a1ebd23b"
 
 REQUIRED = [
     "formal/QFMT/EllipticGeometry.lean",
@@ -32,6 +33,10 @@ REQUIRED = [
     "formal/QFMT/EllipticFiniteDescent.lean",
     "formal/QFMT/EllipticKernelNumerics.lean",
     "formal/QFMT/EllipticChargeExamples.lean",
+    "formal/QFMT/PoincareCohomology.lean",
+    "formal/QFMT/QuantumTorus.lean",
+    "formal/QFMT/FiniteFourier.lean",
+    "formal/QFMT/FiniteFrobeniusShadow.lean",
     "formal/AXIOM_AUDIT.md",
     "models/elliptic/reference.py",
     "models/elliptic/reference_vectors.json",
@@ -42,6 +47,7 @@ REQUIRED = [
     "spec/STRING_T_DUALITY_TYPE_DIAGRAM.md",
     "spec/CATEGORIFIED_LANGLANDS_HORIZON.md",
     "spec/CLAIM_LEDGER.md",
+    "reviews/abelian-qfm-corridor-gate.md",
     "reviews/rung-1-gate.md",
 ]
 
@@ -64,6 +70,25 @@ HEADLINE_DECLARATIONS = [
     "numericalPoincareMatrix_mul_inverse",
     "numericalPoincareMatrix_fourth",
     "numericalPoincareMatrix_preserves_pairing",
+    "PoincareCohomology.transform_one",
+    "PoincareCohomology.transform_omega",
+    "PoincareCohomology.transform_sourceEvenClass",
+    "PoincareCohomology.transform_eq_numericalPoincareMatrix",
+    "QuantumTorus.U_mul_V",
+    "QuantumTorus.quantumFourier_monomial",
+    "QuantumTorus.quantumFourier_fourth",
+    "finiteFourier_weyl_intertwining",
+    "finiteFourier_conj_U",
+    "finiteFourier_conj_V",
+    "modTwo_fourier_conj_U",
+    "modThree_fourier_conj_U",
+    "oddPhaseCoefficient_spec",
+    "even_no_phaseCoefficient",
+    "reduceLattice_quantumFourierRotate",
+    "finitePoincare_relabel_basis",
+    "finiteFrobeniusShadow_Z_genus_eq_smul_id",
+    "finiteFrobeniusShadow_two_Z_genus",
+    "finiteFrobeniusShadow_three_Z_genus",
 ]
 
 
@@ -122,6 +147,30 @@ mathlib_revisions = {
 if mathlib_revisions != {EXPECTED_MATHLIB_REV}:
     fail(f"unexpected resolved Mathlib revision: {sorted(mathlib_revisions)}")
 
+cmcm_packages = [
+    package
+    for package in manifest["packages"]
+    if package.get("name") == "RibbonLean"
+]
+if len(cmcm_packages) != 1:
+    fail("expected exactly one resolved RibbonLean/CMCM package")
+cmcm_package = cmcm_packages[0]
+if cmcm_package.get("rev") != EXPECTED_CMCM_REV:
+    fail(f"unexpected resolved CMCM revision: {cmcm_package.get('rev')!r}")
+if cmcm_package.get("inputRev") != EXPECTED_CMCM_REV:
+    fail(f"unexpected requested CMCM revision: {cmcm_package.get('inputRev')!r}")
+if cmcm_package.get("url") != "https://github.com/seanm27lol/Liquid-TQFT-CMCM-cont.":
+    fail(f"unexpected CMCM repository URL: {cmcm_package.get('url')!r}")
+
+lakefile = (ROOT / "formal/lakefile.toml").read_text(encoding="utf-8")
+for marker in (
+    'name = "RibbonLean"',
+    'git = "https://github.com/seanm27lol/Liquid-TQFT-CMCM-cont."',
+    f'rev = "{EXPECTED_CMCM_REV}"',
+):
+    if marker not in lakefile:
+        fail(f"formal/lakefile.toml is missing CMCM pin marker: {marker}")
+
 if '"pytest==8.4.2"' not in (ROOT / "pyproject.toml").read_text():
     fail("Rung-1 checker dependency pytest is not exactly pinned")
 lock_digest = hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest()
@@ -141,7 +190,13 @@ formal_source = "\n".join(
 )
 axiom_audit = (ROOT / "formal/QFMT/AxiomAudit.lean").read_text(encoding="utf-8")
 for declaration in HEADLINE_DECLARATIONS:
-    if declaration not in formal_source:
+    source_name = declaration.rsplit(".", 1)[-1]
+    if not re.search(
+        rf"^(?:noncomputable\s+)?(?:def|theorem|abbrev|instance)\s+"
+        rf"{re.escape(source_name)}\b",
+        formal_source,
+        re.MULTILINE,
+    ):
         fail(f"missing headline declaration: {declaration}")
     if f"#print axioms QFMT.{declaration}" not in axiom_audit:
         fail(f"headline declaration absent from axiom audit: {declaration}")
@@ -172,7 +227,10 @@ required_statuses = {
     "QFMT-FM-001": "Conjecture",
     "QFMT-FIN-001": "Conjecture",
     "QFMT-FM-002": "Conjecture",
-    "QFMT-COHFM-001": "Conjecture",
+    "QFMT-COHFM-001": "Lean-verified",
+    "QFMT-QTORUS-ALG-001": "Lean-verified",
+    "QFMT-FINDFT-001": "Lean-verified",
+    "QFMT-CMCMFIN-001": "Lean-verified",
     "QFMT-STDEF-001": "Speculation",
     "QFMT-RRFM-001": "Speculation",
     "QFMT-CMCMDEF-001": "Speculation",
@@ -186,6 +244,26 @@ for claim_id, status in required_statuses.items():
     )
     if row is None or f"**{status}**" not in row:
         fail(f"{claim_id} must have status {status}")
+
+for path, markers in {
+    "README.md": (
+        "Abelian QFM Corridor",
+        "Fully Realized Selected-Case QFMT",
+        "Rung 2 remains locked",
+    ),
+    "RUNGS.md": (
+        "Five-certificate release vocabulary",
+        "Mathematical/geometric certificate",
+        "Quantum algebraic certificate",
+        "Operational certificate",
+        "Topological certificate",
+        "Comparison certificate",
+    ),
+}.items():
+    source = (ROOT / path).read_text(encoding="utf-8")
+    for marker in markers:
+        if marker not in source:
+            fail(f"{path} is missing corridor boundary marker: {marker}")
 
 geometry_audit = (ROOT / "spec/RUNG1_GEOMETRY_AUDIT.md").read_text(encoding="utf-8")
 for marker in (
@@ -207,6 +285,23 @@ for marker in (
 ):
     if marker not in gate:
         fail(f"Rung-1 gate is missing marker: {marker}")
+
+corridor_gate = (ROOT / "reviews/abelian-qfm-corridor-gate.md").read_text(
+    encoding="utf-8"
+)
+for marker in (
+    "Release decision: **ACCEPTED AS A NARROW ALGEBRAIC PREVIEW**",
+    "Rung-1 decision: **RECLASSIFY (UNCHANGED)**",
+    "Rung-2 status: **LOCKED**",
+    EXPECTED_CMCM_REV,
+    "QFMT-COHFM-001",
+    "QFMT-QTORUS-ALG-001",
+    "QFMT-FINDFT-001",
+    "QFMT-CMCMFIN-001",
+    "No `sorryAx` or custom project axiom",
+):
+    if marker not in corridor_gate:
+        fail(f"corridor gate is missing boundary marker: {marker}")
 
 digest = audited_content_digest()
 if args.allow_pending:

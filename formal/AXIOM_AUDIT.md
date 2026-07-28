@@ -1,4 +1,4 @@
-# Rung-1 axiom audit
+# Abelian QFM Corridor axiom audit
 
 Command:
 
@@ -32,6 +32,27 @@ Output under Lean 4.28.0 and Mathlib v4.28.0:
 'QFMT.numericalPoincareMatrix_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QFMT.numericalPoincareMatrix_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QFMT.numericalPoincareMatrix_preserves_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.PoincareCohomology.transform_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.PoincareCohomology.transform_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.PoincareCohomology.transform_sourceEvenClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.PoincareCohomology.transform_eq_numericalPoincareMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QFMT.QuantumTorus.U_mul_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.QuantumTorus.quantumFourier_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.QuantumTorus.quantumFourier_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.finiteFourier_weyl_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.finiteFourier_conj_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.finiteFourier_conj_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.modTwo_fourier_conj_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.modThree_fourier_conj_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.oddPhaseCoefficient_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.even_no_phaseCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.reduceLattice_quantumFourierRotate' depends on axioms: [propext, Quot.sound]
+'QFMT.finitePoincare_relabel_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.finiteFrobeniusShadow_Z_genus_eq_smul_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.finiteFrobeniusShadow_two_Z_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.finiteFrobeniusShadow_three_Z_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 `propext`, `Classical.choice`, and `Quot.sound` are standard Lean

@@ -39,21 +39,58 @@ dual and normalized Poincaré bundle, a Fourier--Mukai functor, or numerical
 
 A parallel [string-theory T-duality and defect
 branch](spec/STRING_T_DUALITY_BRANCH.md) now builds directly on
-Leung--Yau--Zaslow and Gevorgyan--Sarkissian. Its first precise target would
-derive the same rank--degree matrix from an integral exterior-algebra Poincaré
-kernel and fiber integration. Later targets reconstruct a worldsheet T-duality
-defect, its RR-field transform, and a possible defect-decorated CMCM
-interface. These are separate from the finite anyon-wall and operational-gate
-claims and do not change the current rung decision.
+Leung--Yau--Zaslow and Gevorgyan--Sarkissian. Its first precise invariant
+target is now checked: an integral exterior-algebra Poincaré kernel and fiber
+integration give the same signed rank--degree matrix. Later targets
+reconstruct a worldsheet T-duality defect, its RR-field transform, and a
+possible defect-decorated CMCM interface. These are separate from the finite
+anyon-wall and operational-gate claims and do not change the current rung
+decision.
 
 A second [categorified Langlands and quantum-Fourier
 horizon](spec/CATEGORIFIED_LANGLANDS_HORIZON.md) distinguishes ordinary
 two-dimensional TQFT, category-valued factorization theories, Betti spectral
 categories, twisted-\(D\)-algebra Fourier duality, and the punctured-torus
-quantum Fourier automorphism. Its immediate candidate is an exact
-quantum-torus \(S\)-automorphism calculation; its CMCM bridge requires a
-separately constructed symmetric-monoidal shadow functor. It neither upgrades
-the finite QFMT ladder nor completes CMCM's geometric bordism comparison.
+quantum Fourier automorphism. Its first project-local quantum-torus
+\(S\)-automorphism is now checked; the Brochier--Jordan
+elliptic-double/invariant comparison and the higher CMCM shadow still require
+separate constructions. It neither upgrades the finite QFMT ladder nor
+completes CMCM's geometric bordism comparison.
+
+The first **Abelian QFM Corridor** preview now supplies four narrower,
+Lean-verified links:
+
+- an integral exterior-algebra Poincaré-kernel calculation sends
+  \(r+d\omega\) to \(d-r\widehat\omega\);
+- a finitely supported twisted Laurent algebra has an exact algebra
+  automorphism
+  \(e_{(a,b)}\mapsto q^{ab}e_{(b,-a)}\), with the stated generator images and
+  fourth-power law;
+- Mathlib's algebraically normalized inverse DFT on
+  \(\mathbb Z/n\mathbb Z\) exactly conjugates the ordered finite Weyl
+  operators by
+  \(F(U_aV_b)F^{-1}=\chi(ab)U_bV_{-a}\), including checked \(n=2\) and \(n=3\)
+  benchmarks, an odd-modulus quadratic-phase coefficient, and its
+  even-modulus obstruction; and
+- for every nonzero modulus, the coordinate rotation relabels CMCM's finite
+  diagonal Frobenius basis, induces an isomorphism of its interpreted
+  algebraic symmetric theory, and leaves every connected genus-word value
+  equal to \(n^2\).
+
+These are comparison-compatible algebraic shadows, not a fully realized
+QFMT. The exterior calculation does not construct the derived
+Fourier--Mukai functor, the quantum torus is not the general nonabelian
+quantum geometric Langlands equivalence, the finite DFT is not claimed
+unitary under the chosen algebraic normalization, and the CMCM model is an
+ordinary algebraic TQFT that forgets the quantum phase. The exact CMCM
+revision is recorded by the QFMT Lake dependency.
+
+The phrase **Fully Realized Selected-Case QFMT** is reserved until one
+selected case has all five certificates: mathematical/geometric, quantum
+algebraic, operational, topological, and comparison. The corridor presently
+contains rigorous parts of the first two and a narrow ordinary-TQFT
+comparison shadow; it has no operational or higher-topological certificate.
+Rung 1 therefore remains `RECLASSIFY`, and Rung 2 remains locked.
 
 ## Checkpoint artifacts
 
@@ -75,7 +112,7 @@ the finite QFMT ladder nor completes CMCM's geometric bordism comparison.
   Poincaré-kernel, worldsheet-defect, RR-field, and CMCM integration targets.
 - [Categorified Langlands and quantum-Fourier
   horizon](spec/CATEGORIFIED_LANGLANDS_HORIZON.md) -- literature-audited
-  higher-categorical targets, a concrete quantum-torus fork, and the exact
+  higher-categorical targets, the Abelian QFM Corridor preview, and the exact
   decategorification boundary with CMCM.
 - [Rung-1 gate](reviews/rung-1-gate.md) -- algebraic-release evidence and the
   `RECLASSIFY` decision.

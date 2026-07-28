@@ -1,8 +1,9 @@
 # Finite Poincaré-shadow theorem dependency graph
 
-This is the rung-0 dependency contract for the first QFMT benchmark. It is a
-map of theorem targets and evidence gates, not a report of completed
-formalization. Each node carries the status assigned in
+This began as the rung-0 dependency contract for the first QFMT benchmark and
+now also records the separately gated **Abelian QFM Corridor** preview. It is
+a map of theorem targets, completed narrow algebraic results, and evidence
+gates. Each node carries the status assigned in
 `spec/CLAIM_LEDGER.md`: precise mathematical targets and frozen operational
 predictions may begin as **Conjecture**, while untyped or unconstructed
 physical-realization and compiler bridges begin as **Speculation**. A node
@@ -157,15 +158,16 @@ flowchart TD
   ST2 -. "convention/comparison input only" .-> G1
 ```
 
-The first exact theorem target is `QFMT-COHFM-001`:
+The first exact theorem in this branch is now completed as
+`QFMT-COHFM-001`:
 
 \[
 T_F(r+d\omega)=d-r\widehat\omega.
 \]
 
-It should be implemented in
-`formal/QFMT/PoincareCohomology.lean` after a Mathlib exterior-algebra API
-audit. Its intended internal comparison is
+It is implemented in `formal/QFMT/PoincareCohomology.lean` using
+determinant-minor coefficient maps on Mathlib's exterior algebra. Its
+internal comparison is
 
 \[
 T_F(\operatorname{chargeChern}(q))
@@ -173,9 +175,9 @@ T_F(\operatorname{chargeChern}(q))
   (\operatorname{numericalPoincareAction}(q)).
 \]
 
-Here `chargeChern` is a project-local coordinate embedding into the finite
-exterior model. It is not the geometric Chern character until a separate
-theorem constructs and identifies that map.
+Here the project-local source and target even classes are coordinate
+embeddings into the finite exterior model. They are not geometric Chern
+characters until a separate theorem constructs and identifies those maps.
 
 `ST3` and `ST4` correspond to `QFMT-STDEF-001` and `QFMT-RRFM-001`; both
 remain Speculation until their exact local types are frozen. `ST5` and `ST6`
@@ -198,6 +200,10 @@ identifications with the finite ladder.
 ```mermaid
 flowchart TD
   LG0["LG0: exact source and type audit"]
+  FC["QFMT-FINCALC-001: modular charge action"]
+  QA["QFMT-QTORUS-ALG-001: local twisted algebra"]
+  FD["QFMT-FINDFT-001: finite DFT/Weyl"]
+  FS["QFMT-CMCMFIN-001: finite ordinary shadow"]
   LG1["LG1: abelian elliptic twisted-D specialization"]
   LG2["LG2: quantum-torus / elliptic-double S automorphism"]
   LG3["LG3: selected invariant extraction"]
@@ -206,6 +212,10 @@ flowchart TD
   CD["QFMT-CATDEC-001"]
   OP["finite operational QFT"]
 
+  FC --> FD
+  FC --> FS
+  QA -. "same exponent rotation; separate proof" .-> FD
+  QA --> FS
   LG0 --> LG1
   LG0 --> LG2
   LG2 --> QF
@@ -216,10 +226,13 @@ flowchart TD
   CD -. "does not construct a quantum process" .-> OP
 ```
 
-The preferred first algebraic target freezes a quantum torus or elliptic
-double, proves that its explicit modular-\(S\) map preserves the defining
-relations, and computes its power law. A comparison with the existing
-integral matrix occurs only after an invariant and basis are selected.
+The first project-local algebraic target is complete: the twisted Laurent
+algebra, its explicit modular-\(S\) automorphism, and its fourth-power law are
+`QFMT-QTORUS-ALG-001`. `QFMT-FINDFT-001` proves the same charge rotation with
+the exact finite Weyl phase, while `QFMT-CMCMFIN-001` proves the corresponding
+finite diagonal basis relabeling and genus values after forgetting that
+phase. None discharges the broader elliptic-double invariant comparison
+`QFMT-QTORUS-001`.
 
 For the CMCM edge, choose a categorified theory \(Z\), a named
 one-categorical sector \(\mathcal B_Z\) obtained by an explicit
@@ -250,9 +263,12 @@ exist. Names may change only together with this graph and the claim ledger.
 | `A0`, `S1`, `I1` | `formal/QFMT/EllipticCharge.lean` | Exact integral and `ZMod` algebra, including mod-2 and mod-3 examples |
 | `R1b` | `formal/QFMT/EllipticFiniteDescent.lean` | Transfer from the separately proved geometric numerical action to the mod-2 numerical quotient |
 | `C1` | `formal/QFMT/EllipticKernelNumerics.lean` | Numerical shadow of identity, convolution order, and inverse transform |
-| `ST1`, `ST2` | planned `formal/QFMT/PoincareCohomology.lean` | Integral exterior kernel, fiber coefficient map, and cohomological charge calculation only; no derived or RR semantics |
+| `ST1`, `ST2` | `formal/QFMT/PoincareCohomology.lean` | Completed integral exterior kernel, determinant-minor fiber coefficient map, and cohomological charge calculation only; no derived or RR semantics |
 | `LG1` | planned source card before any formal module | Abelian twisted-\(D\)-algebra specialization with exact polarization, twisting, and reciprocal-level convention |
-| `LG2`, `QFMT-QTORUS-001` | planned `formal/QFMT/QuantumTorusFourier.lean` after an algebra/API audit | Relation-preserving quantum-torus or elliptic-double automorphism and its power law; no finite Hilbert-space or circuit semantics |
+| `QFMT-QTORUS-ALG-001` | `formal/QFMT/QuantumTorus.lean` | Completed project-local twisted Laurent algebra, phase-corrected quarter-turn automorphism, and power law; no elliptic-double identification |
+| `QFMT-FINDFT-001` | `formal/QFMT/FiniteFourier.lean` | Completed algebraically normalized inverse-DFT/Weyl conjugation, \(n=2,3\) benchmarks, and odd/even phase boundary; no unitary or operational claim |
+| `QFMT-CMCMFIN-001` | `formal/QFMT/FiniteFrobeniusShadow.lean` plus the Lake-pinned CMCM dependency | Completed finite delta-basis relabeling and connected genus value \(n^2\); ordinary phase-forgetting TQFT shadow only |
+| `LG2`, `QFMT-QTORUS-001` | planned exact elliptic-double/invariant comparison | Brochier--Jordan source object, hypotheses, invariant extraction, and comparison with the project-local algebra; no finite Hilbert-space or circuit semantics |
 | `LG3`, `LG4`, `QFMT-CATDEC-001` | planned cross-project comparison specification | Exact higher theory, one-categorical codimension/truncation sector, induced ordinary functor, symmetric-monoidal shadow, pinned CMCM source comparison, extracted Frobenius datum, and monoidal natural isomorphism |
 | `E0`, `T0` | `formal/QFMT/QuantumDoubleLabels.lean` | \(D(\mathbb Z_2)\) labels, character convention, fusion, braiding, and twist |
 | `E1` | `formal/QFMT/FiniteComparison.lean` | The four-element comparison square, depending on both finite charge and label modules |

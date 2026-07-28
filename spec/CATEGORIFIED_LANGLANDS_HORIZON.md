@@ -1,6 +1,7 @@
 # Categorified Langlands and quantum-Fourier horizon
 
-Status: literature-audited research horizon; no finite-rung promotion
+Status: literature-audited research horizon plus algebraic corridor preview;
+no finite-rung promotion
 
 This note records a real but higher-categorical meeting point among QFMT,
 CMCM, factorization homology, character stacks, and quantum geometric
@@ -14,6 +15,16 @@ the present project:
 
 Nothing in this note completes QFMT Rung 1, unlocks QFMT Rung 2, completes
 CMCM's geometric-cobordism rung, or constructs a finite quantum process.
+
+The repository now contains an **Abelian QFM Corridor** preview: an integral
+cohomological Poincaré-kernel transform, a project-local quantum-torus
+automorphism, an algebraically normalized finite DFT/Weyl realization, and a
+phase-forgetting CMCM finite diagonal Frobenius shadow all carry the same
+quarter-turn of charge labels. Each link is checked at its stated algebraic
+type. There is no theorem identifying this corridor with the global
+nonabelian quantum geometric Langlands correspondence, a category-valued
+factorization-homology theory, a geometric Fourier--Mukai functor, a unitary
+physical process, or the smooth oriented bordism category.
 
 ## 1. Four theories that must remain distinct
 
@@ -157,6 +168,39 @@ category for \(\operatorname{Rep}_q(G)\) with modules for quantum differential
 operators and explain its elliptic modular/difference-Fourier symmetry
 topologically.
 
+The local file `formal/QFMT/QuantumTorus.lean` now proves a deliberately
+smaller algebraic analogue. For a commutative ring \(R\), a unit \(q\), and
+finitely supported coefficients on \(\mathbb Z^2\), it constructs
+
+\[
+e_{(a,b)}e_{(c,d)}
+  =q^{-bc}e_{(a+c,b+d)}
+\]
+
+and the exact algebra automorphism
+
+\[
+\mathcal S_q(e_{(a,b)})=q^{ab}e_{(b,-a)}.
+\]
+
+The defining \(UV=qVU\) relation, inverse, generator images, square on basis
+terms, and fourth-power law are Lean-verified. This local result is
+`QFMT-QTORUS-ALG-001`; it does not identify the algebra with a selected
+elliptic double or prove the broader `QFMT-QTORUS-001`.
+
+The companion file `formal/QFMT/FiniteFourier.lean` uses Mathlib's
+algebraically normalized positive-exponent inverse DFT to prove
+
+\[
+F(U_aV_b)F^{-1}=\chi(ab)U_bV_{-a}
+\]
+
+for every nonzero modulus. It checks the \(n=2\) and sign-sensitive \(n=3\)
+benchmarks, and proves that the quadratic rephasing equation \(2c=-1\) has a
+solution for odd moduli and no solution for even moduli. This is an exact
+finite complex-linear theorem, not a unitary-normalization or physical-gate
+claim.
+
 ### 2.3 Quantum Betti Langlands and 2-Fourier--Mukai
 
 The quantum Betti proposal compares twisted automorphic sheaves with singular
@@ -291,6 +335,20 @@ one-categorical sector, \(Z_1\), \(\mathrm{Sh}\), or \(i\), and it does not
 replace the missing comparison between CMCM's algebraic source and the
 geometric oriented bordism category.
 
+There is now one checked, much narrower ordinary shadow. Through the CMCM
+revision pinned by QFMT's Lake dependency,
+`formal/QFMT/FiniteFrobeniusShadow.lean` indexes the finite diagonal
+commutative Frobenius datum by
+\((\mathbb Z/n\mathbb Z)^2\). The modular quarter-turn relabels its delta
+basis, gives an isomorphism of Frobenius data and of the interpreted algebraic
+symmetric theory, and every connected genus word evaluates to \(n^2\) times
+the unit identity. The explicit \(n=2\) and \(n=3\) values are \(4\) and \(9\).
+
+This is `QFMT-CMCMFIN-001`, not `QFMT-CATDEC-001`. It is an ordinary
+one-categorical Frobenius theory, receives labels rather than a
+factorization-homology category, and forgets the central coefficient phase in
+both the quantum-torus and finite Weyl formulas.
+
 ### `QFMT-CATDEC-001`
 
 **Speculation.** A selected higher character-stack or quantum-character-stack
@@ -316,6 +374,42 @@ directions, not shortcuts:
 3. prove an invariant-extraction theorem from a torus/quantum-character
    category to an explicitly retained finite or integral shadow.
 
+### 4.1 The Abelian QFM Corridor preview
+
+The checked part of the current corridor is:
+
+```text
+integral exterior kernel             twisted Laurent algebra
+T_F(r+dω)=d-rω̂                      S_q(e_(a,b))=q^(ab)e_(b,-a)
+          |                                      |
+          +--------- shared quarter-turn --------+
+                             |
+                +------------+-------------+
+                |                          |
+      finite DFT/Weyl conjugation     CMCM diagonal shadow
+      F(U_aV_b)F⁻¹=χ(ab)U_bV_(-a)    δ_x ↦ δ_(Sx), Z(Σ_g)=n²
+```
+
+The vertical phrase “shared quarter-turn” means equality of the explicitly
+retained coordinate or exponent action. It does not mean equality of the
+derived, deformed, finite-linear, and Frobenius objects. In particular, the
+CMCM arrow forgets the central phase.
+
+The release title **Fully Realized Selected-Case QFMT** is reserved until one
+selected case has all five certificates:
+
+1. a mathematical/geometric construction and invariant comparison;
+2. a quantum-algebraic deformation and Fourier automorphism;
+3. an operational finite encoding and unitary, isometric, or CPTP process;
+4. a topological bordism, factorization-homology, or defect gluing theorem at
+   the correct categorical level; and
+5. checked comparison maps joining those four layers.
+
+The corridor supplies a mathematical invariant-model calculation, a local
+quantum-algebraic certificate, a finite linear-equivalence comparison, and an
+ordinary phase-forgetting TQFT shadow. It does not yet supply the geometric,
+operational, higher-topological, or full comparison certificates.
+
 ### `QFMT-QTORUS-001`
 
 **Speculation.** For a frozen quasitriangular Hopf algebra \(H\), elliptic
@@ -331,7 +425,13 @@ invariant, bases, \(q\)-specialization, and equality. A shared
 ## 5. Evidence-gated research fork
 
 ```text
-LG-0  source/type audit
+checked algebraic corridor preview
+  |-- QFMT-COHFM-001
+  |-- QFMT-QTORUS-ALG-001
+  |-- QFMT-FINDFT-001
+  `-- QFMT-CMCMFIN-001
+
+LG-0  source/type audit for the broader literature comparisons
   |
   +--> LG-1  abelian elliptic twisted-D-algebra specialization
   |             |
@@ -418,4 +518,8 @@ This branch does not claim:
 - that this branch constructs conventional finite-group/cocycle
   Dijkgraaf--Witten theory; or
 - that the higher categorical theory supplies QFMT's finite anyon wall,
-  encoding, circuit, device, or current geometric Fourier--Mukai theorem.
+  encoding, circuit, device, or current geometric Fourier--Mukai theorem;
+- that the finite DFT theorem has a proved unitary normalization or an
+  operational realization; or
+- that the Abelian QFM Corridor is a fully realized selected-case QFMT or a
+  promotion of Rung 1 or Rung 2.

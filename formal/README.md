@@ -15,11 +15,41 @@ interface in `QFMT/Specification.lean`. Rung 1 adds:
   identities; and
 - `QFMT/EllipticChargeExamples.lean`: frozen edge and sign examples.
 
+The parallel **Abelian QFM Corridor** preview adds four modules:
+
+- `QFMT/PoincareCohomology.lean`: an integral exterior-algebra kernel,
+  determinant-based coefficient extraction, source-fiber integration, and
+  the checked formula
+  `transform (sourceEvenClass r d) = dualEvenClass d (-r)`;
+- `QFMT/QuantumTorus.lean`: finitely supported twisted Laurent sums, their
+  ring and algebra structure, `U * V = q • (V * U)`, and the exact algebra
+  equivalence
+  `e_(a,b) ↦ q^(a*b) e_(b,-a)` with its generator and fourth-power laws;
+- `QFMT/FiniteFourier.lean`: Mathlib's algebraically normalized positive-
+  exponent inverse DFT on `ZMod n`, exact Weyl conjugation with its central
+  character phase, modulus-two and modulus-three benchmarks, and the
+  existence of the quadratic rephasing coefficient precisely at odd
+  moduli; and
+- `QFMT/FiniteFrobeniusShadow.lean`: the cross-repository interface to CMCM's
+  finite diagonal Frobenius datum, including rotation of delta-basis labels,
+  the induced interpreted-theory isomorphism, and connected genus-word value
+  `n ^ 2` for every nonzero modulus (with explicit modulus-two and
+  modulus-three theorems).
+
 These files deliberately do not claim construction of a projective elliptic
 scheme, Picard dual, normalized Poincaré bundle, derived integral transform,
-or numerical `K`-group. `QFMT/AxiomAudit.lean` keeps the exact
-kernel-dependency report in the package build, with recorded output in
-`AXIOM_AUDIT.md`.
+or numerical `K`-group. The corridor files also do not construct
+factorization homology, a quantum-Betti equivalence, a topological defect, or
+a geometric smooth bordism comparison. `finiteFourier` is an exact complex
+linear equivalence under Mathlib's algebraic inverse-DFT normalization; this
+module does not prove a unitary normalization or physical realization. In
+particular, the finite Frobenius shadow remembers the rotation of labels and
+deliberately forgets the central quantum-torus/finite-Weyl phase.
+
+`QFMT/AxiomAudit.lean` keeps the exact kernel-dependency report in the package
+build, with recorded output in `AXIOM_AUDIT.md`. The external CMCM source is
+consumed through the Lake dependency rather than copied into this package;
+that dependency is the authoritative revision pin after integration.
 
 Build from this directory:
 

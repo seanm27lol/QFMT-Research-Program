@@ -29,6 +29,51 @@ categorified-Langlands and quantum-Fourier horizon is registered in
 `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; it likewise creates no bypass around
 the geometric Rung-1 gate.
 
+An **Abelian QFM Corridor** preview now joins four Lean-verified algebraic
+results across those parallel branches: the integral cohomological
+Poincaré-kernel formula, an exact quantum-torus \(S\)-automorphism, exact
+algebraically normalized finite DFT/Weyl conjugation, and a CMCM finite
+diagonal Frobenius shadow of the same label rotation. This is a useful
+vertical comparison slice, not a rung promotion. It does not construct the
+derived geometric transform, a unitary or physical operational transform,
+factorization-homology theory, higher Langlands equivalence, topological
+defect, or smooth bordism category. Accordingly Rung 1 remains
+`RECLASSIFY`, Rung 2 remains locked, and no existing gate decision changes.
+
+## Five-certificate release vocabulary
+
+The title **Fully Realized Selected-Case QFMT** is reserved for a single
+selected case carrying all five certificates below:
+
+1. **Mathematical/geometric certificate:** the actual geometric
+   Fourier--Mukai or selected Langlands transform is constructed, and its
+   passage to the retained invariant is proved. The corridor's integral
+   exterior calculation is a rigorous invariant model, but does not yet
+   supply this certificate.
+2. **Quantum algebraic certificate:** the chosen deformation, its
+   hypotheses, and its Fourier automorphism are constructed and proved. The
+   local twisted Laurent algebra supplies this certificate only for that
+   algebraic model, not for a general elliptic double or quantum Langlands
+   equivalence.
+3. **Operational certificate:** an explicit finite encoding and a
+   unitary, isometric, or CPTP process implement the stated transform on the
+   declared domain. The exact finite DFT/Weyl theorem is an algebraically
+   normalized complex-linear equivalence; without a proved unitary
+   normalization and operational comparison, this certificate is not
+   present.
+4. **Topological certificate:** the relevant geometric bordism,
+   factorization-homology, or defect gluing theorem is constructed at its
+   actual categorical level. An ordinary CMCM Frobenius theory is not this
+   higher certificate, and CMCM's geometric source comparison remains open.
+5. **Comparison certificate:** checked commuting maps identify the retained
+   information across the geometric, quantum-algebraic, operational, and
+   topological models. The present finite CMCM theorem compares the exponent
+   rotation after forgetting its central phase; it is only a narrow partial
+   comparison.
+
+These certificates refine claim language; they do not replace the existing
+rung gates or evidence labels.
+
 ## Evidence vocabulary
 
 Every material statement in every artifact must carry exactly one of these
@@ -551,7 +596,7 @@ tasks:
 4. specify, without assuming, a defect-decorated extension of the pinned CMCM
    cobordism source.
 
-The immediate formal target `QFMT-COHFM-001` uses
+The completed invariant-model theorem `QFMT-COHFM-001` uses
 
 \[
 K_F=(1+e_1\wedge\widehat e_1)
@@ -564,15 +609,18 @@ and source-fiber coefficient extraction to prove
 T_F(r+d\omega)=d-r\widehat\omega.
 \]
 
-This would derive the current coordinate matrix from a cohomological kernel.
-It would not construct the algebraic Poincaré bundle, derived transform,
+This derives the current coordinate matrix from a cohomological kernel inside
+the frozen integral exterior model. It does not construct the algebraic
+Poincaré bundle, derived transform,
 Chern-character/GRR comparison, or numerical \(K\)-group.
 
 ### Exact artifacts
 
 - `spec/STRING_T_DUALITY_BRANCH.md`.
 - `spec/STRING_T_DUALITY_SOURCE_AUDIT.md`, planned.
-- `formal/QFMT/PoincareCohomology.lean`, after the exterior-algebra API audit.
+- `formal/QFMT/PoincareCohomology.lean`, containing determinant-minor
+  coefficient extraction, fiber integration, the two basis images, and the
+  signed linear formula.
 - exact basis/sign reference calculations under
   `models/string_t_duality/`, when implemented.
 - a later `reviews/string-t-duality-branch-gate.md`.
@@ -667,11 +715,36 @@ abelian example into general nonabelian quantum geometric Langlands.
 
 ### LG-2 — quantum-torus or elliptic-double \(S\)-automorphism
 
-Freeze a small algebraic model and state `QFMT-QTORUS-001`. The preferred
-first target is a quantum torus with generators and relations, an explicit
-modular-\(S\) automorphism, and proofs that it preserves the relations and has
-the claimed power law. Only after choosing an invariant may its exponent
-action be compared with the existing integral QFMT matrix.
+The first local algebraic model is now frozen in
+`formal/QFMT/QuantumTorus.lean`: finitely supported functions on
+\(\mathbb Z^2\) carry the cocycle-twisted multiplication
+\(e_{(a,b)}e_{(c,d)}=q^{-bc}e_{(a+c,b+d)}\), and the phase-corrected
+quarter-turn
+\(e_{(a,b)}\mapsto q^{ab}e_{(b,-a)}\) is an algebra automorphism of order
+dividing four. This earns the narrow `QFMT-QTORUS-ALG-001` result.
+
+The broader `QFMT-QTORUS-001` remains **Speculation**: no theorem yet
+identifies the local algebra with a selected Brochier--Jordan elliptic double,
+extracts the required invariant from factorization homology, or proves a
+quantum geometric Langlands comparison.
+
+The same exponent rotation reduces to the finite charge action and relabels
+CMCM's finite diagonal Frobenius datum in
+`formal/QFMT/FiniteFrobeniusShadow.lean`. That ordinary algebraic TQFT shadow
+forgets the coefficient phase; it is not factorization homology and does not
+upgrade `QFMT-CATDEC-001`.
+
+Separately, `formal/QFMT/FiniteFourier.lean` realizes the same modular
+rotation on finite Weyl operators:
+
+\[
+F(U_aV_b)F^{-1}=\chi(ab)U_bV_{-a}.
+\]
+
+It checks the \(n=2\) and sign-sensitive \(n=3\) benchmarks and proves that a
+coefficient \(c\) with \(2c=-1\) exists for odd moduli and cannot exist for
+even moduli. The chosen inverse DFT is normalized algebraically. No unitary,
+circuit, defect, or hardware claim follows.
 
 ### LG-3 — CMCM-compatible ordinary shadow
 

@@ -4,4 +4,8 @@ import QFMT.EllipticCharge
 import QFMT.EllipticFiniteDescent
 import QFMT.EllipticKernelNumerics
 import QFMT.EllipticChargeExamples
+import QFMT.PoincareCohomology
+import QFMT.QuantumTorus
+import QFMT.FiniteFourier
+import QFMT.FiniteFrobeniusShadow
 import QFMT.AxiomAudit
