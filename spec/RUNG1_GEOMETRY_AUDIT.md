@@ -137,6 +137,26 @@ The first command returned no matches. The second returned general sheaf
 infrastructure and the Picard group of a commutative ring, not the required
 Picard scheme, Poincaré bundle, or numerical \(K\)-group pipeline.
 
+## New cohomological precursor
+
+The parallel string-theory branch now specifies `QFMT-COHFM-001`; see
+[`STRING_T_DUALITY_BRANCH.md`](STRING_T_DUALITY_BRANCH.md). Its proposed
+integral exterior-algebra calculation derives
+
+\[
+T_F(r+d\omega)=d-r\widehat\omega
+\]
+
+by wedging with a factorized Poincaré-curvature kernel and extracting the
+source volume coefficient. If machine-checked, this will be a stronger
+kernel-derived precursor than defining the matrix directly.
+
+It does not change the blocking frontier above. The proposed model does not
+construct the algebraic Poincaré line bundle, derived integral transform,
+geometric Chern character/GRR theorem, or numerical \(K_0\). Its comparison
+with the actual transform remains one of the missing vertical arrows in the
+Rung-1 geometric square.
+
 ## Decision consequence
 
 The source audit supports the selected matrix convention mathematically, and

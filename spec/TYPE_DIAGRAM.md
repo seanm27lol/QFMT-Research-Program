@@ -4,6 +4,17 @@ The solid arrows below exist as definitions in the rung-zero coordinate model.
 Dashed arrows are obligations, choices, conjectures, or speculative
 interpretations. The labels are part of the specification.
 
+The parallel string-theory/CMCM branch has a separate typed diagram in
+[`STRING_T_DUALITY_TYPE_DIAGRAM.md`](STRING_T_DUALITY_TYPE_DIAGRAM.md).
+Its worldsheet-defect and RR-field arrows do not alter or unlock this frozen
+finite benchmark.
+
+The categorified-Langlands and quantum-Fourier fork is kept in
+[`CATEGORIFIED_LANGLANDS_HORIZON.md`](CATEGORIFIED_LANGLANDS_HORIZON.md).
+In particular, its category-on-surface values, algebra automorphisms, and
+invariant-extraction functors are not silently inserted into any finite arrow
+below.
+
 ```mermaid
 flowchart LR
   DbE["DᵇCoh(E)"] -. "Φ_P\nConjecture in QFMT formal package" .-> DbEh["DᵇCoh(Ê)"]

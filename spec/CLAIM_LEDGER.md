@@ -1,6 +1,6 @@
 # QFMT Claim Ledger
 
-Version: 0.2
+Version: 0.4
 
 Specification: [`../QFMT-SPEC.md`](../QFMT-SPEC.md)
 
@@ -31,6 +31,20 @@ algebra. It has two narrow **Verified computation** claims:
 scheme-theoretic, numerical-\(K\), Fourier--Mukai, anyon, defect, or physical
 bridges.
 
+Ledger version 0.3 registers a parallel string-theory branch inspired by
+primary T-duality/Fourier--Mukai sources. `QFMT-COHFM-001` is a precise
+cohomological kernel **Conjecture**. `QFMT-STDEF-001`, `QFMT-RRFM-001`, and
+`QFMT-CMCMDEF-001` remain **Speculation** until their exact sigma-model,
+RR-field, and decorated-bordism types are frozen. Registering these targets
+does not promote any existing finite or physical claim.
+
+Ledger version 0.4 registers a literature-audited categorified-Langlands
+horizon. `QFMT-QTORUS-001` and `QFMT-CATDEC-001` remain **Speculation** until
+an exact quantum algebra/invariant comparison and an exact
+categorified-theory/shadow comparison, respectively, are frozen. Their
+registration distinguishes genuine quantum-Fourier constructions from the
+quantum-computing QFT and does not promote any existing claim.
+
 ## Ledger
 
 | Stable ID | Exact claim | Status | Current evidence artifact | Dependencies | Falsification or upgrade gate |
@@ -41,6 +55,7 @@ bridges.
 | `QFMT-FM-001` | For the frozen transform convention and rank--degree column vectors, \(N(\Phi_{\mathcal P})(r,d)=(d,-r)\), with matrix \(\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\). | **Conjecture** | Source-level convention and sign anchors audited in `spec/RUNG1_GEOMETRY_AUDIT.md`; the induced geometric map is not constructed in Lean | `QFMT-GEO-001`, `QFMT-NUM-001` | **Falsify:** either sign anchor gives a different column, or a reviewed convention audit finds a shift/projection mismatch. **Upgrade:** placeholder-free Lean theorem with `lake build`, axiom audit, and semantic review; a checked exact computation may independently earn status `Verified computation` if the ledger splits that claim. |
 | `QFMT-MAT-001` | The defined integral matrix satisfies determinant one, \(S_{\mathrm{FM}}^2=-I\), \(S_{\mathrm{FM}}^4=I\), \(S_{\mathrm{FM}}^{-1}=-S_{\mathrm{FM}}\), and preserves the selected alternating form. | **Lean-verified** | `formal/QFMT/EllipticCharge.lean` and `formal/QFMT/EllipticKernelNumerics.lean`; direct examples; axiom audit in `formal/AXIOM_AUDIT.md` | none; this is matrix algebra about the frozen formula | **Falsify/downgrade:** any theorem fails under the pins, gains a forbidden dependency, or is advertised as a geometric transform theorem. This claim cannot upgrade `QFMT-FM-002`. |
 | `QFMT-FM-002` | The reverse normalized Poincaré transform and kernel convolution satisfy the frozen categorical inverse/composite statement, including inversion pullback and cohomological shift; its numerical consequence agrees with the selected matrix convention. | **Conjecture** | `formal/QFMT/EllipticKernelNumerics.lean` verifies only the numerical matrix identities; `spec/RUNG1_GEOMETRY_AUDIT.md` freezes the categorical source statement, but no kernel or natural isomorphism is constructed | `QFMT-GEO-001`, `QFMT-FM-001`, `QFMT-MAT-001` | **Falsify:** the convolution order, reverse kernel, inversion pullback, shift, or induced numerical action differs from the frozen statement. **Upgrade:** construct the kernels/functors and natural isomorphisms, prove the convolution/composite theorem, run Lean and axiom audits where formalized, and perform semantic review. Matrix multiplication alone is insufficient. |
+| `QFMT-COHFM-001` | In the frozen ordered integral exterior-algebra model, fiber integration against \(K_F=(1+e_1\wedge\widehat e_1)(1+e_2\wedge\widehat e_2)\) sends \(r+d\omega\) to \(d-r\widehat\omega\). | **Conjecture** | Exact target and evidence boundary in `spec/STRING_T_DUALITY_BRANCH.md`; no Lean implementation yet | none; it is an invariant-cohomology precursor | **Falsify:** exterior signs, orientation, kernel normalization, or coefficient extraction produce a different result. **Upgrade:** placeholder-free Lean theorem, direct basis examples, axiom audit, independent sign check, and algebraic-geometry convention review. This claim cannot by itself upgrade `QFMT-FM-001`. |
 | `QFMT-SCAFFOLD-001` | For the coordinate structures and maps defined in `formal/QFMT/Specification.lean`, reduction modulo every \(n\) commutes with the defined formula \((r,d)\mapsto(d,-r)\). | **Lean-verified** | `QFMT.reduceCharge_numericalPoincareAction` in `formal/QFMT/Specification.lean`; direct Lean 4.28/Mathlib v4.28 compile passes; axiom audit: `[propext, Quot.sound]` | none; this is about defined coordinates only | **Falsify/downgrade:** the exact file fails the pinned build, gains a forbidden admission, or its statement changes. This claim cannot upgrade `QFMT-FM-001` or `QFMT-FIN-001` without a separate geometric/numerical bridge theorem. |
 | `QFMT-TOOL-001` | The exact lock resolution, selected tool versions, and named reproducibility/build checks recorded for rung 0 produced the results stated in the toolchain audit and gate. | **Verified computation** | `TOOLCHAIN.md`, lockfiles, and `reviews/rung-0-gate.md`; deterministic version, lock, document-build, Lean-build/source-audit, and structural-check outputs recorded there | the exact audited files, hashes, commands, and host/tool versions named by those artifacts | **Falsify/downgrade:** a recorded command/output is inaccurate, the locks or hashes differ, or the checks fail to reproduce under the stated environment. Re-run the full audit after every pin change. This claim cannot upgrade any mathematical, compiler-semantic, physical, or experimental claim. |
 | `QFMT-FIN-001` | The numerical action induced by the selected geometric transform descends to \(\overline N_2(E)\to\overline N_2(\widehat E)\) and is exactly \((\bar r,\bar d)\mapsto(\bar d,\bar r)\). | **Conjecture** | `formal/QFMT/EllipticFiniteDescent.lean` verifies descent only for the explicitly defined coordinate map; the missing `QFMT-FM-001` bridge is recorded in `spec/RUNG1_GEOMETRY_AUDIT.md` | `QFMT-FM-001` | **Falsify:** quotient descent fails or any truth-table row differs. **Upgrade:** construct the geometric induced action, identify it with the verified coordinate map, and rerun the Lean and semantic gates. |
@@ -53,6 +68,11 @@ bridges.
 | `QFMT-LAB-001` | The linear extension of \(W_{\mathrm{EM}}\) is a unitary permutation on the formal label Hilbert space \(\ell^2(A_2)\). | **Conjecture** | Theorem card only: `QFMT-SPEC.md §8` | `QFMT-ANY-001` | **Falsify:** the matrix is not a bijective permutation or fails \(U^\dagger U=I\). **Upgrade:** Lean-verified finite-dimensional theorem or deterministic exact matrix certificate. The result must retain “label-register” scope. |
 | `QFMT-REAL-001` | The finite label comparison admits an explicit operational encoding and a unitary, isometric, or CPTP process satisfying the frozen operational square or channel equation. | **Speculation** | Operational contracts only: `QFMT-SPEC.md §§6.1,8,9`; no encoding or process | `QFMT-CMP-001`, `QFMT-LAB-001` | **Falsify:** no type-correct encoding exists, the process is not of its declared unitary/isometric/CPTP type, or the operational square/bound fails. Upgrade to `Conjecture`: freeze exact Hilbert spaces, encoding maps, process, input domain, equality/norm, and theorem. This claim has no topological-wall content. |
 | `QFMT-DEFECT-001` | The selected \(D(\mathbb Z_2)\) phase admits a genuine invertible categorical/topological defect whose coherent action on simple labels is \(W_{\mathrm{EM}}\). | **Speculation** | Categorical-defect contract only: `QFMT-SPEC.md §§6.2,8`; no defect category, wall object, or coherence theorem | `QFMT-CMP-001`, `QFMT-ANY-001` plus a precise \(D(\mathbb Z_2)\) categorical phase | **Falsify:** no such typed defect exists or its fusion/coherence/braiding/twist action differs. Upgrade to `Conjecture`: freeze the phase/category, defect hom-category, wall object, invertibility data, and induced-action theorem. An operational circuit or label permutation is insufficient. |
+| `QFMT-STDEF-001` | A selected worldsheet line defect constructed from frozen correspondence-space and line-bundle data satisfies the required sigma-model topological-defect equations and implements the selected T-duality. | **Speculation** | Research contract and initial primary-source boundary in `spec/STRING_T_DUALITY_BRANCH.md`; exact local sigma-model types and the planned source audit are not yet frozen | future completed string-theory source audit | **Falsify:** the source hypotheses fail, the defect equations are ill-typed, or the interface does not implement the selected duality. Upgrade to `Conjecture`: freeze one exact source, target, correspondence, defect object, regularity hypotheses, equations, and proposition. This is not the anyon-wall claim `QFMT-DEFECT-001`. |
+| `QFMT-RRFM-001` | The selected sigma-model defect induces a precisely typed RR-field pull--kernel--push Fourier--Mukai transformation with frozen twist, grading, orientation, signs, and normalization. | **Speculation** | Intended shape and initial source boundary in `spec/STRING_T_DUALITY_BRANCH.md`; the exact RR source and target complexes and planned source audit are not yet frozen | `QFMT-STDEF-001` plus future completed source audit | **Falsify:** the twisted differential, degree, pushforward, sign, or normalization comparison fails. Upgrade to `Conjecture`: freeze the exact RR objects and equality. The cited differential-form result does not establish a K-theoretic/derived lift or a quantum gate. |
+| `QFMT-CMCMDEF-001` | A defect-decorated extension of the pinned CMCM cobordism source admits a packaged theory in which the selected T-duality defect has the declared cohomological or RR-field action. | **Speculation** | Integration contract only in `spec/STRING_T_DUALITY_BRANCH.md`; the current CMCM source has no such decorations | `QFMT-STDEF-001` or `QFMT-RRFM-001`, plus a newly defined decorated source | **Falsify:** required region/line/junction data, gluing, or comparison cannot be typed. Upgrade to `Conjecture`: pin CMCM and define the decorated source, target, defect label, functor, and charge-action proposition. Existing `TQFT2d` packaging alone is insufficient. |
+| `QFMT-QTORUS-001` | For a frozen quasitriangular Hopf algebra, elliptic double, punctured-torus mapping-class lift, and invariant extraction, the Brochier--Jordan quantum Fourier automorphism induces the selected QFMT matrix or a precisely stated deformation of it. | **Speculation** | Initial literature/type boundary in `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; the exact LG-0 audit, algebra, extraction, and comparison are not selected locally | future completed exact LG-0 source/type audit | **Falsify:** the induced action is ill-typed or differs from the stated matrix/deformation. Upgrade to `Conjecture`: fix the ground ring, Hopf/ribbon/factorizability hypotheses, exact automorphism, invariant, bases, \(q\)-specialization, and equality. A shared modular-\(S\) symbol and the phrase “quantum Fourier” are insufficient. |
+| `QFMT-CATDEC-001` | A selected higher character-stack or quantum-character-stack theory admits an explicit one-categorical codimension/truncation sector, induced ordinary functor, and symmetric-monoidal invariant-extraction functor whose gluing maps compare, through a monoidal natural isomorphism, with the ordinary CMCM algebraic surface theory generated by the extracted commutative Frobenius datum. | **Speculation** | Typed theorem template and strict nonclaims in `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; no higher theory, one-categorical sector, induced functor, shadow, source comparison, or common target is constructed locally | a pinned CMCM source plus selected higher theory and completed exact LG-0 audit | **Falsify:** no such sector/functor exists, gluing is not preserved, or the comparison is ill-typed. Upgrade to `Conjecture`: fix \(Z\), the codimension/hom-category truncation or dimensional reduction, \(Z_1\), symmetric-monoidal shadow, source comparison, target, extracted datum, and natural-isomorphism proposition. CMCM's universal property classifies an ordinary shadow but cannot construct these inputs. |
 | `QFMT-COMP-001` | A typed compiler can lower a declared label, operational, or defect input to diagrams and circuits while preserving that declared scope's semantics through checked certificates. | **Speculation** | Architecture only: `QFMT_Project_Plan.tex`; no QFMT IR or certificate checker | `QFMT-LAB-001` for label scope; `QFMT-REAL-001` for operational scope; `QFMT-DEFECT-001` for defect scope | **Falsify:** an untyped boundary, scope inflation, unchecked rewrite, or endpoint-only comparison. Upgrade to `Conjecture`: freeze IR syntax, scope-indexed denotation, lowering relation, and checker theorem. |
 | `QFMT-EXP-001` | A future preregistered implementation may realize the four-row label transition within a threshold and controls that have not yet been frozen. | **Speculation** | Observable/falsifier protocol skeleton: `QFMT-SPEC.md §9`; no immutable preregistration, threshold, or data | `QFMT-REAL-001`, `QFMT-COMP-001` | **Falsify:** after preregistration, any registered rejection branch fires. Upgrade to `Conjecture`: freeze the complete prediction, threshold, shots, controls, and analysis. Upgrade a separately versioned result to `Experimental` only with raw counts, circuits, layouts, seeds, calibration, job IDs, hashes, uncertainty analysis, controls, and a decision-rule pass. |
 | `QFMT-COND-001` | A condensed or liquid enhancement will add a proved continuity, exactness, convergence, or realization result relevant to QFMT. | **Speculation** | Long-term program only: `QFMT_Project_Plan.tex`; no bridge artifact | future finite realization | **Falsify:** proposed condensed structure adds no theorem or observable distinction. Upgrade to `Conjecture`: state a precise typed enhancement and theorem/obstruction target. |
@@ -91,6 +111,39 @@ QFMT-SCAFFOLD-001  [independent coordinate-arithmetic lemma; it may be
 QFMT-TOOL-001      [independent reproducibility audit; no scientific edge]
 ```
 
+The parallel string-theory branch is:
+
+```text
+QFMT-COHFM-001  [kernel-derived cohomological precursor]
+
+source audit --> QFMT-STDEF-001 --> QFMT-RRFM-001 --> selected Rung-9 input
+                                      |
+                                      v
+                              QFMT-CMCMDEF-001
+```
+
+`QFMT-COHFM-001` may inform the convention audit for `QFMT-FM-001`, but it
+does not prove the missing derived/numerical-\(K\) bridge. The string-theory
+nodes have no dependency edge to `QFMT-FIN-001`, `QFMT-CMP-001`,
+`QFMT-REAL-001`, or `QFMT-DEFECT-001`. A worldsheet defect, an anyon wall,
+and an operational quantum process remain different types until a separate
+comparison theorem is constructed.
+
+The categorified-Langlands horizon is:
+
+```text
+source/type audit --> QFMT-QTORUS-001 --> selected invariant comparison
+        |
+        +----------> QFMT-CATDEC-001 --> CMCM-compatible ordinary shadow
+```
+
+These edges require selected algebras, higher categories, source comparisons,
+and invariant-extraction functors. They do not point directly to
+`QFMT-LAB-001`, `QFMT-REAL-001`, or `QFMT-COMP-001`. In particular, a quantum
+Fourier automorphism or a 2-Fourier--Mukai equivalence is not a finite
+quantum-computing QFT without a separate encoding and
+unitarity/isometry/CPTP theorem.
+
 `QFMT-LAB-001` can be completed as a formal label-register result without
 upgrading `QFMT-REAL-001` or `QFMT-DEFECT-001`. Operational realization and
 categorical-defect realization are separate branches; neither automatically
@@ -110,6 +163,9 @@ claim.
 | 2026-07-25 | `QFMT-FINCALC-001` | unregistered | **Lean-verified** | modular action/descent proofs and edge cases |
 | 2026-07-25 | `QFMT-CHECK-001` | unregistered | **Verified computation** | exact reference vectors, exhaustive checks, and tests |
 | 2026-07-25 | Rung-1 geometric claims | **Conjecture** | **Conjecture** | `spec/RUNG1_GEOMETRY_AUDIT.md`; missing formal Poincaré/Fourier--Mukai/numerical-\(K\) bridge forces `RECLASSIFY` |
+| 2026-07-27 | `QFMT-COHFM-001` | unregistered | **Conjecture** | exact integral exterior-algebra kernel target in `spec/STRING_T_DUALITY_BRANCH.md`; no proof claimed |
+| 2026-07-27 | `QFMT-STDEF-001`, `QFMT-RRFM-001`, `QFMT-CMCMDEF-001` | unregistered | **Speculation** | scoped string-theory/CMCM branch registered from primary-source inspiration; exact local types remain to be frozen |
+| 2026-07-27 | `QFMT-QTORUS-001`, `QFMT-CATDEC-001` | unregistered | **Speculation** | `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; initial literature/type boundary registered, exact LG-0 audit pending, and no local algebraic or higher-categorical comparison constructed |
 
 Future rows are append-only. If a claim changes materially, allocate a new
 stable ID or version the exact statement rather than silently rewriting its

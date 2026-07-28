@@ -13,7 +13,7 @@ Review date: 2026-07-25
 Rung-0 release base:
 `989592f6cf8e521492d7ebf5467f056a0e323510`
 
-Reviewed content digest: `sha256:1cd19367cec5d780b9ebff075ce49ade2d02fcafe9a1791958fe26bfd1d7d039`
+Reviewed content digest: `sha256:16d00879c47be1f888cdf173e1fab233cc5a99c1bfa742966dfbd84df629aa71`
 
 Independent internal reviewers:
 
@@ -148,6 +148,84 @@ source while excluding pinned third-party dependency implementation. Both
 pre-gate validators, the strict Rung-1 validator, and `make rung1` pass with
 the refreshed content digest above. No mathematical declaration or evidence
 status changed in this correction.
+
+### String-theory and categorified-Langlands horizon addendum
+
+On 2026-07-27, the reviewed corpus added two evidence-separated research
+branches without changing the Rung-1 decision:
+
+- `QFMT-COHFM-001` is a precisely typed cohomological-kernel **Conjecture**;
+- `QFMT-STDEF-001`, `QFMT-RRFM-001`, and `QFMT-CMCMDEF-001` are
+  **Speculation** pending their planned exact source/type audit;
+- `QFMT-QTORUS-001` and `QFMT-CATDEC-001` are **Speculation** pending the
+  exact LG-0 audit and construction of their local types.
+
+The source update cites the T-duality, sigma-model-defect,
+factorization-homology, character-field-theory, twisted-\(D\)-algebra,
+punctured-torus quantum-Fourier, quantum-torus, and quantum-Betti primary
+literature. The associated type audit preserves these boundaries:
+
+- an ordinary \(2\mathrm{Cob}\)-valued TQFT is not a
+  category-on-surface higher theory;
+- plain quasicoherent character-stack values are not the complete
+  nilpotent-support Betti spectral category;
+- a sigma-model defect, an anyon wall, and an operational quantum process are
+  different types;
+- an algebraic or 2-categorical quantum Fourier transform is not a
+  quantum-computing QFT; and
+- CMCM's ordinary commutative-Frobenius universal property classifies only a
+  separately constructed ordinary shadow.
+
+Three independent read-only Codex reviews audited the additions:
+
+- `/root/betti_gl_audit` checked dimensional indexing, Betti spectral
+  support, and field-theory status;
+- `/root/quantum_fm_audit` checked reciprocal-level conventions,
+  quantum-Fourier source claims, and the status of recent quantum-Betti
+  results; and
+- `/root/cmcm_qfmt_fit` checked the proposed CMCM/QFMT comparison against the
+  current CMCM architecture.
+
+The reviews caught a material type defect in the first shadow formula. A raw
+category-on-surface higher theory could not be composed directly with CMCM's
+ordinary algebraic source. The corrected template now requires an explicit
+codimension/hom-category truncation or dimensional reduction
+\(\mathcal B_Z\), its induced ordinary symmetric-monoidal functor \(Z_1\), a
+symmetric-monoidal shadow, and a source comparison before stating the
+monoidal natural isomorphism. No higher theory or shadow is claimed to have
+been constructed.
+
+The v0.4 plan PDF has 20 pages and SHA-256
+`68377ada79dd0faa2f3c65a6579445f26e1df24c643ee7a1d13244094e039295`.
+Two successful offline Tectonic builds produced the same hash, and the new
+section, conclusion, and bibliography were rendered to images and visually
+inspected. One intervening retry encountered the already documented macOS
+Tectonic `dynamic_store` panic while resolving the cached bundle URL; the
+subsequent exact pinned build passed and reproduced the hash.
+
+The addendum validation ran:
+
+```bash
+make pdf
+make formal
+make rung1-python
+uv lock --check
+make axioms
+uv run --frozen python scripts/validate_rung0.py --allow-pending
+uv run --frozen python scripts/validate_rung1.py --allow-pending
+git diff --check
+```
+
+All mathematical/build/check commands returned exit status zero. The
+pre-gate Rung-1 validator reported reviewed content digest
+`sha256:16d00879c47be1f888cdf173e1fab233cc5a99c1bfa742966dfbd84df629aa71`.
+The intermittent Tectonic runtime retry above is retained as a toolchain
+observation rather than hidden. No Lean declaration changed; the axiom audit
+still contains only subsets of `propext`, `Classical.choice`, and
+`Quot.sound`, with no `sorryAx` or project axiom.
+
+The algebraic release remains accepted, geometric promotion remains blocked,
+the decision remains **RECLASSIFY**, and Rung 2 remains locked.
 
 ## Promotion blocker
 

@@ -62,14 +62,60 @@ semantics.
 
 - **Encoding** — an explicit map from a finite mathematical label/state space
   into a Hilbert space, code space, or channel domain.
-- **Defect/wall** — a topological interface with specified fusion and action on
-  excitations. A label permutation alone is not a constructed wall.
+- **Worldsheet or sigma-model topological defect** — a line interface in a
+  two-dimensional sigma model whose defect equations implement a selected
+  duality. This is the notion used in the string-theory T-duality branch; it
+  is not automatically an anyon wall or quantum process.
+- **Gapped categorical or anyon domain wall** — an interface between
+  \(2+1\)-dimensional topological phases with specified fusion, coherence,
+  and action on excitations. A label permutation alone is not a constructed
+  wall.
+- **Operational quantum process** — an explicit unitary, isometry, or CPTP map
+  on stated finite Hilbert or code spaces. It is not a categorical wall merely
+  because it implements the same label permutation.
+- **RR-field Fourier--Mukai transform** — a pull--kernel--push transformation
+  on a precisely selected Ramond--Ramond form, twisted-cohomology, or
+  differential-cohomology object. RR fields are not qubit amplitudes.
+- **Cohomological Poincaré transform** — fiber integration against the
+  exponential of the Poincaré curvature/Chern class. The branch target
+  `QFMT-COHFM-001` is an integral exterior-algebra model of this transform,
+  not a construction of the full derived functor.
 - **Typed IR** — the future intermediate representation for kernels, defects,
   ribbon/ZX diagrams, and circuits.
 - **Certificate** — a compact witness checked independently of the search or
   optimization process that produced it.
 - **Observable** — a registered, computable statistic with units, controls,
   uncertainty analysis, and a falsification threshold.
+
+## Categorified and quantum-Fourier objects
+
+- **Ordinary oriented 2D TQFT** — a symmetric monoidal functor from an
+  oriented bordism one-category to an ordinary symmetric monoidal category.
+  A closed surface is sent to an endomorphism of the monoidal unit.
+- **Higher character-stack factorization theory** — a category- or
+  higher-category-valued excisive theory built from derived mapping stacks
+  such as `Loc_G(M)`. A category assigned to a surface here is not the same
+  typed value as an ordinary 2D-TQFT scalar.
+- **Betti spectral category** — the spectral-side category in Betti geometric
+  Langlands, generally with nilpotent singular-support conditions such as
+  `IndCoh_N` or `DCoh_N`; it is not generically plain
+  `QC(Loc_G(M))`.
+- **Invariant-extraction or shadow functor** — an explicitly selected functor,
+  such as a trace, Hochschild, \(K\)-theoretic, or homological invariant, from
+  a higher target to an ordinary target. Its symmetric-monoidal and gluing
+  compatibility must be proved rather than inferred from the word
+  “decategorification.”
+- **Quantum Fourier automorphism** — in the punctured-torus branch, the
+  Brochier--Jordan algebra automorphism arising from a mapping-class action on
+  an elliptic double. The name does not make it a quantum-computing circuit.
+- **2-Fourier--Mukai equivalence** — a categorified Fourier--Mukai equivalence
+  between sheaves of categories over suitable 2-stacks. It is distinct from
+  the elliptic rank--degree matrix and from the discrete quantum-computing
+  Fourier transform.
+- **Quantum-computing QFT** — a unitary discrete Fourier transform on a stated
+  finite-dimensional Hilbert-space encoding. None of the preceding
+  constructions has this type without a separate encoding and realization
+  theorem.
 
 ## Benchmark-specific warning
 

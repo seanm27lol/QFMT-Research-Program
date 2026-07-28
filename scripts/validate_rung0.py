@@ -29,6 +29,9 @@ REQUIRED = [
     "spec/CLAIM_LEDGER.md",
     "spec/GLOSSARY.md",
     "spec/TYPE_DIAGRAM.md",
+    "spec/STRING_T_DUALITY_BRANCH.md",
+    "spec/STRING_T_DUALITY_TYPE_DIAGRAM.md",
+    "spec/CATEGORIFIED_LANGLANDS_HORIZON.md",
     "spec/THEOREM_DEPENDENCIES.md",
     "spec/SOURCES.md",
     "spec/REVIEW_PROTOCOL.md",
@@ -56,6 +59,7 @@ REQUIRED_CLAIM_IDS = {
     "QFMT-FM-001",
     "QFMT-MAT-001",
     "QFMT-FM-002",
+    "QFMT-COHFM-001",
     "QFMT-FIN-001",
     "QFMT-SCAFFOLD-001",
     "QFMT-TOOL-001",
@@ -66,6 +70,11 @@ REQUIRED_CLAIM_IDS = {
     "QFMT-LAB-001",
     "QFMT-REAL-001",
     "QFMT-DEFECT-001",
+    "QFMT-STDEF-001",
+    "QFMT-RRFM-001",
+    "QFMT-CMCMDEF-001",
+    "QFMT-QTORUS-001",
+    "QFMT-CATDEC-001",
     "QFMT-COMP-001",
     "QFMT-EXP-001",
     "QFMT-COND-001",
@@ -76,7 +85,7 @@ REQUIRED_CLAIM_IDS = {
 
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 EXPECTED_UV_LOCK_SHA256 = "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
-EXPECTED_PLAN_PDF_SHA256 = "0f3974d10a29ef11c818241f8b26c6e167d8c76fdabf17e3a156c8ff4c67b362"
+EXPECTED_PLAN_PDF_SHA256 = "68377ada79dd0faa2f3c65a6579445f26e1df24c643ee7a1d13244094e039295"
 EXPECTED_SOURCE_DATE_EPOCH = "1784937600"
 
 FORBIDDEN_LEAN = re.compile(
@@ -250,11 +259,61 @@ for type_marker in (
 if "anyon wall or logical process" in type_diagram:
     fail("type diagram conflates categorical wall and operational process")
 
+string_branch = (ROOT / "spec/STRING_T_DUALITY_BRANCH.md").read_text()
+string_type_diagram = (
+    ROOT / "spec/STRING_T_DUALITY_TYPE_DIAGRAM.md"
+).read_text()
+for branch_marker in (
+    "QFMT-COHFM-001",
+    "QFMT-STDEF-001",
+    "QFMT-RRFM-001",
+    "QFMT-CMCMDEF-001",
+    "do not complete Rung 1, unlock Rung 2",
+):
+    if branch_marker not in string_branch:
+        fail(f"string-theory branch is missing evidence-boundary marker: {branch_marker}")
+for type_marker in (
+    "QFMT-COHFM-001: Conjecture",
+    "QFMT-STDEF-001: Speculation",
+    "QFMT-RRFM-001: Speculation",
+    "QFMT-CMCMDEF-001: Speculation",
+    "separate finite branch",
+):
+    if type_marker not in string_type_diagram:
+        fail(f"string-theory type diagram is missing scope marker: {type_marker}")
+
+langlands_horizon = (
+    ROOT / "spec/CATEGORIFIED_LANGLANDS_HORIZON.md"
+).read_text()
+for horizon_marker in (
+    "QFMT-QTORUS-001",
+    "QFMT-CATDEC-001",
+    "It is not the ordinary",
+    "conventional finite-group/cocycle",
+    "quantum-computing circuit or a finite",
+    "toCob2SymmetricFunctor",
+    "codimension/hom-category",
+    "Z_1",
+    "raw higher",
+):
+    if horizon_marker not in langlands_horizon:
+        fail(
+            "categorified-Langlands horizon is missing type/evidence marker: "
+            + horizon_marker
+        )
+
 bridges = (ROOT / "LANGLANDS_AND_IUT_BRIDGES.md").read_text()
 if "does not yet contain a Lean package" in bridges:
     fail("Langlands/IUT note has stale Rung 0 Lean-package status")
-if "QFMT.reduceCharge_numericalPoincareAction" not in bridges:
-    fail("Langlands/IUT note must acknowledge the narrow Lean scaffold")
+for bridge_status_marker in (
+    "Rung-1 algebraic release",
+    "does not contain a formal Fourier--Mukai kernel",
+):
+    if bridge_status_marker not in bridges:
+        fail(
+            "Langlands/IUT note must preserve the current formal boundary: "
+            + bridge_status_marker
+        )
 
 toolchain_doc = (ROOT / "TOOLCHAIN.md").read_text()
 normalized_toolchain_doc = re.sub(r"\s+", " ", toolchain_doc)
@@ -306,6 +365,11 @@ for speculative_id in (
     "QFMT-ODDSEM-001",
     "QFMT-REAL-001",
     "QFMT-DEFECT-001",
+    "QFMT-STDEF-001",
+    "QFMT-RRFM-001",
+    "QFMT-CMCMDEF-001",
+    "QFMT-QTORUS-001",
+    "QFMT-CATDEC-001",
     "QFMT-COMP-001",
     "QFMT-EXP-001",
 ):

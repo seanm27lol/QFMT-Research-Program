@@ -1,0 +1,421 @@
+# Categorified Langlands and quantum-Fourier horizon
+
+Status: literature-audited research horizon; no finite-rung promotion
+
+This note records a real but higher-categorical meeting point among QFMT,
+CMCM, factorization homology, character stacks, and quantum geometric
+Langlands. It corrects a dimensional ambiguity that would otherwise inflate
+the present project:
+
+> A rigorous higher-categorical quasicoherent character-stack theory exists
+> and glues through factorization homology. It is not the ordinary
+> Atiyah-style \(2\mathrm{Cob}\to\mathrm{Vect}\) theory, and it is not by
+> itself the full nilpotent-support Betti-Langlands field theory.
+
+Nothing in this note completes QFMT Rung 1, unlocks QFMT Rung 2, completes
+CMCM's geometric-cobordism rung, or constructs a finite quantum process.
+
+## 1. Four theories that must remain distinct
+
+### 1.1 Ordinary two-dimensional TQFT
+
+An ordinary oriented two-dimensional TQFT is a symmetric monoidal functor
+from an oriented bordism category to a one-category such as vector spaces or
+modules. A closed surface is a bordism
+\(\varnothing\to\varnothing\), hence evaluates to an endomorphism of the
+monoidal unit, not to a dg category.
+
+This is the level closest to the present CMCM algebraic theory. CMCM currently
+has an algebraic generators-and-relations source, monoidal and symmetric
+quotients, commutative-Frobenius semantics, and concrete surface-word
+evaluations. It does not yet prove that its source is equivalent to the
+geometric oriented smooth bordism category.
+
+### 1.2 Quasicoherent character-stack factorization theory
+
+For a derived mapping stack
+
+\[
+\operatorname{Loc}_G(M):=\operatorname{Map}(M,BG),
+\]
+
+the quasicoherent theory described by Ben-Zvi--Nadler assigns, at its
+higher-categorical levels,
+
+\[
+\begin{aligned}
+M_2&\longmapsto QC(\operatorname{Loc}_G(M_2)),\\
+M_1&\longmapsto
+  QC(\operatorname{Loc}_G(M_1))\text{-}\mathrm{mod},\\
+M_0&\longmapsto
+  \bigl(QC(\operatorname{Loc}_G(M_0))\text{-}\mathrm{mod}\bigr)
+  \text{-}\mathrm{mod}.
+\end{aligned}
+\]
+
+Here “\(\mathrm{mod}\)” denotes a higher category of module categories, not
+an ordinary module category that can be inserted into CMCM's current
+`ModuleCat ℤ` target. Cutting and gluing are expressed by relative tensor
+products. This is a rigorous higher-categorical excision statement, but the
+category-on-surface indexing is not the ordinary Atiyah two-dimensional
+indexing.
+
+For a complex reductive \(G\) in the cited characteristic-zero setting, with
+\(\operatorname{Rep}(G)\simeq QC(BG)\) understood as the presentable
+derived/dg representation category rather than the abelian category of
+finite-dimensional representations, the factorization-homology calculation
+has the form
+
+\[
+\int_M\operatorname{Rep}(G)
+\simeq QC(\operatorname{Loc}_G(M)).
+\]
+
+For comparison, the standard dimension-indexed extended two-dimensional TFT
+associated with a perfect stack \(X\) has the indexing
+
+\[
+\mathrm{pt}\mapsto QC(X),\qquad
+S^1\mapsto QC(LX),\qquad
+\Sigma\mapsto
+\Gamma(\operatorname{Map}(\Sigma,X),\mathcal O).
+\]
+
+These two displays are related, but they are not the same assignment with
+degrees renamed.
+
+### 1.3 Character field theory
+
+For an affine algebraic group \(G\) over a characteristic-zero field,
+Ben-Zvi--Gunningham--Nadler construct a rigorous extended oriented
+two-dimensional character field theory with
+
+\[
+\mathrm{pt}\mapsto D(G),\qquad
+S^1\mapsto D(G/G),\qquad
+\Sigma\mapsto
+C_*^{BM}(\operatorname{Loc}_G(\Sigma)).
+\]
+
+This is a useful model of how a categorified point value and a category-valued
+circle reduce to a chain-complex-valued closed-surface invariant. It does not
+identify a surface directly with \(QC(\operatorname{Loc}_G(\Sigma))\).
+
+### 1.4 Betti-Langlands spectral categories
+
+The spectral category relevant to Betti geometric Langlands is not generally
+plain \(QC(\operatorname{Loc}_{\check G}(M))\). It includes a nilpotent
+singular-support condition, expressed in common formulations by
+\(\operatorname{IndCoh}_{\mathcal N}\) or, on compact objects,
+\(\operatorname{DCoh}_{\mathcal N}\).
+
+Betti spectral gluing proves a precise Verlinde/Hochschild gluing result for
+the compact \(\operatorname{DCoh}_{\mathcal N}\) category; any Ind-completed
+formulation requires its separately stated passage to
+\(\operatorname{IndCoh}_{\mathcal N}\). That is substantial evidence for
+field-theoretic structure, but it does not turn the plain quasicoherent
+assignment into the full Betti-Langlands category, nor does it supply CMCM
+with a Lean construction of geometric smooth gluing.
+
+## 2. Three precise meanings of “quantum Fourier”
+
+The phrase “quantum Fourier--Mukai transform” is not one established object.
+At least three rigorous constructions are relevant, with different types.
+
+### 2.1 Fourier duality for twisted differential operators
+
+Polishchuk--Rothstein construct Fourier transforms for special
+\(D\)-algebras on dual abelian varieties, including twisted differential
+operators. For a nondegenerate twisting class \(\mu\), their convention gives
+a dual twisting of the form
+
+\[
+D_\mu\longmapsto D_{-\mu^{-1}}.
+\]
+
+After choosing a principal self-duality and a scalar coordinate, this is the
+source of a reciprocal-level formula such as \(k\mapsto-1/k\). The sign,
+polarization, and normalization cannot be discarded. The abelian elliptic
+specialization is a credible QFMT bridge, but it is not the general
+nonabelian quantum geometric Langlands equivalence.
+
+### 2.2 Punctured-torus quantum Fourier automorphism
+
+Brochier--Jordan construct the elliptic double \(E_H\) of a quasitriangular
+Hopf algebra \(H\). Its punctured-torus mapping-class-group action contains an
+algebra automorphism they explicitly call the **quantum Fourier transform**.
+For \(H=U_q(\mathfrak g)\), it degenerates to the classical Fourier transform
+on \(D(\mathfrak g)\) as \(q\to1\).
+
+This is the sharpest immediate QFMT research target in this literature:
+topology supplies the modular \(S\)-operation, and the transform is an
+explicit algebra automorphism rather than a naming analogy. It is still not a
+quantum-computing circuit or a finite Hilbert-space QFT.
+
+Ben-Zvi--Brochier--Jordan identify the punctured-torus factorization-homology
+category for \(\operatorname{Rep}_q(G)\) with modules for quantum differential
+operators and explain its elliptic modular/difference-Fourier symmetry
+topologically.
+
+### 2.3 Quantum Betti Langlands and 2-Fourier--Mukai
+
+The quantum Betti proposal compares twisted automorphic sheaves with singular
+support in the global nilpotent cone,
+\(\operatorname{Shv}_{\kappa,\mathrm{Nilp}}(\operatorname{Bun}_G(X))\),
+with the factorization homology
+
+\[
+\int_X\operatorname{Rep}_q(\check G).
+\]
+
+The level is a dualizable bilinear datum; for a simple group, scalar formulas
+are convention-dependent and can include the lacing number, critical/Coxeter
+shift, and normalization. It should not be frozen globally as
+\(k^\vee=-1/k\) without the exact convention.
+
+Recent progress sharpens the status:
+
+- Chen--Zhao calculate the factorization homology of the quantum torus and
+  prove a version of the quantum Betti conjecture for tori.
+- Bogdanova constructs the quantum Betti Langlands functor via Whittaker
+  coefficients and proves compatibility with a 2-Fourier--Mukai equivalence
+  between sheaves of categories over gerbe 2-stacks. The paper describes the
+  constructed functor as expected to be an equivalence; compatibility is not
+  permission to report the full general equivalence as proved there.
+
+The 2-Fourier--Mukai equivalence in this statement is a genuine categorified
+Fourier--Mukai structure. It is nevertheless different from the elliptic
+rank--degree matrix, the Brochier--Jordan algebra automorphism, and the
+quantum-computing discrete Fourier transform.
+
+## 3. Exact relationship to CMCM
+
+The current CMCM path is one-categorical:
+
+```text
+algebraic Cob₂ words
+  -> monoidal quotient
+  -> symmetric quotient
+  -> ordinary functor into ModuleCat ℤ
+  -> scalar/module-map surface evaluations
+```
+
+Its `TQFT2d` record packages an ordinary functor together with strong
+monoidal and braided structure. The source is an algebraic presentation, and
+the target is a one-category. Its geometric prelude bundles selected smooth
+one-manifolds and surfaces with parametrized boundary, but explicitly does
+not yet provide orientation, collars, composition by gluing, a
+diffeomorphism quotient, or comparison with the algebraic source.
+
+The character-stack path is higher-categorical:
+
+```text
+surface / stratified surface
+  -> derived mapping stack Loc_G(-)
+  -> QC, IndCoh_N, or Rep_q factorization homology
+  -> dg category / module higher category
+  -> selected trace, Hochschild, K-theoretic, or homological invariant
+```
+
+Consequently the literature does not invalidate CMCM's geometric rung. It
+shows that CMCM should eventually have two separate extensions:
+
+1. **geometric-source completion** -- construct the oriented smooth bordism
+   category and compare it with the existing algebraic source; and
+2. **categorified-target extension** -- define an appropriate higher/Morita
+   target and then a separately proved invariant-extraction or
+   decategorification map.
+
+A possible comparison square is
+
+\[
+\begin{CD}
+\text{higher character-stack theory}(M)
+  @>{\text{gluing}}>>
+\text{higher character-stack theory}(M')\\
+@V{\mathcal I}VV @VV{\mathcal I}V\\
+\text{CMCM-compatible invariant}(M)
+  @>>{\text{gluing}}>
+\text{CMCM-compatible invariant}(M'),
+\end{CD}
+\]
+
+where \(\mathcal I\) must be selected explicitly: Grothendieck group,
+Hochschild homology, Borel--Moore chains, Euler characteristic, or another
+functor. No generic “decategorification” arrow may be assumed.
+
+A type-correct CMCM-facing theorem template first requires the following
+choices:
+
+- a categorified field theory \(Z\) with a stated higher bordism source;
+- a named symmetric-monoidal one-categorical sector
+  \(\mathcal B_Z\), obtained by an explicit codimension/hom-category
+  truncation or dimensional reduction of that source;
+- an induced ordinary symmetric-monoidal functor
+  \(Z_1:\mathcal B_Z\to\mathcal H_Z\);
+- a symmetric-monoidal invariant-extraction or shadow functor
+  \(\mathrm{Sh}:\mathcal H_Z\to C\) into an ordinary symmetric monoidal
+  category \(C\); and
+- a symmetric-monoidal comparison functor
+  \(i:\mathrm{Cob2SymmetricObj}\to\mathcal B_Z\).
+
+For a standard dimension-indexed extended two-dimensional theory, this
+sector may already be the relevant bordism one-category. For a
+category-on-surface higher theory it is additional structure; the raw higher
+theory cannot be inserted directly into the ordinary composite below.
+
+The extracted pair-of-pants, cap, copair-of-pants, and cup maps should first
+be packaged as
+
+\[
+A_{\mathrm{Sh}}:\operatorname{CommFrobeniusData}(C).
+\]
+
+Only after those choices are constructed does the bridge theorem become the
+monoidal natural isomorphism
+
+\[
+i\mathbin{\gg}Z_1\mathbin{\gg}\mathrm{Sh}
+\;\cong\;
+A_{\mathrm{Sh}}.\mathrm{toCob2SymmetricFunctor}.
+\]
+
+Here the comparison is between the functors together with their specified
+strong symmetric-monoidal/braided structure, not merely an equality of bare
+underlying functors.
+
+CMCM's proved universal equivalence between strong braided functors out of
+its symmetric algebraic source and commutative Frobenius data would classify
+the ordinary right-hand side. It does not construct \(Z\), the
+one-categorical sector, \(Z_1\), \(\mathrm{Sh}\), or \(i\), and it does not
+replace the missing comparison between CMCM's algebraic source and the
+geometric oriented bordism category.
+
+### `QFMT-CATDEC-001`
+
+**Speculation.** A selected higher character-stack or quantum-character-stack
+theory admits a precisely defined invariant-extraction functor whose gluing
+maps compare with a stated extension of the CMCM algebraic surface theory.
+
+Upgrade to **Conjecture** requires a pinned CMCM commit, the exact higher
+source and target, the named codimension/hom-category truncation or
+dimensional reduction, induced ordinary functor, one selected extraction
+functor, a common comparison target, and a commuting proposition. The current
+CMCM `TQFT2d` record is not a higher target.
+
+## 4. Exact relationship to QFMT
+
+The present QFMT theorem spine remains the finite elliptic rank--degree
+benchmark. The Langlands literature supplies three future comparison
+directions, not shortcuts:
+
+1. compare the integral cohomological Poincaré calculation with the abelian
+   twisted-\(D\)-algebra transform;
+2. construct a selected punctured-torus elliptic-double model and compute its
+   mapping-class \(S\)-automorphism; and
+3. prove an invariant-extraction theorem from a torus/quantum-character
+   category to an explicitly retained finite or integral shadow.
+
+### `QFMT-QTORUS-001`
+
+**Speculation.** For a frozen quasitriangular Hopf algebra \(H\), elliptic
+double \(E_H\), mapping-class lift, and invariant extraction, the
+Brochier--Jordan quantum Fourier automorphism induces the selected QFMT
+matrix or a precisely stated deformation of it.
+
+Upgrade to **Conjecture** requires fixing \(H\), its ground ring and
+factorizability/ribbon hypotheses, the exact automorphism, source and target
+invariant, bases, \(q\)-specialization, and equality. A shared
+\(\widetilde{SL_2(\mathbb Z)}\) symbol is not a comparison theorem.
+
+## 5. Evidence-gated research fork
+
+```text
+LG-0  source/type audit
+  |
+  +--> LG-1  abelian elliptic twisted-D-algebra specialization
+  |             |
+  |             +--> compare with QFMT-COHFM-001 and QFMT-FM-001
+  |
+  +--> LG-2  punctured-torus elliptic double and quantum Fourier automorphism
+  |             |
+  |             +--> QFMT-QTORUS-001 invariant comparison
+  |
+  +--> LG-3  selected torus factorization-homology model
+                |
+                +--> QFMT-CATDEC-001 CMCM-compatible extraction
+```
+
+`LG-0` must record exact versions, conventions, theorem numbers, and whether
+each cited result is a theorem, conjecture, constructed functor, or expected
+equivalence. No branch edge reaches a finite operational process without a
+separate encoding and unitarity/isometry/CPTP theorem.
+
+## 6. Primary sources and scope
+
+- David Ben-Zvi and David Nadler,
+  [*Betti Geometric Langlands*](https://arxiv.org/abs/1606.08523).
+  Source for the quasicoherent higher assignment and the Betti program;
+  plain \(QC\) is not the complete nilpotent-support spectral category.
+- David Ben-Zvi and David Nadler,
+  [*Betti Spectral Gluing*](https://arxiv.org/abs/1602.07379).
+  Proves nilpotent-support surface gluing; it does not construct the fully
+  extended \((3+1)\)-dimensional theory.
+- David Ben-Zvi, John Francis, and David Nadler,
+  [*Integral Transforms and Drinfeld Centers in Derived Algebraic
+  Geometry*](https://arxiv.org/abs/0805.0157).
+  Source for derived tensor-product/integral-transform calculations and the
+  standard dimension-indexed extended-two-dimensional comparison.
+- David Ben-Zvi, Sam Gunningham, and David Nadler,
+  [*The Character Field Theory and Homology of Character
+  Varieties*](https://arxiv.org/abs/1705.04266).
+  Constructs the extended oriented character field theory and its
+  Borel--Moore surface value.
+- David Ben-Zvi, Adrien Brochier, and David Jordan,
+  [*Integrating Quantum Groups over
+  Surfaces*](https://arxiv.org/abs/1501.04652).
+  Constructs category-valued surface factorization homology and quantum
+  character varieties; it describes the two-dimensional part of a
+  prospective four-dimensional theory.
+- Adrien Brochier and David Jordan,
+  [*Fourier Transform for Quantum \(D\)-Modules via the Punctured Torus
+  Mapping Class Group*](https://arxiv.org/abs/1403.1841).
+  Source for the explicitly named quantum Fourier automorphism.
+- Alexander Polishchuk and Mitchell Rothstein,
+  [*Fourier Transform for
+  \(D\)-Algebras*](https://arxiv.org/abs/math/9901009).
+  Source for reciprocal duality of nondegenerate twisted differential
+  operators on dual abelian varieties.
+- Lin Chen and Yifei Zhao,
+  [*The Quantum Torus as an
+  \(\mathbb E_M\)-Category*](https://arxiv.org/abs/2511.18113).
+  Calculates the quantum-torus factorization homology and confirms a version
+  of the quantum Betti proposal for tori.
+- Ekaterina Bogdanova,
+  [*Quantum Betti Geometric Langlands
+  Functor*](https://arxiv.org/abs/2606.29585).
+  Constructs the functor and proves its 2-Fourier--Mukai compatibility; the
+  general equivalence remains an expected conclusion in that paper.
+
+## 7. Explicit nonclaims
+
+This branch does not claim:
+
+- that modern derived geometry has already been formalized in CMCM or Lean;
+- that the quasicoherent theory is the full Betti-Langlands spectral theory;
+- that a category assigned to a surface is an ordinary Atiyah
+  \(2\mathrm{Cob}\to\mathrm{Vect}\) value;
+- that factorization homology of \(\operatorname{Rep}_q(\check G)\) is a
+  finite-dimensional, unitary, or fully extended four-dimensional theory in
+  general;
+- that the quantum Betti functor is a proved general equivalence merely
+  because the functor and a compatibility theorem have been constructed;
+- that the abelian reciprocal TDO parameter always equals \(-1/k\) without
+  nondegeneracy, self-duality, sign, polarization, and normalization choices;
+- that nonabelian quantum-Langlands dual levels always equal \(-1/k\)
+  without lacing, critical-shift, and level conventions;
+- that any cited quantum Fourier transform is a quantum-computing QFT;
+- that this branch constructs conventional finite-group/cocycle
+  Dijkgraaf--Witten theory; or
+- that the higher categorical theory supplies QFMT's finite anyon wall,
+  encoding, circuit, device, or current geometric Fourier--Mukai theorem.

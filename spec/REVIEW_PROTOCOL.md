@@ -12,7 +12,9 @@ Required before any rung is merged:
 3. run `#print axioms` on headline theorems;
 4. run deterministic artifact/checker tests;
 5. compare material prose claims with `spec/CLAIM_LEDGER.md`; and
-6. verify that every new arrow appears in `spec/TYPE_DIAGRAM.md`.
+6. verify that every new arrow appears in the governing typed diagram:
+   `spec/TYPE_DIAGRAM.md` for the finite benchmark or the explicitly linked
+   branch-specific type diagram.
 
 Independent AI review may find mismatches, but it is not expert sign-off.
 
@@ -24,6 +26,10 @@ The following roles are required before the corresponding claims are promoted:
 | --- | --- | --- |
 | Algebraic geometer / Fourier--Mukai expert | Geometric provenance in Rung 1 | Do the kernel normalization, shift, rank--degree convention, and matrix agree? |
 | TQFT / tensor-category expert | Defect semantics in Rung 2 | Does the proposed label action extend to the claimed braided, anti-braided, or wall structure? |
+| String-theory / sigma-model expert | Promotion of `QFMT-STDEF-001` or `QFMT-RRFM-001` | Are the T-duality hypotheses, defect equations, RR twists, pushforward, degree, and normalization faithful to the selected source? |
+| Algebraic topologist / cohomological FM reviewer | Promotion of `QFMT-COHFM-001` | Do the Poincaré class, exterior signs, orientations, fiber integration, and GRR boundary match the intended elliptic convention? |
+| Derived geometer / factorization-homology expert | Promotion of `QFMT-CATDEC-001` | Are the categorical degree, singular-support condition, gluing operation, shadow functor, and CMCM comparison typed correctly? |
+| Quantum-group / representation-theory expert | Promotion of `QFMT-QTORUS-001` | Are the Hopf/ribbon hypotheses, elliptic-double relations, mapping-class lift, \(q\)-convention, and selected invariant action correct? |
 | Lean / Mathlib reviewer | First formal release | Does the statement encode the intended theorem without hidden assumptions? |
 | Quantum-code / hardware expert | Encoding and experiment rungs | Is the process genuinely unitary/isometric/CPTP and is the observable meaningful? |
 

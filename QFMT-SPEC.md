@@ -1,10 +1,16 @@
 # QFMT Rung-0 Specification
 
-Version: 0.1
+Version: 0.3
 
 Status: frozen benchmark and theorem specification; no QFMT realization claimed
 
 Authoritative claim register: [`spec/CLAIM_LEDGER.md`](spec/CLAIM_LEDGER.md)
+
+Parallel string-theory research contract:
+[`spec/STRING_T_DUALITY_BRANCH.md`](spec/STRING_T_DUALITY_BRANCH.md)
+
+Parallel categorified-Langlands research horizon:
+[`spec/CATEGORIFIED_LANGLANDS_HORIZON.md`](spec/CATEGORIFIED_LANGLANDS_HORIZON.md)
 
 ## 1. Purpose and evidence contract
 
@@ -28,12 +34,12 @@ exactly one repository evidence status:
 
 Definitions, notation, and benchmark choices are specification decisions, not
 evidence claims. External literature is provenance, not a substitute for a
-local evidence artifact. The current ledger contains one deliberately narrow
-**Lean-verified** arithmetic claim, **QFMT-SCAFFOLD-001**, and one narrow
-**Verified computation** reproducibility claim, **QFMT-TOOL-001**. It
-contains no **Experimental** claim, and neither result verifies any geometric,
-Fourier--Mukai, anyon, defect, or physical bridge. A status changes only when
-the ledger's stated upgrade gate is met.
+local evidence artifact. The current ledger includes the Rung-0 scaffold and
+reproducibility claims, the Rung-1 algebraic release, and separately labeled
+conjectural and speculative branches. It contains no **Experimental** claim.
+None of the verified algebraic results constructs the geometric
+Fourier--Mukai, anyon, defect, categorified-Langlands, or physical bridge. A
+status changes only when the ledger's stated upgrade gate is met.
 
 ## 2. Frozen benchmark
 
@@ -305,6 +311,7 @@ a braided tensor autoequivalence.
 | \(\mathcal P\) | object of \(\operatorname{Coh}(E\times\widehat E)\) | -- | normalized kernel | **Conjecture QFMT-GEO-001** for the complete selected geometry |
 | \(\Phi_{\mathcal P}\) | \(\mathcal D_E\) | \(\mathcal D_{\widehat E}\) | exact derived functor | **Conjecture QFMT-FM-001** for its stated numerical action |
 | \(N(\Phi_{\mathcal P})\) | \(N(E)\) | \(N(\widehat E)\) | group homomorphism | **Conjecture QFMT-FM-001** |
+| \(T_F\) | integral even exterior-algebra model of \(E\) | integral even exterior-algebra model of \(\widehat E\) | Poincaré-curvature kernel transform by wedge product and fiber integration | **Conjecture QFMT-COHFM-001**; a cohomological precursor, not the derived functor |
 | \(\rho_E\) | \(N(E)\) | \(\overline N_2(E)\) | quotient homomorphism | definition |
 | \(\overline\Phi_{\mathcal P}\) | \(\overline N_2(E)\) | \(\overline N_2(\widehat E)\) | induced group homomorphism | **Conjecture QFMT-FIN-001** |
 | `reduceCharge_numericalPoincareAction` | integral coordinate charge and \(n\) | equality of two finite coordinate charges | theorem that reduction commutes with the chosen formula | **Lean-verified QFMT-SCAFFOLD-001** |
@@ -318,6 +325,9 @@ a braided tensor autoequivalence.
 | \(U_{\mathrm{phys}}\) | \(H_{\mathrm{in}}\) | \(H_{\mathrm{out}}\) | proposed unitary or isometry | unconstructed; alternative in **Speculation QFMT-REAL-001** |
 | \(\mathcal E_{\mathrm{phys}}\) | \(\mathsf{Dens}(H_{\mathrm{in}})\) | \(\mathsf{Dens}(H_{\mathrm{out}})\) | proposed CPTP map | unconstructed; alternative in **Speculation QFMT-REAL-001** |
 | \(\mathfrak W_{\mathrm{EM}}\) | \(D(\mathbb Z_2)\) topological phase | \(D(\mathbb Z_2)\) topological phase | proposed invertible categorical defect/domain wall | unconstructed; **Speculation QFMT-DEFECT-001** |
+| \(\mathfrak D_{\mathcal P}\) | selected sigma model with target \(X\) | selected T-dual sigma model with target \(\widehat X\) | proposed worldsheet topological defect | unconstructed and not yet fully typed; **Speculation QFMT-STDEF-001** |
+| \(\mathcal T_{\mathcal F}\) | selected RR object on \(X\) | selected RR object on \(\widehat X\) | proposed pull--kernel--push transform induced by the worldsheet defect | unconstructed and not yet fully typed; **Speculation QFMT-RRFM-001** |
+| \(Z_{\mathrm{def}}\) | proposed defect-decorated extension of the pinned CMCM source | selected symmetric monoidal target | proposed packaged decorated theory | unconstructed and not yet fully typed; **Speculation QFMT-CMCMDEF-001** |
 
 The coordinate maps are
 
@@ -528,6 +538,69 @@ and the reverse composite on \(\widehat E\), with the numerical consequence
 audited against **QFMT-MAT-001**. This is a categorical theorem target, not a
 corollary of multiplying two matrices.
 
+### QFMT-COHFM-001 — integral cohomological kernel transform
+
+In the ordered integral exterior algebra and orientation frozen in
+`spec/STRING_T_DUALITY_BRANCH.md`, construct the factorized Poincaré kernel
+class
+
+\[
+K_F=(1+e_1\wedge\widehat e_1)
+    (1+e_2\wedge\widehat e_2)
+\]
+
+and the source-fiber coefficient map \(T_F\). Prove
+
+\[
+T_F(r+d\omega)=d-r\widehat\omega.
+\]
+
+This target is **Conjecture**. Once proved, it derives the selected matrix
+from an integral cohomological kernel model. It does not construct the
+algebraic Poincaré bundle, derived Fourier--Mukai functor, Chern-character/GRR
+comparison, or numerical \(K\)-group and therefore does not by itself upgrade
+**QFMT-FM-001**.
+
+### QFMT-QTORUS-001 — punctured-torus quantum Fourier comparison
+
+Select a quasitriangular Hopf algebra \(H\), ground ring, elliptic double
+\(E_H\), lift of the punctured-torus mapping-class \(S\)-operation, and a
+precisely typed invariant extraction. Determine whether the resulting
+Brochier--Jordan quantum Fourier automorphism induces the selected QFMT
+matrix, or a stated deformation of it, on that invariant.
+
+This claim is **Speculation**. It becomes a **Conjecture** only after the
+algebra, hypotheses, automorphism, source and target invariant, bases,
+\(q\)-specialization, and comparison equality are frozen. It is not a
+quantum-computing QFT, circuit, or unitary merely because the source calls the
+automorphism a quantum Fourier transform.
+
+### QFMT-CATDEC-001 — categorified theory to CMCM-compatible shadow
+
+Select a higher character-stack or quantum-character-stack theory \(Z\), an
+explicit codimension/hom-category truncation or dimensional reduction
+\(\mathcal B_Z\), the induced ordinary symmetric-monoidal functor
+\(Z_1:\mathcal B_Z\to\mathcal H_Z\), a symmetric-monoidal
+invariant-extraction functor \(\mathrm{Sh}:\mathcal H_Z\to C\), and a source
+comparison \(i\) from CMCM's symmetric algebraic cobordism presentation to
+\(\mathcal B_Z\). Construct the extracted commutative Frobenius datum
+\(A_{\mathrm{Sh}}\) and prove a monoidal natural isomorphism
+
+\[
+i\mathbin{\gg}Z_1\mathbin{\gg}\mathrm{Sh}
+\cong
+A_{\mathrm{Sh}}.\mathrm{toCob2SymmetricFunctor}.
+\]
+
+This claim is **Speculation**. It becomes a **Conjecture** only after the
+higher source and target, \(Z\), \(\mathcal B_Z\), \(Z_1\),
+\(\mathrm{Sh}\), \(i\), common comparison category, and proposition are fixed
+at exact commits and conventions. The raw category-on-surface theory is not
+an ordinary functor that can be composed directly with CMCM. CMCM's existing
+commutative-Frobenius universal property would classify the ordinary shadow;
+it does not construct the categorified theory, its one-categorical sector,
+the extraction functor, or geometric bordism comparison.
+
 ### QFMT-SCAFFOLD-001 — coordinate reduction compatibility
 
 The theorem
@@ -608,6 +681,33 @@ Construct an invertible defect/domain-wall object for the selected
 induces \(W_{\mathrm{EM}}\) on simple labels. Its present status is
 **Speculation**. This card is not discharged by a permutation matrix,
 ordinary circuit, or sector-transition experiment.
+
+### QFMT-STDEF-001 — selected sigma-model T-duality defect
+
+Freeze one sigma-model source, T-dual target, correspondence space, line
+bundle, curvature, regularity hypotheses, and defect equations. Construct the
+worldsheet line defect and prove that it implements the selected T-duality.
+Its present status is **Speculation** until those exact types and hypotheses
+are frozen. This is a two-dimensional sigma-model notion and is not
+**QFMT-DEFECT-001**.
+
+### QFMT-RRFM-001 — RR-field pull--kernel--push transform
+
+For the selected sigma-model defect, freeze the exact RR source and target,
+twist, grading, orientation, normalization, and fiber integration, then prove
+that its induced action is the corresponding Fourier--Mukai
+pull--kernel--push transform. Its present status is **Speculation** until the
+source audit supplies those types. It is not a Hilbert-space gate or an
+established derived/K-theoretic transform.
+
+### QFMT-CMCMDEF-001 — defect-decorated CMCM extension
+
+Define a defect-decorated extension of the pinned CMCM cobordism source,
+including phase-region, line-defect, and junction labels, and construct a
+packaged theory whose selected T-duality defect has the proved cohomological
+or RR-field action. Its present status is **Speculation**. The current CMCM
+`TQFT2d` and `toSymmetricTQFT2d` APIs do not themselves supply these
+decorations or the comparison theorem.
 
 ### QFMT-COMP-001 — scope-indexed certified compiler
 
@@ -719,6 +819,11 @@ Rung 0 makes none of the following claims:
   object;
 - that the coordinate square constructs a braided category, TQFT, domain
   wall, or physical defect;
+- that a worldsheet/sigma-model topological defect is the same typed object as
+  a gapped \(2+1\)-dimensional anyon wall;
+- that an RR polyform or cohomology class is a qubit state;
+- that the existing CMCM cobordism source is already defect-decorated or
+  realizes the Poincaré/T-duality interface;
 - that a label-register permutation is a topological implementation;
 - that an operational unitary/isometry/CPTP realization constructs a
   categorical defect;
@@ -730,6 +835,16 @@ Rung 0 makes none of the following claims:
 - that derived pushforward is partial trace or sheaf gluing is measurement;
 - that the benchmark is conventional finite-group/cocycle
   Dijkgraaf--Witten theory;
+- that a category assigned to a surface in a higher factorization theory is
+  the same type of value as an ordinary
+  \(2\mathrm{Cob}\to\mathrm{Vect}\) surface amplitude;
+- that plain \(QC(\operatorname{Loc}_{\check G})\) is the complete
+  nilpotent-support Betti-Langlands spectral category;
+- that the general quantum Betti Langlands equivalence has been proved;
+- that any cited algebraic, twisted-\(D\)-module, or 2-Fourier--Mukai
+  construction is a quantum-computing QFT;
+- that CMCM's ordinary Frobenius universal property constructs a
+  categorified field theory or an invariant-extraction functor;
 - that a digital circuit demonstrates passive topological protection;
 - that condensed mathematics currently supplies a physical advantage;
 - that HMS or a D-brane device has been constructed;
@@ -740,7 +855,9 @@ Rung 0 makes none of the following claims:
 The D-brane/QFMT interpretation is **Speculation QFMT-DBRANE-001**. The
 Langlands extension is **Speculation QFMT-LANG-001**. The IUT relationship is
 limited to a separate literacy/proof-engineering track and is
-**Speculation QFMT-IUT-001**.
+**Speculation QFMT-IUT-001**. The punctured-torus quantum-Fourier comparison
+and categorified-to-CMCM shadow are separately registered as
+**Speculation QFMT-QTORUS-001** and **Speculation QFMT-CATDEC-001**.
 
 ## 11. Rung-0 acceptance gate
 

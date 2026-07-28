@@ -22,6 +22,12 @@ positive `PASS` remains unconstructed. Rung 2 is therefore still locked, and
 Rungs 2 through 10 remain unopened research gates under this dependency
 ladder. Existing CMCM formalization is an important dependency and source of
 reusable APIs; it does not by itself prove any QFMT realization claim.
+A parallel string-theory source-reconstruction branch is now registered in
+`spec/STRING_T_DUALITY_BRANCH.md`. It can produce scoped precursor results
+without changing the locked status of the finite rung ladder. A separate
+categorified-Langlands and quantum-Fourier horizon is registered in
+`spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; it likewise creates no bypass around
+the geometric Rung-1 gate.
 
 ## Evidence vocabulary
 
@@ -144,6 +150,25 @@ Rung 9: selected-case HMS realization functor
    ↓
 Rung 10: realization classification and D-brane frontier
 ```
+
+The parallel string-theory/CMCM branch has a different evidentiary role:
+
+```text
+ST-0: primary-source and convention audit
+   ├──> ST-1: integral cohomological Poincaré-kernel calculation
+   │             └──> convention/comparison input for Rung 1
+   │                  (not a proof of the derived theorem)
+   └──> ST-2: selected sigma-model defect and RR-field transform
+                 └──> selected input for Rung 9
+
+pinned CMCM source ──> ST-3: proposed defect-decorated bordism interface
+```
+
+This branch may proceed while Rung 1 remains `RECLASSIFY`, because source
+reconstruction and a cohomological precursor are useful independent results.
+It has no promotion edge to Rungs 2 or 3. In particular, a worldsheet
+T-duality defect is not automatically a \(2+1\)-dimensional anyon wall, and
+neither is automatically a finite unitary, isometry, or CPTP process.
 
 Rungs 5 and 6 test a finite operational instance; they cannot prove the
 general realization functor sought in Rungs 9–10.
@@ -496,6 +521,193 @@ After definitions and theorem statements are frozen, bounded tasks include
 matrix inverse/order lemmas, modular reduction compatibility, and preservation
 of a fixed bilinear form. Require the returned diff, prompt, tool version, full
 build, axiom audit, examples, and semantic review.
+
+---
+
+## Parallel branch ST — Reconstruct T-duality kernels and defects
+
+**Role:** a source-reconstruction and string-theory branch. It does not
+complete Rung 1, unlock Rung 2, or establish a finite quantum operation.
+
+**Evidence level sought:** precisely typed repository-local Conjectures,
+Lean-verified invariant calculations where practical, and independently
+checked symbolic computations. Primary literature supplies provenance, not a
+local evidence upgrade.
+
+The complete contract is
+[`spec/STRING_T_DUALITY_BRANCH.md`](spec/STRING_T_DUALITY_BRANCH.md).
+
+### Objective
+
+Build on Leung--Yau--Zaslow and Gevorgyan--Sarkissian through four separated
+tasks:
+
+1. audit the exact dual-torus, sigma-model, curvature, orientation, grading,
+   and regularity conventions;
+2. derive the selected matrix from an integral exterior-algebra
+   Poincaré-kernel calculation;
+3. reconstruct one selected worldsheet T-duality defect and its precisely
+   typed RR-field pull--kernel--push action; and
+4. specify, without assuming, a defect-decorated extension of the pinned CMCM
+   cobordism source.
+
+The immediate formal target `QFMT-COHFM-001` uses
+
+\[
+K_F=(1+e_1\wedge\widehat e_1)
+    (1+e_2\wedge\widehat e_2)
+\]
+
+and source-fiber coefficient extraction to prove
+
+\[
+T_F(r+d\omega)=d-r\widehat\omega.
+\]
+
+This would derive the current coordinate matrix from a cohomological kernel.
+It would not construct the algebraic Poincaré bundle, derived transform,
+Chern-character/GRR comparison, or numerical \(K\)-group.
+
+### Exact artifacts
+
+- `spec/STRING_T_DUALITY_BRANCH.md`.
+- `spec/STRING_T_DUALITY_SOURCE_AUDIT.md`, planned.
+- `formal/QFMT/PoincareCohomology.lean`, after the exterior-algebra API audit.
+- exact basis/sign reference calculations under
+  `models/string_t_duality/`, when implemented.
+- a later `reviews/string-t-duality-branch-gate.md`.
+- CMCM integration only through an exact pinned dependency; no copied Lean
+  source.
+
+### Exit criteria
+
+- The Poincaré-curvature basis, normal order, orientations, projection order,
+  and signs are independently reviewed.
+- Any cohomological theorem states its invariant-level scope and does not
+  claim a derived-category construction.
+- “Topological defect” is typed and proved only in the selected
+  two-dimensional sigma-model sense.
+- The RR transform has exact source, target, twist, grading, integration, and
+  normalization conventions.
+- The Gevorgyan--Sarkissian RR differential-form result is not promoted into
+  the K-theoretic/derived lift that the source itself leaves for future work.
+- Any CMCM comparison defines the required phase-region, line-defect, and
+  junction decorations instead of treating existing `TQFT2d` packaging as if
+  it already contained them.
+
+### Explicit nonclaims
+
+- No finite-dimensional Hilbert-space encoding, QFT gate, unitary, isometry,
+  or CPTP map follows.
+- A sigma-model worldsheet defect is not a gapped anyon-permuting wall.
+- RR polyforms and cohomology classes are not qubit states.
+- The cohomological calculation does not unlock Rung 2 or upgrade
+  `QFMT-FM-001`.
+- Existing CMCM diagonal Frobenius evaluations do not construct the
+  conventional \(D(\mathbb Z_n)\) phase or the selected T-duality defect.
+
+### Rollback and no-go conditions
+
+- If a sign, orientation, degree, or twist convention cannot be reconciled,
+  freeze promotion and record the mismatch.
+- If a source theorem requires hypotheses absent from the selected benchmark,
+  narrow the target rather than importing the conclusion.
+- If Mathlib's exterior-algebra API is inadequate, a small project-local
+  finite exterior model must prove its antisymmetry and basis laws and must be
+  labeled as an invariant model.
+- If a CMCM source extension cannot represent decorated defect lines and
+  gluing, keep the relationship as `QFMT-CMCMDEF-001` Speculation.
+
+### Optional Aristotle tasks
+
+After the exterior basis and coefficient-map definitions are frozen,
+appropriate bounded tasks are the kernel expansion, the transforms of
+\(1\) and \(\omega\), linearity, and equality with the existing coordinate
+action. Aristotle must not assume the Poincaré sign, GRR theorem, worldsheet
+defect, or CMCM realization as a structure field.
+
+---
+
+## Parallel branch LG — Categorified Langlands and quantum Fourier
+
+**Role:** a literature-audited higher-categorical research fork. It does not
+complete Rung 1, unlock Rung 2, or identify an algebraic quantum Fourier
+automorphism with a quantum-computing QFT.
+
+**Evidence level sought:** first precisely typed **Conjectures**, then
+Lean-verified algebraic shadows or independently verified computations where
+the selected model is finite enough. The full higher-categorical theory is
+not presently a Lean target.
+
+The complete scope and source audit is
+[`spec/CATEGORIFIED_LANGLANDS_HORIZON.md`](spec/CATEGORIFIED_LANGLANDS_HORIZON.md).
+
+### LG-0 — source and type audit
+
+Freeze which construction is meant:
+
+- the quasicoherent character-stack factorization theory;
+- the nilpotent-support Betti spectral category;
+- character field theory;
+- twisted-\(D\)-algebra Fourier duality;
+- the elliptic-double quantum Fourier automorphism; or
+- the quantum Betti functor and 2-Fourier--Mukai compatibility.
+
+Record exact source statements, hypotheses, dimensions, categorical levels,
+level conventions, and whether each conclusion is proved, constructed,
+conjectured, or expected.
+
+### LG-1 — abelian elliptic specialization
+
+Compare the selected elliptic Poincaré transform and
+`QFMT-COHFM-001` with one exact Polishchuk--Rothstein
+twisted-\(D\)-algebra specialization. Freeze the polarization, twisting
+class, sign, inverse, and any scalar level coordinate. Do not promote the
+abelian example into general nonabelian quantum geometric Langlands.
+
+### LG-2 — quantum-torus or elliptic-double \(S\)-automorphism
+
+Freeze a small algebraic model and state `QFMT-QTORUS-001`. The preferred
+first target is a quantum torus with generators and relations, an explicit
+modular-\(S\) automorphism, and proofs that it preserves the relations and has
+the claimed power law. Only after choosing an invariant may its exponent
+action be compared with the existing integral QFMT matrix.
+
+### LG-3 — CMCM-compatible ordinary shadow
+
+Choose a categorified theory \(Z\), a named one-categorical sector
+\(\mathcal B_Z\) obtained by a codimension/hom-category truncation or
+dimensional reduction, its induced ordinary functor \(Z_1\), a
+symmetric-monoidal shadow \(\mathrm{Sh}\), and a source comparison \(i\).
+Package the extracted pair-of-pants and cap data as a commutative Frobenius
+datum \(A_{\mathrm{Sh}}\), then target the monoidal natural isomorphism
+
+\[
+i\mathbin{\gg}Z_1\mathbin{\gg}\mathrm{Sh}
+\cong
+A_{\mathrm{Sh}}.\mathrm{toCob2SymmetricFunctor}.
+\]
+
+CMCM's universal property can classify the ordinary right-hand side after
+these inputs exist. It does not construct the categorified theory,
+one-categorical sector, induced functor, shadow, or geometric bordism
+comparison.
+
+### Exit and rollback conditions
+
+- `QFMT-QTORUS-001` and `QFMT-CATDEC-001` remain **Speculation** until every
+  displayed source, target, map, hypothesis, and equality is frozen.
+- No plain \(QC\) assignment may be reported as the complete
+  nilpotent-support Betti spectral theory.
+- A category-on-surface higher theory may not be described as the same typed
+  object as an ordinary \(2\mathrm{Cob}\to\mathrm{Vect}\) surface amplitude.
+- A constructed quantum Betti functor or compatibility theorem may not be
+  reported as a proved general equivalence when the cited source calls the
+  equivalence expected.
+- No edge reaches a finite operational process without a separate encoding
+  and unitary/isometry/CPTP theorem.
+- If the selected shadow fails to preserve gluing or symmetric monoidal
+  structure, publish the obstruction rather than assuming functoriality.
 
 ---
 

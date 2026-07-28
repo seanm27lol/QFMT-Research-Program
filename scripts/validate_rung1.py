@@ -38,6 +38,9 @@ REQUIRED = [
     "models/elliptic/tests/test_reference.py",
     "models/elliptic/CHECKS.md",
     "spec/RUNG1_GEOMETRY_AUDIT.md",
+    "spec/STRING_T_DUALITY_BRANCH.md",
+    "spec/STRING_T_DUALITY_TYPE_DIAGRAM.md",
+    "spec/CATEGORIFIED_LANGLANDS_HORIZON.md",
     "spec/CLAIM_LEDGER.md",
     "reviews/rung-1-gate.md",
 ]
@@ -169,6 +172,12 @@ required_statuses = {
     "QFMT-FM-001": "Conjecture",
     "QFMT-FIN-001": "Conjecture",
     "QFMT-FM-002": "Conjecture",
+    "QFMT-COHFM-001": "Conjecture",
+    "QFMT-STDEF-001": "Speculation",
+    "QFMT-RRFM-001": "Speculation",
+    "QFMT-CMCMDEF-001": "Speculation",
+    "QFMT-QTORUS-001": "Speculation",
+    "QFMT-CATDEC-001": "Speculation",
 }
 for claim_id, status in required_statuses.items():
     row = next(

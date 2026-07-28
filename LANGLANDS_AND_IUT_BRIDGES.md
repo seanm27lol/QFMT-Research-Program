@@ -6,7 +6,7 @@
 rankings, and roadmaps under this repository's evidence hierarchy. Source
 summaries are attributed background, not project results.
 
-**Prepared:** July 21, 2026
+**Prepared:** July 21, 2026; updated July 27, 2026
 
 ## Executive verdict
 
@@ -51,12 +51,13 @@ Its most relevant proposed mathematical ingredients are:
 - a strict evidence hierarchy separating theorems, computations,
   experiments, conjectures, and speculation.
 
-The repository now contains a minimal Lean package whose sole verified result
-is the coordinate-reduction scaffold
-`QFMT.reduceCharge_numericalPoincareAction`. It does not contain a formal
-Fourier--Mukai kernel, a Langlands category, an IUT definition, or a proved
+The repository now contains a Rung-1 algebraic release: the selected
+coefficient-level Weierstrass model, integral rank--degree matrix laws,
+modular reductions, edge cases, and independent exact checks are verified.
+It still does not contain a formal Fourier--Mukai kernel, numerical
+\(K\)-theory construction, Langlands category, IUT definition, or proved
 bridge to either program. The claims below are therefore proposed research
-routes; the arithmetic scaffold supplies none of their missing semantics.
+routes; the algebraic release supplies none of their missing semantics.
 
 ## 2. The credible Langlands bridge
 
@@ -182,6 +183,45 @@ model retains an identifiable Hecke or spectral invariant.
 
 A defensible first note could be titled *Finite Translation--Character
 Intertwining from the Poincaré Biextension of an Elliptic Curve*.
+
+### 2.5 Categorified and quantum-Betti refinement
+
+The phrase “geometric TQFT” hides a dimensional and categorical distinction
+that matters for both QFMT and CMCM. Ben-Zvi--Nadler's quasicoherent
+character-stack assignment is a rigorous higher-categorical factorization
+theory with relative-tensor-product gluing; a category assigned to a surface
+there is not the scalar that an ordinary
+\(2\mathrm{Cob}\to\mathrm{Vect}\) theory assigns to a closed surface. The
+full Betti spectral category also carries a nilpotent singular-support
+condition and is not generally plain \(QC(\operatorname{Loc}_{\check G})\).
+
+There are nevertheless literal quantum-Fourier structures worth developing.
+Polishchuk--Rothstein give reciprocal Fourier duality for suitable twisted
+differential operators on dual abelian varieties. Brochier--Jordan construct
+an explicitly named quantum Fourier automorphism from the punctured-torus
+mapping-class action on an elliptic double. Quantum-group factorization
+homology supplies the larger surface setting, while recent quantum-Betti work
+must be reported at its exact status: a constructed functor and
+2-Fourier--Mukai compatibility do not automatically constitute a proved
+general equivalence.
+
+The immediate QFMT target is therefore algebraic: freeze a small quantum torus
+or elliptic double, prove that its modular-\(S\) automorphism preserves the
+relations and compute its power law, then compare a selected exponent
+invariant with the existing rank--degree matrix. The CMCM target is different:
+choose a categorified theory \(Z\), an explicit one-categorical
+codimension/hom-category truncation or dimensional reduction
+\(\mathcal B_Z\), its induced ordinary functor \(Z_1\), a
+symmetric-monoidal shadow \(\mathrm{Sh}\), and a source comparison \(i\).
+Only then can one ask whether the extracted ordinary theory agrees with the
+CMCM functor classified by its commutative Frobenius datum. CMCM's universal
+property classifies that ordinary shadow; it does not construct \(Z\),
+\(\mathcal B_Z\), \(Z_1\), \(\mathrm{Sh}\), \(i\), or the missing geometric
+bordism comparison.
+
+The full source and type audit is
+[`spec/CATEGORIFIED_LANGLANDS_HORIZON.md`](spec/CATEGORIFIED_LANGLANDS_HORIZON.md).
+Its claims `QFMT-QTORUS-001` and `QFMT-CATDEC-001` remain **Speculation**.
 
 ## 3. Could QFMT help with understanding IUT?
 

@@ -37,6 +37,24 @@ dual and normalized Poincaré bundle, a Fourier--Mukai functor, or numerical
 \(K\)-theory. Consequently `QFMT-FM-001` and its geometric descent remain
 **Conjecture**, and Rung 2 is not unlocked.
 
+A parallel [string-theory T-duality and defect
+branch](spec/STRING_T_DUALITY_BRANCH.md) now builds directly on
+Leung--Yau--Zaslow and Gevorgyan--Sarkissian. Its first precise target would
+derive the same rank--degree matrix from an integral exterior-algebra Poincaré
+kernel and fiber integration. Later targets reconstruct a worldsheet T-duality
+defect, its RR-field transform, and a possible defect-decorated CMCM
+interface. These are separate from the finite anyon-wall and operational-gate
+claims and do not change the current rung decision.
+
+A second [categorified Langlands and quantum-Fourier
+horizon](spec/CATEGORIFIED_LANGLANDS_HORIZON.md) distinguishes ordinary
+two-dimensional TQFT, category-valued factorization theories, Betti spectral
+categories, twisted-\(D\)-algebra Fourier duality, and the punctured-torus
+quantum Fourier automorphism. Its immediate candidate is an exact
+quantum-torus \(S\)-automorphism calculation; its CMCM bridge requires a
+separately constructed symmetric-monoidal shadow functor. It neither upgrades
+the finite QFMT ladder nor completes CMCM's geometric bordism comparison.
+
 ## Checkpoint artifacts
 
 - [QFMT-SPEC.md](QFMT-SPEC.md) -- frozen benchmark, types, theorem cards,
@@ -52,6 +70,13 @@ dual and normalized Poincaré bundle, a Fourier--Mukai functor, or numerical
 - [Rung-1 geometry audit](spec/RUNG1_GEOMETRY_AUDIT.md) -- source convention,
   exact sign anchors, available Mathlib infrastructure, and the blocking
   frontier.
+- [String-theory T-duality branch](spec/STRING_T_DUALITY_BRANCH.md) and its
+  [typed diagram](spec/STRING_T_DUALITY_TYPE_DIAGRAM.md) -- scoped
+  Poincaré-kernel, worldsheet-defect, RR-field, and CMCM integration targets.
+- [Categorified Langlands and quantum-Fourier
+  horizon](spec/CATEGORIFIED_LANGLANDS_HORIZON.md) -- literature-audited
+  higher-categorical targets, a concrete quantum-torus fork, and the exact
+  decategorification boundary with CMCM.
 - [Rung-1 gate](reviews/rung-1-gate.md) -- algebraic-release evidence and the
   `RECLASSIFY` decision.
 - [Exact checker](models/elliptic/CHECKS.md) -- frozen vectors, exhaustive
@@ -105,4 +130,9 @@ selected finite coordinate comparison constructs an anyon wall.
 ## Related repositories
 
 - [Liquid-TQFT-CMCM-cont.](https://github.com/seanm27lol/Liquid-TQFT-CMCM-cont.)
+  is the canonical formal source for reusable cobordism, Frobenius, symmetric
+  monoidal, condensed, and ribbon infrastructure. The proposed
+  defect-decorated T-duality interface is not yet part of that repository.
 - [Applied-Experiments-of-CMCM](https://github.com/seanm27lol/Applied-Experiments-of-CMCM)
+  supplies separate circuit and experimental prototypes; it does not prove
+  the QFMT geometric or defect bridges.

@@ -23,6 +23,18 @@ and unitary, isometric, or CPTP realization has been established. Never equate
 derived pushforward with partial trace or sheaf gluing with measurement without
 a theorem supplying that semantics.
 
+Keep a two-dimensional sigma-model/worldsheet topological defect distinct from
+a gapped \(2+1\)-dimensional anyon wall and from an operational quantum
+process. A literature-backed RR-field Fourier--Mukai transform does not by
+itself establish a K-theoretic/derived lift, finite encoding, or CMCM
+realization.
+
+Keep an ordinary \(2\mathrm{Cob}\)-valued TQFT distinct from a
+category-valued factorization theory, and keep both distinct from a
+quantum-computing QFT. A “quantum Fourier transform” in a quantum group,
+twisted-\(D\)-module, or 2-categorical source inherits only the type and
+theorems actually proved there.
+
 ## Working rules
 
 - Preserve source and theorem provenance.

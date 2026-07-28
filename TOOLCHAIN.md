@@ -25,7 +25,7 @@ automatically a project dependency or a project pin.
 | Tectonic Linux CI asset | official `tectonic-0.16.9-x86_64-unknown-linux-gnu.tar.gz`, SHA-256 `f3c825128095dc3399ea11c08c18035b33050a216930c295c79e8eb11bd21de4` | Required CI binary |
 | Tectonic TeX bundle | `https://relay.fullyjustified.net/default_bundle_v33.tar`; Tectonic cache content digest `6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c` | Required now for a reproducible PDF |
 | PDF source epoch | `SOURCE_DATE_EPOCH=1784937600` (`2026-07-25T00:00:00Z`) | Required metadata pin |
-| Plan PDF | SHA-256 `0f3974d10a29ef11c818241f8b26c6e167d8c76fdabf17e3a156c8ff4c67b362` | Required tracked output |
+| Plan PDF v0.4 | SHA-256 `68377ada79dd0faa2f3c65a6579445f26e1df24c643ee7a1d13244094e039295` | Required tracked output |
 | Python on `PATH` | CPython `3.14.6` at `/opt/homebrew/opt/python@3.14/bin/python3.14` | Observed only; not the QFMT runtime |
 | QFMT Python pin | CPython `3.12.12` at `/opt/homebrew/opt/python@3.12/bin/python3.12` | Adopted baseline |
 | `uv` on `PATH` | `0.11.32` (`3010295ae`, dated 2026-07-23, `aarch64-apple-darwin`) | Adopted environment/lock tool for CI and release checks |
@@ -99,7 +99,7 @@ grep -F 'Toolchain' /tmp/qfmt-plan.txt
 ```
 
 The expected first line is `Tectonic 0.16.9`; the expected PDF digest is
-`0f3974d10a29ef11c818241f8b26c6e167d8c76fdabf17e3a156c8ff4c67b362`.
+`68377ada79dd0faa2f3c65a6579445f26e1df24c643ee7a1d13244094e039295`.
 Two consecutive offline builds produced that same digest. The source epoch
 pins PDF creation metadata as well as the document inputs. On the audited machine,
 Tectonic's URL-to-content mapping can be checked with:
@@ -247,18 +247,24 @@ circuit is semantically correct.
 3. New QFMT-specific theorems belong to one canonical package under
    `formal/`. Experiment code may reference theorem names and exact commits,
    but must not maintain a second Lean source tree.
-4. An Aristotle archive is an untrusted proposed patch. Integrate only the
+4. The string-theory branch may reuse CMCM's monoidal, symmetric, Frobenius,
+   surface, and ribbon APIs only after recording a new exact integration pin.
+   The current CMCM source is not defect-decorated: it has no sigma-model
+   phase regions, T-duality line defects, junction labels, or RR-field
+   semantics. Those structures and their comparison theorem must be
+   constructed rather than inferred from `TQFT2d` packaging.
+5. An Aristotle archive is an untrusted proposed patch. Integrate only the
    intended source diff, rebuild under the exact package pins, scan for
    admissions and unsafe axioms, audit theorem meaning, and retain task and
    archive hashes.
-5. External search tools may generate certificates. Their results enter the
+6. External search tools may generate certificates. Their results enter the
    evidence chain only after the pinned checker accepts the exact artifact.
    PyZX equivalence and reproducible Aer simulation may earn **Verified
    computation**, not **Lean-verified** or **Experimental**, through
    documentation alone. **Experimental** is reserved here for registered
    observations of a physical device or system with uncertainty analysis;
    hardware data are not Lean proofs.
-6. Each release records the QFMT commit, all upstream commits, lockfiles,
+7. Each release records the QFMT commit, all upstream commits, lockfiles,
    tool-version output, certificate hashes, and (when applicable) raw
    experimental provenance. Dirty working trees are not release inputs.
 

@@ -127,6 +127,117 @@ not assert that experimental evidence proves upstream mathematics.
 program promotes encoding work, although the bare definition of the
 independent label set `E0` does not logically depend on those matrix theorems.
 
+## Parallel string-theory dependency branch
+
+This branch is specified in
+[`STRING_T_DUALITY_BRANCH.md`](STRING_T_DUALITY_BRANCH.md). Its arrows are
+source-reconstruction or proof dependencies; they do not unlock the finite
+ladder.
+
+```mermaid
+flowchart TD
+  ST0["ST0: source hypotheses and conventions"]
+  ST1["ST1: integral exterior-algebra kernel"]
+  ST2["ST2: fiber-integration transform"]
+  ST3["ST3: selected sigma-model defect"]
+  ST4["ST4: precisely typed RR-field transform"]
+  ST5["ST5: defect-decorated CMCM source"]
+  ST6["ST6: CMCM charge-action comparison"]
+  G1["G1 remains: derived FM induces S_Z"]
+  R9["selected input to Rung 9"]
+
+  ST0 --> ST1
+  ST1 --> ST2
+  ST0 --> ST3
+  ST3 --> ST4
+  ST3 --> ST5
+  ST4 --> ST6
+  ST5 --> ST6
+  ST4 --> R9
+  ST2 -. "convention/comparison input only" .-> G1
+```
+
+The first exact theorem target is `QFMT-COHFM-001`:
+
+\[
+T_F(r+d\omega)=d-r\widehat\omega.
+\]
+
+It should be implemented in
+`formal/QFMT/PoincareCohomology.lean` after a Mathlib exterior-algebra API
+audit. Its intended internal comparison is
+
+\[
+T_F(\operatorname{chargeChern}(q))
+=\operatorname{chargeChern}
+  (\operatorname{numericalPoincareAction}(q)).
+\]
+
+Here `chargeChern` is a project-local coordinate embedding into the finite
+exterior model. It is not the geometric Chern character until a separate
+theorem constructs and identifies that map.
+
+`ST3` and `ST4` correspond to `QFMT-STDEF-001` and `QFMT-RRFM-001`; both
+remain Speculation until their exact local types are frozen. `ST5` and `ST6`
+correspond to `QFMT-CMCMDEF-001`. The existing CMCM source supplies useful
+monoidal, symmetric, Frobenius, and TQFT packaging, but it currently lacks
+the phase-region, line-defect, junction, and RR-field decorations required by
+these nodes.
+
+There are deliberately no arrows from this branch to `E1`, `T0`, `H0`, or
+`Q0`. A sigma-model defect is not an anyon wall, and an RR transform is not a
+finite operational process.
+
+## Parallel categorified-Langlands dependency branch
+
+This branch is specified in
+[`CATEGORIFIED_LANGLANDS_HORIZON.md`](CATEGORIFIED_LANGLANDS_HORIZON.md).
+Its arrows are source, construction, and comparison obligations, not
+identifications with the finite ladder.
+
+```mermaid
+flowchart TD
+  LG0["LG0: exact source and type audit"]
+  LG1["LG1: abelian elliptic twisted-D specialization"]
+  LG2["LG2: quantum-torus / elliptic-double S automorphism"]
+  LG3["LG3: selected invariant extraction"]
+  LG4["LG4: CMCM-compatible ordinary shadow theorem"]
+  QF["QFMT-QTORUS-001"]
+  CD["QFMT-CATDEC-001"]
+  OP["finite operational QFT"]
+
+  LG0 --> LG1
+  LG0 --> LG2
+  LG2 --> QF
+  LG0 --> LG3
+  LG3 --> LG4
+  LG4 --> CD
+  QF -. "requires separate encoding and realization" .-> OP
+  CD -. "does not construct a quantum process" .-> OP
+```
+
+The preferred first algebraic target freezes a quantum torus or elliptic
+double, proves that its explicit modular-\(S\) map preserves the defining
+relations, and computes its power law. A comparison with the existing
+integral matrix occurs only after an invariant and basis are selected.
+
+For the CMCM edge, choose a categorified theory \(Z\), a named
+one-categorical sector \(\mathcal B_Z\) obtained by an explicit
+codimension/hom-category truncation or dimensional reduction, its induced
+ordinary functor \(Z_1\), a symmetric-monoidal shadow \(\mathrm{Sh}\), and
+source comparison \(i\). The target is to package the extracted structure as
+\(A_{\mathrm{Sh}}\) and prove
+
+\[
+i\mathbin{\gg}Z_1\mathbin{\gg}\mathrm{Sh}
+\cong
+A_{\mathrm{Sh}}.\mathrm{toCob2SymmetricFunctor}.
+\]
+
+CMCM's ordinary commutative-Frobenius universal property can classify the
+right-hand side once the inputs exist. It neither constructs those inputs nor
+proves the missing geometric-bordism equivalence.
+
 ## Planned formal and evidence modules
 
 These are ownership boundaries, not claims that the files or theorems already
@@ -139,6 +250,10 @@ exist. Names may change only together with this graph and the claim ledger.
 | `A0`, `S1`, `I1` | `formal/QFMT/EllipticCharge.lean` | Exact integral and `ZMod` algebra, including mod-2 and mod-3 examples |
 | `R1b` | `formal/QFMT/EllipticFiniteDescent.lean` | Transfer from the separately proved geometric numerical action to the mod-2 numerical quotient |
 | `C1` | `formal/QFMT/EllipticKernelNumerics.lean` | Numerical shadow of identity, convolution order, and inverse transform |
+| `ST1`, `ST2` | planned `formal/QFMT/PoincareCohomology.lean` | Integral exterior kernel, fiber coefficient map, and cohomological charge calculation only; no derived or RR semantics |
+| `LG1` | planned source card before any formal module | Abelian twisted-\(D\)-algebra specialization with exact polarization, twisting, and reciprocal-level convention |
+| `LG2`, `QFMT-QTORUS-001` | planned `formal/QFMT/QuantumTorusFourier.lean` after an algebra/API audit | Relation-preserving quantum-torus or elliptic-double automorphism and its power law; no finite Hilbert-space or circuit semantics |
+| `LG3`, `LG4`, `QFMT-CATDEC-001` | planned cross-project comparison specification | Exact higher theory, one-categorical codimension/truncation sector, induced ordinary functor, symmetric-monoidal shadow, pinned CMCM source comparison, extracted Frobenius datum, and monoidal natural isomorphism |
 | `E0`, `T0` | `formal/QFMT/QuantumDoubleLabels.lean` | \(D(\mathbb Z_2)\) labels, character convention, fusion, braiding, and twist |
 | `E1` | `formal/QFMT/FiniteComparison.lean` | The four-element comparison square, depending on both finite charge and label modules |
 | `H0` | `formal/QFMT/LabelRegister.lean` | Formal finite Hilbert-space permutation only |
