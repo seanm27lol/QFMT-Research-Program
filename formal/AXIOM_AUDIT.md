@@ -11,6 +11,9 @@ Output under Lean 4.28.0 and Mathlib v4.28.0:
 
 ```text
 'QFMT.reduceCharge_numericalPoincareAction' depends on axioms: [propext, Quot.sound]
+'QFMT.inducedRankDegreeAction_eq_numericalPoincare_of_basis' depends on axioms: [propext, Quot.sound]
+'QFMT.conditional_numericalPoincare_triangle' depends on axioms: [propext, Quot.sound]
+'QFMT.conditional_finitePoincare_triangle' depends on axioms: [propext, Quot.sound]
 'QFMT.selectedEllipticCurve_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QFMT.selectedEllipticCurve_discriminant_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QFMT.selectedEllipticCurve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]

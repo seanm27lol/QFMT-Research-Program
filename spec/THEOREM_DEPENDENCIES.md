@@ -20,6 +20,12 @@ parallel label prepass now completes the actual-character encoding `E0`, the
 defined coordinate-to-label square `EC`, and the scalar modular-data audit
 `T0`; none substitutes for geometric square `E1`.
 
+The verified node `NB` is a conditional proof bridge: supplied additive
+rank--degree coordinates, a supplied additive transform, and its two
+generator images determine the full integral action and all finite reduction
+triangles. It does not construct any of those inputs and therefore does not
+close `G1`.
+
 In particular, this document does not claim that a Fourier--Mukai functor is a
 quantum gate, that a finite charge shadow determines the derived functor, or
 that preservation of one bilinear form constructs a topological wall.
@@ -81,6 +87,7 @@ operational \(D(\mathbb Z_3)\) wall target.
 flowchart TD
   G0["G0: normalization and numerical-charge specification"]
   G1["G1: Poincaré transform induces S_Z"]
+  NB["NB: conditional two-generator bridge (verified)"]
   A0["A0: integral algebra of S_Z"]
   R1a["R1a: coordinate formula commutes with reduction"]
   R1b["R1b: geometric numerical action descends mod 2"]
@@ -101,6 +108,7 @@ flowchart TD
   X2["X2: hardware evidence"]
 
   G0 --> G1
+  NB -. "proof tool after coordinates, transform, and anchors exist" .-> G1
   G0 --> A0
   G1 --> R1b
   R1a -. "arithmetic lemma only; G1 is mandatory" .-> R1b
@@ -195,7 +203,11 @@ correspond to `QFMT-CMCMDEF-001`. The existing CMCM source supplies useful
 monoidal, symmetric, Frobenius, TQFT, tangent-orientation, boundary, and
 chosen-collar packaging, but it currently lacks the phase-region,
 line-defect, junction, and RR-field decorations required by these nodes. Its
-collar interface does not prove collar existence or geometric gluing.
+collar interface does not prove collar existence. The pinned revision now
+also constructs the compact `TopCat` pushout along a parametrized seam,
+including its exact identifications and universal mapping property, but does
+not prove that pushout is Hausdorff or smooth and therefore does not
+construct smooth geometric composition.
 
 There are deliberately no arrows from this branch to `E1`, `T0`, `H0`, or
 `Q0`. A sigma-model defect is not an anyon wall, and an RR transform is not a
@@ -282,6 +294,7 @@ exist. Names may change only together with this graph and the claim ledger.
 | `G0`, `G1` | `formal/QFMT/EllipticGeometry.lean` plus a reviewed source card | Selected curve, numerical \(K\)-group coordinates, kernel convention, and the geometric-to-numerical theorem; do not replace missing geometry with the matrix definition |
 | `R1a` | existing `formal/QFMT/Specification.lean` | Lean-verified coordinate formula/reduction compatibility only; no \(E\), \(K\)-theory, or Fourier--Mukai semantics |
 | `A0`, `S1`, `I1` | `formal/QFMT/EllipticCharge.lean` | Exact integral and `ZMod` algebra, including mod-2 and mod-3 examples |
+| `NB`, `QFMT-NUMBRIDGE-001` | `formal/QFMT/ConditionalNumericalBridge.lean` | Completed implication from supplied source/target additive coordinate equivalences, a supplied additive transform, and two generator images to the full coordinate action and finite triangles; no numerical-\(K\) group, Poincaré transform, or coordinate equivalence is constructed |
 | `R1b` | `formal/QFMT/EllipticFiniteDescent.lean` | Transfer from the separately proved geometric numerical action to the mod-2 numerical quotient |
 | `C1` | `formal/QFMT/EllipticKernelNumerics.lean` | Numerical shadow of identity, convolution order, and inverse transform |
 | `ST1`, `ST2` | `formal/QFMT/PoincareCohomology.lean` | Completed integral exterior kernel, determinant-minor fiber coefficient map, and cohomological charge calculation only; no derived or RR semantics |
@@ -347,6 +360,15 @@ There are two sharply different formal outcomes:
    normalized Poincaré kernel, derived transform, and induced numerical map,
    followed by a proof of the displayed equality without assuming that
    equality or an equivalent geometric-action premise.
+
+`QFMT.inducedRankDegreeAction_eq_numericalPoincare_of_basis`,
+`QFMT.conditional_numericalPoincare_triangle`, and
+`QFMT.conditional_finitePoincare_triangle` now realize the first kind in its
+strongest noncircular form: only the two generator images are assumed after
+the coordinate equivalences and transform have been supplied. The result is
+`QFMT-NUMBRIDGE-001`. It is useful once future geometry constructs those
+inputs, but it does not change the Conjecture status of `QFMT-NUM-001` or
+`QFMT-FM-001`.
 
 If the geometric bridge is absent, a proved matrix formula must be named and
 documented as an algebraic model or conditional theorem, not as a

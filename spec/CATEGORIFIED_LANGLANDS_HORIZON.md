@@ -292,19 +292,26 @@ algebraic Cob₂ words
 Its `TQFT2d` record packages an ordinary functor together with strong
 monoidal and braided structure. The source is an algebraic presentation, and
 the target is a one-category. At the QFMT-pinned CMCM revision
-`b5b0590aef85e8e0b371298004de8653ede6e35e`, the geometric prelude now
+`e370a0192454341e89fda716e1e503fd530f4a68`, the geometric prelude now
 includes smooth tangent-orientation data, a verified
 boundary-parametrized cylinder, a homeomorphism from the stored
 parametrization to the model-theoretic boundary, a bundled smooth
 `BoundaryCollar`, and the convention that incoming boundary orientations are
-reversed while outgoing orientations are retained.
+reversed while outgoing orientations are retained. It further constructs the
+compact pushout in `TopCat` of two collared cobordisms along their common
+parametrized seam. The canonical inclusions are injective; cross-piece
+equalities are exactly the unique seam identifications; the outer boundary is
+injective; and the descent, uniqueness, collar-zero, and seam-orientation
+laws are proved.
 
 Those collars are supplied as fields of bundled data. CMCM does not yet
 prove that every compact surface admits one, construct a collar for its
 cylinder, give the model-theoretic boundary subtype a smooth-manifold
-structure, construct smooth gluing, prove composition, identity, or
-associativity laws, form a diffeomorphism-class bordism category, or compare
-that geometric source with its algebraic generators-and-relations source.
+structure, prove the topological pushout Hausdorff or locally Euclidean,
+equip it with a compatible smooth structure, prove smooth composition,
+identity, or associativity laws, form a diffeomorphism-class bordism category,
+or compare that geometric source with its algebraic
+generators-and-relations source.
 
 The character-stack path is higher-categorical:
 
@@ -591,8 +598,9 @@ This branch does not claim:
   \(n^2\)-dimensional quantum-double label-register encoding, geometric
   comparison, circuit, device, defect, or topological protection;
 - that the bundled CMCM collar interface proves collar existence for every
-  compact surface, constructs a collared cylinder, supplies smooth gluing or
-  a geometric bordism category, or compares that category with the
+  compact surface, constructs a collared cylinder, proves its compact
+  topological seam pushout Hausdorff or smooth, supplies smooth composition
+  or a geometric bordism category, or compares that category with the
   algebraic source; or
 - that the Abelian QFM Corridor is a fully realized selected-case QFMT or a
   promotion of Rung 1 or Rung 2.

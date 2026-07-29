@@ -10,6 +10,10 @@ interface in `QFMT/Specification.lean`. Rung 1 adds:
   Weierstrass model, exact discriminant, and ellipticity instance;
 - `QFMT/EllipticCharge.lean`: additive charge automorphisms, matrix
   convention, determinant, order, and alternating-form algebra;
+- `QFMT/ConditionalNumericalBridge.lean`: a generic conditional bridge from
+  supplied additive rank--degree coordinates and a supplied transform; two
+  generator images determine its entire induced coordinate action and all
+  finite reduction triangles (`QFMT-NUMBRIDGE-001`);
 - `QFMT/EllipticFiniteDescent.lean`: the exact coordinate reduction square;
 - `QFMT/EllipticKernelNumerics.lean`: matrix-level inverse and composition
   identities; and
@@ -53,7 +57,9 @@ no tensor functor or wall.
 
 These files deliberately do not claim construction of a projective elliptic
 scheme, Picard dual, normalized Poincaré bundle, derived integral transform,
-or numerical `K`-group. The corridor files also do not construct
+or numerical `K`-group. In particular, the conditional bridge assumes the
+two coordinate equivalences and transform and therefore does not upgrade
+`QFMT-NUM-001` or `QFMT-FM-001`. The corridor files also do not construct
 factorization homology, a quantum-Betti equivalence, a topological defect, or
 a geometric smooth bordism comparison. `finiteFourier` remains an exact
 complex-linear equivalence under Mathlib's algebraic inverse-DFT
@@ -75,7 +81,10 @@ stays locked.
 `QFMT/AxiomAudit.lean` keeps the exact kernel-dependency report in the package
 build, with recorded output in `AXIOM_AUDIT.md`. The external CMCM source is
 consumed through the Lake dependency rather than copied into this package;
-that dependency is the authoritative revision pin after integration.
+that dependency is the authoritative revision pin after integration. The
+pinned CMCM revision constructs a compact `TopCat` seam pushout and its
+universal mapping API, but not a Hausdorff or smooth glued surface and not
+smooth cobordism composition.
 
 Build from this directory:
 

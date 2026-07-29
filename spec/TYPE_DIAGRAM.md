@@ -10,6 +10,11 @@ The parallel string-theory/CMCM branch has a separate typed diagram in
 Its worldsheet-defect and RR-field arrows do not alter or unlock this frozen
 finite benchmark.
 
+The pinned CMCM dependency separately constructs a compact `TopCat` pushout
+along a parametrized collared-cobordism seam. That topological carrier has not
+been proved Hausdorff or smooth, so it is not inserted as a smooth
+composition arrow in this finite diagram.
+
 The categorified-Langlands and quantum-Fourier fork is kept in
 [`CATEGORIFIED_LANGLANDS_HORIZON.md`](CATEGORIFIED_LANGLANDS_HORIZON.md).
 In particular, its category-on-surface values, algebra automorphisms, and
@@ -83,6 +88,23 @@ The unconstructed formal label register is
 encoding arrow between them.
 
 ## Verified coordinate commuting squares
+
+The generic conditional bridge has the following type boundary:
+
+```text
+K  -- supplied additive transform T -->  Khat
+| supplied additive equivalence          | supplied additive equivalence
+v                                        v
+ℤ² -- inducedRankDegreeAction ---------> ℤ²
+```
+
+`formal/QFMT/ConditionalNumericalBridge.lean` proves that the bottom arrow is
+the selected signed quarter-turn once the images of the two coordinate
+generators are supplied, and then proves the corresponding triangle after
+every finite reduction. This is `QFMT-NUMBRIDGE-001`. Neither vertical
+equivalence nor the top transform is constructed by that file, so this square
+does not instantiate \(K=N(E)\), does not prove `QFMT-NUM-001` or
+`QFMT-FM-001`, and does not unlock Rung 2.
 
 The original integral-to-modular coordinate square is a formal result:
 

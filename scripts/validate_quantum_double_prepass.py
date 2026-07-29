@@ -30,7 +30,7 @@ EXPECTED_REFERENCE_SHA256 = (
     "a152f9c082515886a5c684ed7905d4c0b154f075f2f55a6bca933bf87a684372"
 )
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-EXPECTED_CMCM_REV = "b5b0590aef85e8e0b371298004de8653ede6e35e"
+EXPECTED_CMCM_REV = "e370a0192454341e89fda716e1e503fd530f4a68"
 EXPECTED_UV_LOCK_SHA256 = (
     "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
 )
@@ -48,8 +48,10 @@ REQUIRED = [
     "formal/lean-toolchain",
     "formal/lakefile.toml",
     "formal/lake-manifest.json",
+    "formal/AXIOM_AUDIT.md",
     "formal/QFMT.lean",
     "formal/QFMT/AxiomAudit.lean",
+    "formal/QFMT/ConditionalNumericalBridge.lean",
     "formal/QFMT/QuantumDoubleLabels.lean",
     "models/quantum_double/README.md",
     "models/quantum_double/enumerate_labels.py",
@@ -91,6 +93,12 @@ AUDITED_HEADLINES = [
     "quantumDoubleQuarterTurn_does_not_preserve_twist",
     "quantumDoubleQuarterTurn_does_not_preserve_monodromy",
     "finiteFourierWeylPhase_eq_quantumDoubleTwist",
+]
+
+CONDITIONAL_AUDITED_HEADLINES = [
+    "inducedRankDegreeAction_eq_numericalPoincare_of_basis",
+    "conditional_numericalPoincare_triangle",
+    "conditional_finitePoincare_triangle",
 ]
 
 
@@ -137,7 +145,7 @@ def require_declaration(source: str, declaration: str) -> None:
         rf"(?:def|theorem|abbrev|instance)\s+{re.escape(declaration)}\b"
     )
     if not re.search(pattern, source, re.MULTILINE):
-        fail(f"missing quantum-double declaration: {declaration}")
+        fail(f"missing required declaration: {declaration}")
 
 
 parser = argparse.ArgumentParser()
@@ -220,19 +228,37 @@ labels_source = (
 for declaration in REQUIRED_DECLARATIONS + AUDITED_HEADLINES:
     require_declaration(labels_source, declaration)
 
+conditional_source = (
+    ROOT / "formal/QFMT/ConditionalNumericalBridge.lean"
+).read_text(encoding="utf-8")
+for declaration in CONDITIONAL_AUDITED_HEADLINES:
+    require_declaration(conditional_source, declaration)
+
 root_import = (ROOT / "formal/QFMT.lean").read_text(encoding="utf-8")
 if "import QFMT.QuantumDoubleLabels" not in root_import:
     fail("formal/QFMT.lean does not import QFMT.QuantumDoubleLabels")
+if "import QFMT.ConditionalNumericalBridge" not in root_import:
+    fail("formal/QFMT.lean does not import QFMT.ConditionalNumericalBridge")
 
 axiom_audit = (
     ROOT / "formal/QFMT/AxiomAudit.lean"
 ).read_text(encoding="utf-8")
 if "import QFMT.QuantumDoubleLabels" not in axiom_audit:
     fail("axiom audit does not import QFMT.QuantumDoubleLabels")
-for declaration in AUDITED_HEADLINES:
+if "import QFMT.ConditionalNumericalBridge" not in axiom_audit:
+    fail("axiom audit does not import QFMT.ConditionalNumericalBridge")
+for declaration in AUDITED_HEADLINES + CONDITIONAL_AUDITED_HEADLINES:
     marker = f"#print axioms QFMT.{declaration}"
     if marker not in axiom_audit:
-        fail(f"quantum-double headline absent from axiom audit: {declaration}")
+        fail(f"audited headline absent from axiom audit: {declaration}")
+
+recorded_axiom_audit = (
+    ROOT / "formal/AXIOM_AUDIT.md"
+).read_text(encoding="utf-8")
+for declaration in CONDITIONAL_AUDITED_HEADLINES:
+    marker = f"'QFMT.{declaration}' depends on axioms:"
+    if marker not in recorded_axiom_audit:
+        fail(f"conditional headline absent from recorded axiom audit: {declaration}")
 
 reference_path = ROOT / REFERENCE
 reference_digest = hashlib.sha256(reference_path.read_bytes()).hexdigest()
@@ -361,6 +387,7 @@ for marker in (
     f"Decision: {EXPECTED_DECISION}",
     "Automated structural result: **PASS**",
     EXPECTED_REFERENCE_SHA256,
+    "conditional numerical bridge",
     "finite label algebra",
     "not a braided tensor autoequivalence",
     "not a topological wall",

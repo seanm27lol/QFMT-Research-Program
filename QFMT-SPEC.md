@@ -1,6 +1,6 @@
 # QFMT Rung-0 Specification
 
-Version: 0.4
+Version: 0.5
 
 Status: frozen benchmark and theorem specification; no QFMT realization claimed
 
@@ -164,6 +164,17 @@ are
 On numerical classes these send \((1,0)^T\) to \((0,-1)^T\) and
 \((0,1)^T\) to \((1,0)^T\). A proof of a transposed or sign-changed matrix
 does not satisfy the target unless the specification is versioned first.
+
+The Lean-verified conditional bridge `QFMT-NUMBRIDGE-001` proves the
+following strictly narrower implication. Given additive groups
+\(K,\widehat K\), supplied additive equivalences
+\(K\simeq\mathbb Z^2\) and \(\widehat K\simeq\mathbb Z^2\), and a supplied
+additive map \(T:K\to\widehat K\), it is enough to check that the two
+coordinate generators map to \((0,-1)\) and \((1,0)\). Those two hypotheses
+determine the complete induced coordinate action and every modular reduction
+triangle. The theorem does not construct \(N(E)\), \(N(\widehat E)\), either
+coordinate equivalence, or \(N(\Phi_{\mathcal P})\); therefore
+**QFMT-NUM-001** and **QFMT-FM-001** remain Conjecture.
 
 The elementary matrix-order target
 
@@ -349,6 +360,7 @@ numerical-\(K\) quotient. Consequently they do not prove
 | \(\mathcal P\) | object of \(\operatorname{Coh}(E\times\widehat E)\) | -- | normalized kernel | **Conjecture QFMT-GEO-001** for the complete selected geometry |
 | \(\Phi_{\mathcal P}\) | \(\mathcal D_E\) | \(\mathcal D_{\widehat E}\) | exact derived functor | **Conjecture QFMT-FM-001** for its stated numerical action |
 | \(N(\Phi_{\mathcal P})\) | \(N(E)\) | \(N(\widehat E)\) | group homomorphism | **Conjecture QFMT-FM-001** |
+| `inducedRankDegreeAction` | `NumericalCharge` | `NumericalCharge` | coordinate action induced by supplied additive coordinate equivalences and a supplied additive transform | definition; its two-generator determination theorem is **Lean-verified QFMT-NUMBRIDGE-001**, conditionally on those inputs |
 | \(T_F\) | integral even exterior-algebra model of \(E\) | integral even exterior-algebra model of \(\widehat E\) | Poincaré-curvature kernel transform by wedge product and fiber integration | **Lean-verified QFMT-COHFM-001**; a cohomological precursor, not the derived functor |
 | \(\rho_E\) | \(N(E)\) | \(\overline N_2(E)\) | quotient homomorphism | definition |
 | \(\overline\Phi_{\mathcal P}\) | \(\overline N_2(E)\) | \(\overline N_2(\widehat E)\) | induced group homomorphism | **Conjecture QFMT-FIN-001** |
@@ -610,6 +622,18 @@ Construct \(N(\Phi_{\mathcal P})\) and prove equation (FM) with the frozen
 rank--degree column convention. Include the two sign anchors
 \(\mathcal O_E\) and \(k(x)\).
 
+### QFMT-NUMBRIDGE-001 — conditional two-generator numerical bridge
+
+For additive groups \(K,\widehat K\), supplied rank--degree coordinate
+equivalences on both groups, and a supplied additive transform
+\(T:K\to\widehat K\), prove that the two generator images
+\((1,0)\mapsto(0,-1)\) and \((0,1)\mapsto(1,0)\) determine the entire induced
+coordinate action. Derive both the pointwise integral comparison triangle and
+its reduction through every `FiniteCharge n`. This is a theorem about the
+consequences of explicit inputs and hypotheses, not a construction of
+numerical \(K\)-theory or a Poincaré transform; it does not upgrade
+**QFMT-NUM-001**, **QFMT-FM-001**, or **QFMT-FIN-001**.
+
 ### QFMT-MAT-001 — elementary matrix order
 
 For the defined integral matrix \(S_{\mathrm{FM}}\), prove
@@ -817,7 +841,10 @@ including phase-region, line-defect, and junction labels, and construct a
 packaged theory whose selected T-duality defect has the proved cohomological
 or RR-field action. Its present status is **Speculation**. The current CMCM
 `TQFT2d` and `toSymmetricTQFT2d` APIs do not themselves supply these
-decorations or the comparison theorem.
+decorations or the comparison theorem. Its geometric branch now constructs a
+compact topological pushout along a parametrized seam and proves its universal
+mapping property, but it does not prove that carrier is Hausdorff or smooth
+and therefore does not yet define smooth cobordism composition.
 
 ### QFMT-COMP-001 — scope-indexed certified compiler
 

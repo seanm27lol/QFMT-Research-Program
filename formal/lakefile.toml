@@ -10,7 +10,7 @@ rev = "v4.28.0"
 [[require]]
 name = "RibbonLean"
 git = "https://github.com/seanm27lol/Liquid-TQFT-CMCM-cont."
-rev = "b5b0590aef85e8e0b371298004de8653ede6e35e"
+rev = "e370a0192454341e89fda716e1e503fd530f4a68"
 
 [[lean_lib]]
 name = "QFMT"

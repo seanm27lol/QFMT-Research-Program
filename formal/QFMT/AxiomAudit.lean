@@ -1,4 +1,5 @@
 import QFMT.EllipticGeometry
+import QFMT.ConditionalNumericalBridge
 import QFMT.EllipticChargeExamples
 import QFMT.PoincareCohomology
 import QFMT.QuantumTorus
@@ -11,12 +12,15 @@ import QFMT.FiniteFrobeniusShadow
 # Abelian QFM Corridor axiom audit
 
 This file keeps the kernel dependencies of the Rung-0 scaffold and the
-Rung-1 algebraic release, together with the cohomological, quantum-torus,
-finite-Fourier, and finite-CMCM-shadow corridor headlines, visible in the
-ordinary package build and in CI.
+Rung-1 algebraic release, together with the conditional rank--degree,
+cohomological, quantum-torus, finite-Fourier, and finite-CMCM-shadow corridor
+headlines, visible in the ordinary package build and in CI.
 -/
 
 #print axioms QFMT.reduceCharge_numericalPoincareAction
+#print axioms QFMT.inducedRankDegreeAction_eq_numericalPoincare_of_basis
+#print axioms QFMT.conditional_numericalPoincare_triangle
+#print axioms QFMT.conditional_finitePoincare_triangle
 #print axioms QFMT.selectedEllipticCurve_discriminant
 #print axioms QFMT.selectedEllipticCurve_discriminant_ne_zero
 #print axioms QFMT.selectedEllipticCurve_isElliptic

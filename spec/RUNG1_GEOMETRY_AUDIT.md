@@ -137,19 +137,45 @@ The first command returned no matches. The second returned general sheaf
 infrastructure and the Picard group of a commutative ring, not the required
 Picard scheme, Poincaré bundle, or numerical \(K\)-group pipeline.
 
+## Conditional two-generator bridge
+
+`formal/QFMT/ConditionalNumericalBridge.lean` now isolates the reusable
+algebra that begins after the missing geometry. For arbitrary additive groups
+\(K,\widehat K\), it accepts:
+
+1. an additive equivalence from \(K\) to the project rank--degree lattice;
+2. an additive equivalence from \(\widehat K\) to that lattice;
+3. an additive transform \(K\to\widehat K\); and
+4. the images of the rank and degree coordinate generators.
+
+If the two images are \((0,-1)\) and \((1,0)\), respectively,
+`inducedRankDegreeAction_eq_numericalPoincare_of_basis` proves equality of the
+entire induced action with the selected quarter-turn.
+`conditional_numericalPoincare_triangle` gives the pointwise comparison, and
+`conditional_finitePoincare_triangle` descends it through every modular
+reduction.
+
+This is Lean-verified as `QFMT-NUMBRIDGE-001`, with only `propext` and
+`Quot.sound` in the recorded axiom output. Its strength is that two
+generator-image checks suffice; its boundary is that every geometric object
+and map in the numbered list is supplied. It neither defines the numerical
+\(K\)-groups nor proves that rank and degree give the required equivalences,
+and it does not construct the Poincaré transform. Thus `QFMT-NUM-001` and
+`QFMT-FM-001` remain Conjecture.
+
 ## New cohomological precursor
 
 The parallel string-theory branch now specifies `QFMT-COHFM-001`; see
-[`STRING_T_DUALITY_BRANCH.md`](STRING_T_DUALITY_BRANCH.md). Its proposed
-integral exterior-algebra calculation derives
+[`STRING_T_DUALITY_BRANCH.md`](STRING_T_DUALITY_BRANCH.md). Its
+Lean-verified integral exterior-algebra calculation derives
 
 \[
 T_F(r+d\omega)=d-r\widehat\omega
 \]
 
 by wedging with a factorized Poincaré-curvature kernel and extracting the
-source volume coefficient. If machine-checked, this will be a stronger
-kernel-derived precursor than defining the matrix directly.
+source volume coefficient. This is a stronger kernel-derived precursor than
+defining the matrix directly.
 
 It does not change the blocking frontier above. The proposed model does not
 construct the algebraic Poincaré line bundle, derived integral transform,
@@ -166,6 +192,8 @@ about a constructed Fourier--Mukai functor. Therefore:
 
 - the coefficient-level selected elliptic model is Lean-verified;
 - the integral and modular coordinate algebra is Lean-verified;
+- the conditional two-generator bridge is Lean-verified, but its coordinate
+  equivalences, transform, and generator images are hypotheses;
 - the exact independent checker is Verified computation;
 - `QFMT-GEO-001`, `QFMT-NUM-001`, `QFMT-FM-001`, the geometric part of
   `QFMT-FIN-001`, and the categorical part of `QFMT-FM-002` remain

@@ -29,11 +29,12 @@ PROJECT_LEAN_FILES = [
 GATE_DIGEST = re.compile(r"Reviewed content digest: `sha256:([0-9a-f]{64})`")
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 EXPECTED_UV_LOCK_SHA256 = "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
-EXPECTED_CMCM_REV = "b5b0590aef85e8e0b371298004de8653ede6e35e"
+EXPECTED_CMCM_REV = "e370a0192454341e89fda716e1e503fd530f4a68"
 
 REQUIRED = [
     "formal/QFMT/EllipticGeometry.lean",
     "formal/QFMT/EllipticCharge.lean",
+    "formal/QFMT/ConditionalNumericalBridge.lean",
     "formal/QFMT/EllipticFiniteDescent.lean",
     "formal/QFMT/EllipticKernelNumerics.lean",
     "formal/QFMT/EllipticChargeExamples.lean",
@@ -65,6 +66,12 @@ REQUIRED = [
     "scripts/validate_quantum_double_prepass.py",
 ]
 
+CONDITIONAL_BRIDGE_HEADLINES = [
+    "inducedRankDegreeAction_eq_numericalPoincare_of_basis",
+    "conditional_numericalPoincare_triangle",
+    "conditional_finitePoincare_triangle",
+]
+
 HEADLINE_DECLARATIONS = [
     "selectedEllipticCurve_discriminant",
     "selectedEllipticCurve_discriminant_ne_zero",
@@ -78,6 +85,7 @@ HEADLINE_DECLARATIONS = [
     "finiteCharge_card",
     "finiteCharge_operational",
     "reduceCharge_numericalPoincareAction",
+    *CONDITIONAL_BRIDGE_HEADLINES,
     "reduceCharge_numericalPoincareInverse",
     "reduceCharge_symplecticForm",
     "numericalPoincareInverseMatrix_eq_neg",
@@ -231,6 +239,14 @@ for declaration in HEADLINE_DECLARATIONS:
     if f"#print axioms QFMT.{declaration}" not in axiom_audit:
         fail(f"headline declaration absent from axiom audit: {declaration}")
 
+recorded_axiom_audit = (ROOT / "formal/AXIOM_AUDIT.md").read_text(
+    encoding="utf-8"
+)
+for declaration in CONDITIONAL_BRIDGE_HEADLINES:
+    marker = f"'QFMT.{declaration}' depends on axioms:"
+    if marker not in recorded_axiom_audit:
+        fail(f"conditional headline absent from recorded axiom audit: {declaration}")
+
 if "FourierMukai" in formal_source or "fourierMukai" in formal_source:
     fail("formal source claims a Fourier--Mukai construction that Rung 1 did not build")
 
@@ -262,6 +278,7 @@ required_statuses = {
     "QFMT-FINDFT-001": "Lean-verified",
     "QFMT-FINQFT-001": "Lean-verified",
     "QFMT-CMCMFIN-001": "Lean-verified",
+    "QFMT-NUMBRIDGE-001": "Lean-verified",
     "QFMT-STDEF-001": "Speculation",
     "QFMT-RRFM-001": "Speculation",
     "QFMT-CMCMDEF-001": "Speculation",
@@ -330,6 +347,7 @@ for marker in (
     "QFMT-FINDFT-001",
     "QFMT-FINQFT-001",
     "QFMT-CMCMFIN-001",
+    "QFMT-NUMBRIDGE-001",
     "No `sorryAx` or custom project axiom",
 ):
     if marker not in corridor_gate:

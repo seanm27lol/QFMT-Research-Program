@@ -13,7 +13,7 @@ Review date: 2026-07-25
 Rung-0 release base:
 `989592f6cf8e521492d7ebf5467f056a0e323510`
 
-Reviewed content digest: `sha256:7da4beb332caed67aee2c26465328ac843d6a89a0bbab2e80d72ef18388a7eda`
+Reviewed content digest: `sha256:dfbe3db1b2a86676560cf076fa5ec20f38b716ae918569d236ec27db1f206d6b`
 
 The digest covers every tracked or nonignored release file except this record
 and the parallel quantum-double gate record. Excluding both mutable
@@ -54,6 +54,7 @@ The following source files build:
 
 - `formal/QFMT/EllipticGeometry.lean`;
 - `formal/QFMT/EllipticCharge.lean`;
+- `formal/QFMT/ConditionalNumericalBridge.lean`;
 - `formal/QFMT/EllipticFiniteDescent.lean`;
 - `formal/QFMT/EllipticKernelNumerics.lean`; and
 - `formal/QFMT/EllipticChargeExamples.lean`.
@@ -248,8 +249,8 @@ typed Lean results without changing the Rung-1 decision:
   diagonal Frobenius shadow imported from CMCM.
 
 The QFMT Lake package pins CMCM at immutable revision
-`b5b0590aef85e8e0b371298004de8653ede6e35e`. The complete QFMT build,
-including the cross-repository target, completed 8,050 jobs. The expanded
+`e370a0192454341e89fda716e1e503fd530f4a68`. The complete QFMT build,
+including the cross-repository target, completed 8,051 jobs. The expanded
 axiom audit reports only subsets of `propext`, `Classical.choice`, and
 `Quot.sound`; no declaration depends on `sorryAx` or a custom project axiom.
 
@@ -293,12 +294,13 @@ circuit, or physical process. `QFMT-FIN-001` and `QFMT-CMP-001` remain
 Conjecture.
 
 The same release repins CMCM to
-`b5b0590aef85e8e0b371298004de8653ede6e35e`. That source now includes tangent
+`e370a0192454341e89fda716e1e503fd530f4a68`. That source now includes tangent
 orientations, the boundary-parametrized cylinder, a boundary homeomorphism,
-and chosen collar/orientation-compatibility data; it still proves no collar
-existence, explicit cylinder collar, smooth gluing, geometric bordism
-category, or algebraic/geometric comparison. The complete QFMT Lean build
-passes all 8,050 jobs, and the expanded axiom audit contains only
+chosen collar/orientation-compatibility data, and a compact topological
+seam quotient with its universal descent property; it still proves no collar
+existence, explicit cylinder collar, smooth structure on the quotient,
+geometric bordism category, or algebraic/geometric comparison. The complete QFMT Lean build
+passes all 8,051 jobs, and the expanded axiom audit contains only
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 The v0.7 plan PDF has 23 pages and SHA-256
@@ -310,6 +312,28 @@ record is `reviews/quantum-double-label-prepass-gate.md`.
 This addendum does not change the gate decision: Rung 1 remains
 **RECLASSIFY**, geometric promotion remains blocked, and Rung 2 remains
 locked.
+
+### Conditional numerical-bridge addendum
+
+On 2026-07-29, `QFMT-NUMBRIDGE-001` added a placeholder-free conditional
+comparison theorem. For arbitrary additive source and target groups equipped
+with rank--degree coordinate equivalences, an additive transform whose two
+coordinate generators have the required signed images induces exactly the
+already verified Poincaré quarter-turn. The resulting pointwise comparison
+triangle descends to every finite charge model.
+
+The hypotheses package precisely the geometric information still missing:
+they do not construct numerical \(K_0\), the normalized Poincaré bundle, an
+integral transform, or a Fourier--Mukai equivalence. Thus this is a reusable
+proof interface and not geometric promotion. `QFMT-NUM-001` and
+`QFMT-FM-001` remain Conjecture, the Rung-1 decision remains
+**RECLASSIFY**, and Rung 2 remains locked.
+
+The synchronized deterministic v0.8 plan PDF has 24 pages and SHA-256
+`a857e663490cacd09abb59310c064ba4bb19a68ccc9ae44f88ca9f847b5a3700`.
+All pages were rendered; contact sheets plus original-resolution views of the
+title, CMCM/conditional-bridge pages 5--7, and conclusion page 22 were
+visually inspected and found clean.
 
 ### Finite cyclic-register unitary addendum
 

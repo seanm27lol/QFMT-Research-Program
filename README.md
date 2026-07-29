@@ -27,6 +27,10 @@ formal infrastructure. Lean verifies:
   nonsingular in Mathlib's coefficient-level model;
 - the rank--degree matrix has determinant one, inverse \(-S\), square
   \(-I\), fourth power \(I\), and preserves the alternating form;
+- a sharp conditional bridge: after source and target additive coordinate
+  equivalences and an additive transform are supplied, checking the images
+  of the rank and degree generators alone forces the entire induced action
+  and every finite reduction square; and
 - the corresponding modular laws and reduction square for every Mathlib
   `ZMod n`, with `n=0` explicitly infinite and `n=1` trivial.
 
@@ -34,7 +38,9 @@ An independent exact checker passes frozen sign-sensitive vectors, 9,384
 exhaustive modular checks, and 729 reduction checks. The repository does not
 construct the selected curve as the required projective scheme, its Picard
 dual and normalized Poincaré bundle, a Fourier--Mukai functor, or numerical
-\(K\)-theory. Consequently `QFMT-FM-001` and its geometric descent remain
+\(K\)-theory. The conditional theorem is `QFMT-NUMBRIDGE-001`; it assumes,
+rather than constructs, those coordinate equivalences and the transform.
+Consequently `QFMT-NUM-001`, `QFMT-FM-001`, and the geometric descent remain
 **Conjecture**, and Rung 2 is not unlocked.
 
 Work has nevertheless completed a deliberately parallel
@@ -74,17 +80,24 @@ quantum Fourier automorphism. Its first project-local quantum-torus
 elliptic-double/invariant comparison and the higher CMCM shadow still require
 separate constructions. The pinned CMCM source now supplies locally
 compatible tangent orientations, a topological boundary identification, and
-chosen-collar neighborhood and orientation-compatibility data. It still
-proves no collar-existence theorem, explicit cylinder collar, smooth gluing,
-geometric cobordism category, or comparison with such a category. This
-horizon neither upgrades the finite QFMT ladder nor completes that geometric
-bordism program.
+chosen-collar neighborhood and orientation-compatibility data. It also
+constructs the compact `TopCat` pushout of two collared cobordisms along their
+parametrized seam, proves the exact seam identifications, retains injective
+outer boundary data, and exposes the pushout descent/uniqueness API. It still
+proves no collar-existence theorem, Hausdorff or smooth structure on that
+pushout, smooth composition, geometric cobordism category, or comparison with
+such a category. This horizon neither upgrades the finite QFMT ladder nor
+completes that geometric bordism program.
 
-The first **Abelian QFM Corridor** preview now supplies five narrower,
+The first **Abelian QFM Corridor** preview now supplies six narrower,
 Lean-verified links:
 
 - an integral exterior-algebra Poincaré-kernel calculation sends
   \(r+d\omega\) to \(d-r\widehat\omega\);
+- for arbitrary additive source and target groups, supplied rank--degree
+  coordinate equivalences, and a supplied additive transform, its two
+  generator images determine the full signed quarter-turn and all finite
+  reduction triangles;
 - a finitely supported twisted Laurent algebra has an exact algebra
   automorphism
   \(e_{(a,b)}\mapsto q^{ab}e_{(b,-a)}\), with the stated generator images and
@@ -106,17 +119,18 @@ Lean-verified links:
   equal to \(n^2\).
 
 These are comparison-compatible algebraic shadows, not a fully realized
-QFMT. The exterior calculation does not construct the derived
-Fourier--Mukai functor, the quantum torus is not the general nonabelian
-quantum geometric Langlands equivalence, and the CMCM model is an ordinary
-algebraic TQFT that forgets the quantum phase. The normalized finite Fourier
-module supplies a narrow finite-Hilbert-space operational certificate on the
-declared \(n\)-dimensional cyclic register. Its verified operator-index phase
-agrees with the corresponding quantum-double twist, but it neither encodes
-nor acts unitarily on the \(n^2\)-element label register. It also does not
-supply the selected geometric Fourier--Mukai provenance or `QFMT-CMP-001`, a
-compiled circuit, a physical realization, or topological protection. The
-exact CMCM revision is recorded by the QFMT Lake dependency.
+QFMT. The exterior calculation and conditional bridge do not construct the
+derived Fourier--Mukai functor or numerical \(K\)-groups, the quantum torus
+is not the general nonabelian quantum geometric Langlands equivalence, and
+the CMCM model is an ordinary algebraic TQFT that forgets the quantum phase.
+The normalized finite Fourier module supplies a narrow finite-Hilbert-space
+operational certificate on the declared \(n\)-dimensional cyclic register.
+Its verified operator-index phase agrees with the corresponding
+quantum-double twist, but it neither encodes nor acts unitarily on the
+\(n^2\)-element label register. It also does not supply the selected
+geometric Fourier--Mukai provenance or `QFMT-CMP-001`, a compiled circuit, a
+physical realization, or topological protection. The exact CMCM revision is
+recorded by the QFMT Lake dependency.
 
 The phrase **Fully Realized Selected-Case QFMT** is reserved until one
 selected case has all five certificates: mathematical/geometric, quantum

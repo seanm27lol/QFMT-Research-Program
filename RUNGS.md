@@ -18,7 +18,11 @@ Rung 0 is a completed `PASS` specification and governance release. Rung 1 has
 a recorded `RECLASSIFY` decision: its coefficient-level Weierstrass model,
 coordinate algebra, modular reduction, and exact checker are released, while
 the geometric Poincaré/Fourier--Mukai/numerical-\(K\) bridge required for a
-positive `PASS` remains unconstructed. Rung 2 is therefore still locked, and
+positive `PASS` remains unconstructed. A new conditional theorem proves that,
+once additive coordinate equivalences and an additive transform are supplied,
+the two rank--degree generator images determine the full action and all finite
+reduction triangles. It constructs none of those geometric inputs. Rung 2 is
+therefore still locked, and
 Rungs 2 through 10 remain unopened research gates under this dependency
 ladder. Existing CMCM formalization is an important dependency and source of
 reusable APIs; it does not by itself prove any QFMT realization claim.
@@ -29,9 +33,10 @@ categorified-Langlands and quantum-Fourier horizon is registered in
 `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; it likewise creates no bypass around
 the geometric Rung-1 gate.
 
-An **Abelian QFM Corridor** preview now joins five Lean-verified results
+An **Abelian QFM Corridor** preview now joins six Lean-verified results
 across those parallel branches: the integral cohomological
-Poincaré-kernel formula, an exact quantum-torus \(S\)-automorphism, exact
+Poincaré-kernel formula, the conditional two-generator numerical bridge, an
+exact quantum-torus \(S\)-automorphism, exact
 algebraically normalized finite DFT/Weyl conjugation, its independently
 proved \(1/\sqrt n\)-normalized unitary on the explicit cyclic Hilbert space,
 and a CMCM finite diagonal Frobenius shadow of the same label rotation. This
@@ -41,6 +46,14 @@ a circuit or physical implementation, factorization-homology theory, higher
 Langlands equivalence, topological defect, or smooth bordism category.
 Accordingly Rung 1 remains `RECLASSIFY`, Rung 2 remains locked, and no
 existing gate decision changes.
+
+The pinned CMCM geometric branch has also advanced from chosen collars to a
+compact pushout in `TopCat` along a common parametrized seam. It proves the
+canonical inclusions, exact cross-piece identification criterion, outer
+boundary injection, descent and uniqueness, collar-zero agreement, and seam
+orientation cancellation. It does not prove the pushout is Hausdorff or
+smooth, so it is not smooth cobordism composition and does not supply the
+topological certificate below.
 
 A parallel quantum-double algebra prepass now supplies the independently
 typed actual-character label space, its additive equivalence with the defined
@@ -464,6 +477,12 @@ has been constructed.
   a hypothesis is only a conditional model.
 - `formal/QFMT/EllipticCharge.lean`: charge lattice, selected matrix/action,
   inverse, composition, and reduction modulo \(n\).
+- `formal/QFMT/ConditionalNumericalBridge.lean`: conditional transport from
+  supplied source/target coordinate equivalences and a supplied additive
+  transform; the two generator-image hypotheses determine the complete
+  coordinate action and finite triangles. This is
+  `QFMT-NUMBRIDGE-001`, not a construction of `QFMT-NUM-001` or
+  `QFMT-FM-001`.
 - `formal/QFMT/EllipticFiniteDescent.lean`: descent of the separately proved
   geometric numerical action to the mod-2 quotient.
 - `formal/QFMT/EllipticKernelNumerics.lean`: identity, convolution order, and
@@ -508,6 +527,12 @@ The released precursor has narrower contents:
   the transform acts by this matrix, it acts by this matrix,” or a theorem
   about a defined coordinate map, verifies only the conditional/algebraic
   statement. It leaves `QFMT-FM-001` and `QFMT-FIN-001` Conjecture.
+- **Lean-verified conditional bridge:** after the actual coordinate
+  equivalences and transform are provided as inputs, the two sign-anchor
+  generator images suffice to derive the complete integral and finite
+  commuting triangles. This is reusable proof compression, but the
+  hypotheses remain a semantic boundary and do not promote the geometric
+  claims.
 - **Verified computation:** exact agreement between Lean examples and the
   independent reference implementation for exhaustive small moduli and frozen
   sign-sensitive vectors. Computation of the chosen matrix cannot by itself

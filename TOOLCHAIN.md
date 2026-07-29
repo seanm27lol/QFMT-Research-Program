@@ -242,7 +242,10 @@ circuit is semantically correct.
    QFMT integrations must record an exact upstream commit. The audited
    rung-0 reference is
    `84ac5c2ad8211c2cfdc713d96ce12ca092560582`; the current Lake integration
-   pin is `b5b0590aef85e8e0b371298004de8653ede6e35e`.
+   pin is `e370a0192454341e89fda716e1e503fd530f4a68`. This revision includes the
+   compact `TopCat` seam pushout and its universal mapping API, but no proof
+   that the pushout is Hausdorff or smooth and no smooth cobordism
+   composition.
 2. QFMT must consume CMCM through a pinned Lake/Git dependency (or a
    provenance-equivalent read-only checkout). It must not copy
    `RequestProject/*.lean`, `Ribbon.lean`, generated `.olean` files, or a

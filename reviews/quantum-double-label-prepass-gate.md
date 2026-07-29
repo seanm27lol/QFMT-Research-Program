@@ -6,7 +6,7 @@ Automated structural result: **PASS**
 
 Review date: 2026-07-29
 
-Reviewed content digest: `sha256:7da4beb332caed67aee2c26465328ac843d6a89a0bbab2e80d72ef18388a7eda`
+Reviewed content digest: `sha256:dfbe3db1b2a86676560cf076fa5ec20f38b716ae918569d236ec27db1f206d6b`
 
 Primary exact-table SHA-256:
 `a152f9c082515886a5c684ed7905d4c0b154f075f2f55a6bca933bf87a684372`
@@ -68,6 +68,12 @@ This prepass does not establish the missing geometric Fourier--Mukai or
 numerical-\(K\) bridge. In particular, the commuting square concerns the
 project's explicitly defined coordinate action; it does not prove that a
 geometric transform induces that action.
+
+The parallel conditional numerical bridge proves that any additive transform
+with chosen rank--degree coordinates and the two required signed generator
+images induces the verified quarter-turn and its finite reductions. It does
+not construct those coordinates or images geometrically, so
+`QFMT-NUM-001` and `QFMT-FM-001` remain Conjecture.
 
 The accepted scalar modular data is not a braided tensor autoequivalence,
 not a topological wall, and not a modular tensor category. No defect,

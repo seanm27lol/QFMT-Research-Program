@@ -9,11 +9,12 @@ Rung-2 status: **LOCKED**
 Review date: 2026-07-29
 
 Pinned CMCM source:
-`b5b0590aef85e8e0b371298004de8653ede6e35e`
+`e370a0192454341e89fda716e1e503fd530f4a68`
 
 ## Accepted checked scope
 
-This checkpoint accepts five placeholder-free, narrowly typed results:
+This checkpoint accepts five placeholder-free corridor results and one
+conditional bridge:
 
 1. `QFMT-COHFM-001`: the determinant-minor exterior-algebra model of the
    integral Poincaré kernel satisfies
@@ -34,6 +35,9 @@ This checkpoint accepts five placeholder-free, narrowly typed results:
    basis of the Lake-pinned CMCM diagonal Frobenius datum, induces the
    interpreted-theory isomorphism, and leaves each connected genus-word value
    equal to \(n^2\), including the explicit values four and nine.
+6. `QFMT-NUMBRIDGE-001`: supplied source and target rank--degree coordinates,
+   a supplied additive transform, and the two signed generator images imply
+   the full Poincaré quarter-turn and its finite comparison triangles.
 
 The fifth result compares only the exponent/label rotation. It deliberately
 forgets the central coefficient phase present in the quantum-torus and finite
@@ -64,8 +68,17 @@ promote Rung 1 or unlock Rung 2.
 QFMT imports CMCM as the Lake package `RibbonLean` from
 `https://github.com/seanm27lol/Liquid-TQFT-CMCM-cont.` at the exact immutable
 revision
-`b5b0590aef85e8e0b371298004de8653ede6e35e`.
+`e370a0192454341e89fda716e1e503fd530f4a68`.
 The source is consumed as a dependency rather than copied into QFMT.
+
+The same release includes `QFMT-NUMBRIDGE-001`, a conditional additive
+comparison theorem. Given source and target rank--degree coordinate
+equivalences and the two sign-sensitive generator images, the induced map is
+the verified Poincaré quarter-turn; the comparison triangle then descends to
+every finite charge model. These hypotheses are supplied data, not a
+construction of numerical \(K_0\), the Poincaré bundle, or the geometric
+Fourier--Mukai transform. Accordingly `QFMT-NUM-001` and `QFMT-FM-001`
+remain Conjecture.
 
 ## Validation record
 
@@ -73,6 +86,7 @@ The release validation includes:
 
 ```bash
 cd formal && lake build
+cd formal && lake build QFMT.ConditionalNumericalBridge
 cd formal && lake build QFMT.FiniteFourierUnitary
 cd formal && lake build QFMT.FiniteFrobeniusShadow
 cd formal && lake env lean QFMT/AxiomAudit.lean
@@ -86,7 +100,7 @@ make pdf
 git diff --check
 ```
 
-The full Lean package build completed 8,050 jobs. The CMCM-dependent target
+The full Lean package build completed 8,051 jobs. The CMCM-dependent target
 and the complete axiom-audit file compile under Lean 4.28.0 and Mathlib
 v4.28.0. The project-source admission scan finds no executable `sorry`,
 `admit`, `sorryAx`, custom `axiom`, `unsafe`, or `native_decide`.
@@ -95,10 +109,11 @@ The audited headline declarations depend only on subsets of Lean's standard
 `propext`, `Classical.choice`, and `Quot.sound`. No `sorryAx` or custom project axiom
 appears in the audit.
 
-The deterministic 22-page v0.6 plan PDF has SHA-256
-`5c0584e4b3d0602a57b83641dafe0373f284c3d80e894bd9f8c597f858b80613`.
-The title page and the corridor/five-certificate and conclusion pages were
-rendered and visually inspected for clipping, overlap, and legibility.
+The deterministic 24-page v0.8 plan PDF has SHA-256
+`a857e663490cacd09abb59310c064ba4bb19a68ccc9ae44f88ca9f847b5a3700`.
+All 24 pages were rendered. Contact sheets plus original-resolution views of
+the title, CMCM/conditional-bridge pages 5--7, and conclusion page 22 were
+visually inspected for clipping, overlap, and legibility.
 
 ## Explicit nonclaims
 

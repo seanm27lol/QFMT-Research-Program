@@ -39,7 +39,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\textcolor{QFMTGray}{QFMT Research Program}}
-\rhead{\textcolor{QFMTGray}{Private Working Plan v0.7}}
+\rhead{\textcolor{QFMTGray}{Private Working Plan v0.8}}
 \cfoot{\textcolor{QFMTGray}{\thepage}}
 \renewcommand{\headrulewidth}{0.3pt}
 
@@ -91,7 +91,7 @@
   \color{white}
   \vspace*{1.0cm}
 
-  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.7}
+  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.8}
 
   \vspace{1.3cm}
   {\Huge\bfseries Quantum Fourier--Mukai\\[0.18em] Transform Research Program\par}
@@ -262,7 +262,11 @@ foundation \cite{liquidrepo}. Its reusable contributions include:
   \item finite diagonal torus/genus evaluations;
   \item a geometric substrate with tangent orientations, a
         boundary-parametrized cylinder, a boundary homeomorphism, and
-        supplied collar/orientation-compatibility data; and
+        supplied collar/orientation-compatibility data;
+  \item a compact topological gluing carrier for two chosen-collared pieces,
+        constructed as a pushout in \code{TopCat}, with injective piece maps,
+        an injective outer-boundary parametrization, exact unique-seam
+        identification, and the pushout descent/uniqueness law; and
   \item ribbon-category identities for quantum trace, dimension, and
         $S$-pairing.
 \end{itemize}
@@ -272,10 +276,18 @@ generators-and-relations source, not an equivalence with the geometric
 oriented bordism category. The geometric layer now records locally compatible
 tangent orientations, the smooth embedded cylinder boundary, and chosen
 collars whose images are neighborhoods and whose differentials satisfy the
-declared boundary-orientation convention. It does not prove that arbitrary
-surfaces admit those collars, construct an explicit cylinder collar, glue
-surfaces, form the geometric category, or compare it with the algebraic
-source. The repository also does not formalize a
+declared boundary-orientation convention. For composable chosen-collared
+pieces it now constructs their compact \code{TopCat} pushout, proves that the
+two pieces and the remaining outer boundary inject, characterizes every
+cross-piece equality by a unique point of the seam, proves the universal
+mapping law, identifies the two collar zero slices, and checks cancellation
+of the stored incoming/outgoing boundary orientations. It does not prove that
+arbitrary surfaces admit those collars, construct an explicit cylinder
+collar, or prove that this pushout is Hausdorff, second countable, locally
+Euclidean with boundary, or smoothly compatible across the seam. Thus it
+does not yet define smooth cobordism composition, prove the cylinder identity
+or associativity up to diffeomorphism, form the geometric category, or compare
+it with the algebraic source. The repository also does not formalize a
 modular tensor category, a conventional finite-group/cocycle
 Dijkgraaf--Witten state sum, a Fukaya category, Fourier--Mukai kernels, or an
 anyonic encoding. Its tensor on $\CondAb$ is the ambient sheaf tensor rather
@@ -315,6 +327,35 @@ an invariant-level precursor: the
 algebraic Poincar\'e bundle, derived transform, Chern-character/GRR square,
 and numerical $K$-group comparison are still required for the geometric
 Rung-1 theorem.
+
+The Lean-verified claim \code{QFMT-NUMBRIDGE-001} now isolates the exact
+\emph{conditional numerical bridge}. Let $K$ and $\widehat K$ be additive
+commutative groups, let
+\[
+\alpha:K\xrightarrow{\sim}\mathbb Z^2,\qquad
+\widehat\alpha:\widehat K\xrightarrow{\sim}\mathbb Z^2
+\]
+be additive rank--degree equivalences, and let $T:K\to\widehat K$ be an
+additive transform. If its two coordinate-generator images satisfy
+\[
+\widehat\alpha T\alpha^{-1}(1,0)=(0,-1),\qquad
+\widehat\alpha T\alpha^{-1}(0,1)=(1,0),
+\]
+then
+\code{inducedRankDegreeAction\_eq\_numericalPoincare\_of\_basis} proves the
+full equality
+\[
+\widehat\alpha T\alpha^{-1}(r,d)=(d,-r).
+\]
+The theorem \code{conditional\_numericalPoincare\_triangle} gives the
+pointwise integral comparison triangle, and
+\code{conditional\_finitePoincare\_triangle} proves that reduction modulo
+every $n$ commutes with that induced action. These are
+hypothesis-discharge theorems: they do not construct $K$ or $\widehat K$ as
+numerical $K$-groups, either coordinate equivalence, a Poincar\'e bundle, the
+Fourier--Mukai transform, or an equivalence of derived categories. They
+therefore do not promote \code{QFMT-NUM-001} or \code{QFMT-FM-001}, change
+Rung 1 from \code{RECLASSIFY}, or unlock Rung 2.
 
 The CMCM repositories contribute the monoidal, symmetric,
 commutative-Frobenius, surface-word, and ribbon infrastructure needed to
@@ -399,14 +440,17 @@ that broader invariant comparison remains \status{Speculation}. It is not a
 quantum-computing QFT, circuit, or unitary without a separate finite encoding
 and realization theorem.
 
-\subsection{Abelian QFM Corridor preview and five certificates}
+\subsection{Abelian QFM Corridor preview and six formal components}
 
-Five placeholder-free Lean modules now form an \emph{Abelian QFM Corridor}
+Six placeholder-free Lean modules now form an \emph{Abelian QFM Corridor}
 preview:
 
 \begin{enumerate}
   \item the integral exterior-algebra Poincar\'e-kernel calculation proves
         $T_F(r+d\omega)=d-r\widehat\omega$;
+  \item the conditional numerical bridge proves that additive rank--degree
+        coordinates and the two generator images force the entire signed
+        quarter-turn and its finite-reduction comparison triangle;
   \item the twisted Laurent algebra carries the exact phase-corrected
         quarter-turn
         $e_{(a,b)}\mapsto q^{ab}e_{(b,-a)}$;
@@ -429,14 +473,14 @@ preview:
         the explicit values $4$ and $9$ for $n=2$ and $n=3$.
 \end{enumerate}
 
-The third result remains an exact complex-linear equivalence under an
-algebraic normalization. The fourth is a narrow operational certificate for
+The fourth result remains an exact complex-linear equivalence under an
+algebraic normalization. The fifth is a narrow operational certificate for
 the declared finite cyclic Hilbert space. The label algebra and
 operator-index scalar comparison now exist separately, but the
 $n$-dimensional cyclic Fourier space is not the $n^2$-dimensional label
 register; no state-space encoding or label-register unitary has been
-constructed. The fourth result is also not a compiled circuit, physical
-process, defect, or topological-protection theorem. The fifth is an ordinary
+constructed. The fifth result is also not a compiled circuit, physical
+process, defect, or topological-protection theorem. The sixth is an ordinary
 one-categorical algebraic TQFT shadow. It forgets the central phase and is not
 factorization homology, a defect theory, or a comparison with the smooth
 oriented bordism category. The exact CMCM revision is recorded by the QFMT
@@ -461,10 +505,12 @@ selected case carries all five of the following certificates:
 
 The corridor supplies rigorous pieces of the first two certificates, a narrow
 finite-cyclic-register operational certificate, and a phase-forgetting
-ordinary-TQFT shadow. It does not supply the actual geometric provenance,
-higher-topological certificate, or full comparison joining the selected
-layers. It therefore does not change the Rung-1 \code{RECLASSIFY} decision or
-unlock Rung 2.
+ordinary-TQFT shadow. Its conditional bridge says exactly which future
+geometric rank--degree data would close the numerical triangle; it does not
+supply that data. The corridor therefore does not supply the actual geometric
+provenance, higher-topological certificate, or full comparison joining the
+selected layers. It therefore does not change the Rung-1
+\code{RECLASSIFY} decision or unlock Rung 2.
 
 \subsection{Parallel quantum-double label algebra prepass}
 
@@ -1143,7 +1189,14 @@ structure, and current quantum hardware.
 Rung 0 supplies the specification and reproducibility contract, and the
 Rung-1 \code{RECLASSIFY} release verifies the complete algebra of the selected
 coordinate action while leaving its geometric provenance open. The immediate
-positive-rung target is still the actual Poincar\'e/numerical-$K$ bridge. A
+positive-rung target is still the actual Poincar\'e/numerical-$K$ bridge.
+The new Lean-verified \code{QFMT-NUMBRIDGE-001} proves a sharp conditional
+reduction of that task: once additive source and target rank--degree
+equivalences and an additive transform are supplied, its images of the two
+coordinate generators force the full $(r,d)\mapsto(d,-r)$ action and the
+finite-reduction triangle. It constructs none of those geometric inputs, so
+\code{QFMT-NUM-001} and \code{QFMT-FM-001} remain Conjecture, Rung 1 remains
+\code{RECLASSIFY}, and Rung 2 remains locked. A
 \(1/\sqrt n\)-normalized Fourier transform is now Lean-verified as a unitary
 on an explicit finite cyclic Hilbert space, including its phased Weyl
 conjugation law. The distinct quantum-double label encoding, its transported
@@ -1172,9 +1225,14 @@ factorization theories, algebraic quantum Fourier automorphisms,
 2-Fourier--Mukai equivalences, and finite quantum-computing QFTs. Its two
 registered comparison claims remain Speculation until their exact higher
 theories, algebras, invariant extractions, and equalities are fixed.
-CMCM's new chosen-collar and orientation-compatibility layer advances the
-geometric source substrate, but it still supplies neither gluing nor the
-geometric bordism category needed by that bridge.
+CMCM's chosen-collar layer now advances to a genuine compact topological
+pushout of composable pieces: both pieces and the outer boundary inject, the
+seam is characterized exactly and uniquely, the universal mapping law holds,
+the collar zero slices agree, and the stored seam orientations cancel. This
+is topological gluing data, not yet smooth cobordism composition: Hausdorff,
+second-countable, locally-Euclidean-with-boundary, and smooth compatibility
+remain unproved, as do the cylinder identity, associativity up to
+diffeomorphism, and the geometric bordism category needed by the bridge.
 
 The Abelian QFM Corridor preview is the first checked vertical slice across
 these forks. Its exterior-kernel, twisted-Laurent, finite-Weyl,
