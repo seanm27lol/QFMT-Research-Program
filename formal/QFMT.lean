@@ -8,5 +8,6 @@ import QFMT.PoincareCohomology
 import QFMT.QuantumTorus
 import QFMT.FiniteFourier
 import QFMT.FiniteFourierUnitary
+import QFMT.QuantumDoubleLabels
 import QFMT.FiniteFrobeniusShadow
 import QFMT.AxiomAudit

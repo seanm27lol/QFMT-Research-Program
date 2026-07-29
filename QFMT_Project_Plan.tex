@@ -39,7 +39,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\textcolor{QFMTGray}{QFMT Research Program}}
-\rhead{\textcolor{QFMTGray}{Private Working Plan v0.6}}
+\rhead{\textcolor{QFMTGray}{Private Working Plan v0.7}}
 \cfoot{\textcolor{QFMTGray}{\thepage}}
 \renewcommand{\headrulewidth}{0.3pt}
 
@@ -91,7 +91,7 @@
   \color{white}
   \vspace*{1.0cm}
 
-  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.6}
+  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.7}
 
   \vspace{1.3cm}
   {\Huge\bfseries Quantum Fourier--Mukai\\[0.18em] Transform Research Program\par}
@@ -115,7 +115,7 @@
   \begin{tabular}{@{}ll@{}}
     \textbf{Program lead:} & Sean Mahdavian \\
     \textbf{Updated:} & July 29, 2026 \\
-    \textbf{Status:} & Finite unitary corridor certificate; Rung 1 remains \code{RECLASSIFY} \\
+    \textbf{Status:} & Unitary/label prepasses; Rung 1 \code{RECLASSIFY}, Rung 2 locked \\
     \textbf{Primary formal language:} & Lean 4 / Mathlib \\
     \textbf{Initial physical target:} & Finite topological codes and defects
   \end{tabular}
@@ -259,16 +259,23 @@ foundation \cite{liquidrepo}. Its reusable contributions include:
         equivalence;
   \item a finite surface normal-form category, signature, and connected
         reification results;
-  \item finite diagonal torus/genus evaluations; and
+  \item finite diagonal torus/genus evaluations;
+  \item a geometric substrate with tangent orientations, a
+        boundary-parametrized cylinder, a boundary homeomorphism, and
+        supplied collar/orientation-compatibility data; and
   \item ribbon-category identities for quantum trace, dimension, and
         $S$-pairing.
 \end{itemize}
 
 Its limits are equally important. Its universal result is for the algebraic
 generators-and-relations source, not an equivalence with the geometric
-oriented bordism category. An unoriented geometric prelude exists, but
-orientation, collars, gluing, the geometric category, and its comparison with
-the algebraic source remain open. The repository also does not formalize a
+oriented bordism category. The geometric layer now records locally compatible
+tangent orientations, the smooth embedded cylinder boundary, and chosen
+collars whose images are neighborhoods and whose differentials satisfy the
+declared boundary-orientation convention. It does not prove that arbitrary
+surfaces admit those collars, construct an explicit cylinder collar, glue
+surfaces, form the geometric category, or compare it with the algebraic
+source. The repository also does not formalize a
 modular tensor category, a conventional finite-group/cocycle
 Dijkgraaf--Witten state sum, a Fukaya category, Fourier--Mukai kernels, or an
 anyonic encoding. Its tensor on $\CondAb$ is the ambient sheaf tensor rather
@@ -327,9 +334,9 @@ operational quantum process remain separate typed objects.
 
 \subsection{Categorified Langlands and the quantum-Fourier horizon}
 
-Modern derived algebraic geometry supplies rigorous field-theoretic
-constructions around character stacks, but their categorical degree must be
-stated correctly. Ben-Zvi and Nadler describe a higher quasicoherent theory
+Modern derived algebraic geometry supplies rigorous field theories built from
+character stacks, but their categorical degree must be stated correctly.
+Ben-Zvi and Nadler describe a higher quasicoherent theory
 whose surface value is $QC(\operatorname{Loc}_{\check G}(M_2))$, whose curve
 value is a higher category of modules, and whose point value is iterated
 module data; gluing is expressed by relative tensor products
@@ -424,9 +431,12 @@ preview:
 
 The third result remains an exact complex-linear equivalence under an
 algebraic normalization. The fourth is a narrow operational certificate for
-the declared finite cyclic Hilbert space, not the selected quantum-double
-label encoding or comparison, a compiled circuit, a physical process, a
-defect, or topological protection. The fifth is an ordinary
+the declared finite cyclic Hilbert space. The label algebra and
+operator-index scalar comparison now exist separately, but the
+$n$-dimensional cyclic Fourier space is not the $n^2$-dimensional label
+register; no state-space encoding or label-register unitary has been
+constructed. The fourth result is also not a compiled circuit, physical
+process, defect, or topological-protection theorem. The fifth is an ordinary
 one-categorical algebraic TQFT shadow. It forgets the central phase and is not
 factorization homology, a defect theory, or a comparison with the smooth
 oriented bordism category. The exact CMCM revision is recorded by the QFMT
@@ -455,6 +465,53 @@ ordinary-TQFT shadow. It does not supply the actual geometric provenance,
 higher-topological certificate, or full comparison joining the selected
 layers. It therefore does not change the Rung-1 \code{RECLASSIFY} decision or
 unlock Rung 2.
+
+\subsection{Parallel quantum-double label algebra prepass}
+
+A separate placeholder-free module now fixes the independently typed cyclic
+label set
+\[
+A_n=\widehat{\mathbb Z}_n\times\mathbb Z_n
+\]
+in electric-character/magnetic-flux order. For nonzero $n$, Mathlib's actual
+complex additive characters provide the positive-exponent equivalence
+\[
+j_n(e)(m)=\zeta_n^{em}.
+\]
+Transporting the already verified coordinate quarter-turn gives
+\[
+W_n(j_n(e),m)=(j_n(m),-e),\qquad W_n^2=-I,\qquad W_n^4=I.
+\]
+The formal development proves fusion, vacuum, dual, and order laws together
+with the exact scalar formulas
+\[
+\theta(j_n(e),m)=\zeta_n^{em},\qquad
+B((a,b),(c,d))=\zeta_n^{ad+cb}.
+\]
+Here $B$ is mutual monodromy, the double-braiding scalar; it is not a
+categorical braiding morphism. The signed quarter-turn obeys
+\[
+\theta(W_nx)=\theta(x)^{-1},\qquad
+B(W_nx,W_ny)=B(x,y)^{-1}.
+\]
+At $n=2$ the sign disappears, so the map is the involutive
+electric--magnetic swap and preserves both scalar tables. For every $n>2$,
+explicit witnesses prove nonpreservation. An independent exact-exponent
+checker exhausts moduli one through eight and retains a hashed canonical
+four-label table for $n=2$.
+
+The central Weyl coefficient in the finite-Fourier conjugation theorem equals
+the twist of the corresponding operator-index label. This is a precise
+scalar/index bridge, not a state-space equivalence: the Fourier Hilbert space
+has dimension $n$, whereas a Hilbert register freely spanned by all labels
+would have dimension $n^2$. The prepass constructs no geometric
+Fourier--Mukai action, categorical braiding, braided autoequivalence,
+topological wall, label-register unitary, circuit, or physical process.
+Accordingly it accepts \code{QFMT-QDLABEL-001},
+\code{QFMT-QDMODDATA-001}, \code{QFMT-QDCOORD-001},
+\code{QFMT-ODD-001}, and the label-level part of
+\code{QFMT-ANY-001}; \code{QFMT-CMP-001} remains a conjecture,
+Rung 1 remains \code{RECLASSIFY}, and Rung 2 remains locked.
 
 \subsection{Existing experimental infrastructure}
 
@@ -512,7 +569,7 @@ have been even a few years ago:
 These results support a digital topological-defect program. They do not yet
 establish passive material-level protection or literal D-brane hardware.
 
-\section{The First Benchmark: Elliptic Curve to Finite Anyon Model}
+\section{The First Benchmark: Elliptic Curve to Finite Quantum-Double Labels}
 
 The initial geometry should be an elliptic curve rather than a general
 Calabi--Yau. Let $E$ be an elliptic curve, $\widehat E$ its dual, and
@@ -538,10 +595,12 @@ The proposed finite bridge is:
         charge lattice.
   \item Reduce selected charge labels modulo $n$, with the loss of information
         explicitly documented.
-  \item Compare the resulting finite symplectic action with the electric and
-        magnetic labels of the quantum double $D(\mathbb Z_n)$.
-  \item Construct the candidate anyon-permuting wall, modular operation, or
-        encoded logical process.
+  \item Transport the defined coordinate action to actual electric-character
+        and magnetic-flux labels (completed algebraic prepass), then prove that
+        this square agrees with the geometric finite shadow (open).
+  \item Separately construct the candidate categorical wall and any encoded
+        logical process, keeping both distinct from the speculative,
+        unconstructed physical realization until it is typed.
   \item Prove equation~\eqref{eq:commuting} on this finite invariant.
   \item Compile the verified operation to a ribbon/ZX representation and then
         to a simulator and hardware circuit.
@@ -925,9 +984,10 @@ that formula or an anyonic or physical realization.
 \subsection*{Days 46--70: defect and compiler prototype}
 
 \begin{itemize}
-  \item Define the $D(\mathbb Z_n)$ label space and candidate wall action.
-  \item State the comparison square and separate the proven part from the
-        speculative, unconstructed physical realization.
+  \item Preserve the completed $D(\mathbb Z_n)$ label-algebra prepass and
+        separately construct a categorical candidate wall action.
+  \item Construct the geometric finite-shadow comparison; the verified
+        coordinate-to-label square does not supply that provenance.
   \item Build a minimal typed ribbon/ZX IR.
   \item Emit a circuit and independent equivalence witness.
   \item Record logical qudits, gate counts, depth, measurements, and ancillas.
@@ -960,7 +1020,7 @@ QFMT-Research-Program/
   formal/               Lean package and theorem cross-references
   ir/                   typed kernel/defect/diagram intermediate representation
   models/elliptic/      Poincare and numerical-charge benchmark
-  models/quantum_double/ finite anyon and domain-wall models
+  models/quantum_double/ exact labels; planned category and operations
   compiler/             certificate-producing lowering and checkers
   experiments/          simulator, hardware, preregistration, raw artifacts
   contextuality/        measurement covers and global-section analysis
@@ -1086,12 +1146,15 @@ coordinate action while leaving its geometric provenance open. The immediate
 positive-rung target is still the actual Poincar\'e/numerical-$K$ bridge. A
 \(1/\sqrt n\)-normalized Fourier transform is now Lean-verified as a unitary
 on an explicit finite cyclic Hilbert space, including its phased Weyl
-conjugation law. The selected quantum-double label encoding and comparison
-remain later mathematical targets; a genuine anyon-permuting defect is a
-separate categorical target, and a compiled or device implementation remains
-a separate operational and experimental target. Condensed mathematics, HMS,
-and D-branes then become increasingly ambitious extensions of a verified
-spine, not unsupported starting assumptions.
+conjugation law. The distinct quantum-double label encoding, its transported
+quarter-turn, and its twist and mutual-monodromy scalar laws are also
+Lean-verified. Their defined coordinate square is not the missing geometric
+comparison, and the $n^2$-label inventory is not the $n$-dimensional Fourier
+register. A genuine anyon-permuting defect is a separate categorical target,
+and a compiled or device implementation remains a separate operational and
+experimental target. Condensed mathematics, HMS, and D-branes then become
+increasingly ambitious extensions of a verified spine, not unsupported
+starting assumptions.
 
 The new parallel string-theory branch supplies a disciplined way to build on
 established T-duality work immediately. Its first target is intended to derive the signed
@@ -1109,14 +1172,20 @@ factorization theories, algebraic quantum Fourier automorphisms,
 2-Fourier--Mukai equivalences, and finite quantum-computing QFTs. Its two
 registered comparison claims remain Speculation until their exact higher
 theories, algebras, invariant extractions, and equalities are fixed.
+CMCM's new chosen-collar and orientation-compatibility layer advances the
+geometric source substrate, but it still supplies neither gluing nor the
+geometric bordism category needed by that bridge.
 
 The Abelian QFM Corridor preview is the first checked vertical slice across
 these forks. Its exterior-kernel, twisted-Laurent, finite-Weyl,
 finite-cyclic-unitary, and CMCM diagonal-Frobenius results agree on the
 retained quarter-turn while explicitly tracking where the central phase is
-forgotten. This is meaningful progress, but it is not the derived geometric
-transform, the global nonabelian quantum Langlands equivalence, the selected
-quantum-double/circuit/physical realization, a higher factorization-homology
+forgotten. The parallel label prepass now verifies the actual-character
+encoding and exposes the generic inverse-modular-data obstruction, with the
+special modulus-two preservation boundary stated exactly. This is meaningful
+progress, but it is not the derived geometric transform, the global
+nonabelian quantum Langlands equivalence, a categorical quantum-double wall,
+a circuit or physical realization, a higher factorization-homology
 comparison, or a geometric-bordism theorem. The five-certificate rule keeps
 the phrase ``Fully Realized Selected-Case QFMT'' reserved until those missing
 bridges are actually constructed.

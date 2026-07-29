@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "modulus": 2,
+  "convention": {
+    "label_order": [
+      "electric_character_exponent",
+      "magnetic_flux"
+    ],
+    "root": "zeta_n = exp(+2*pi*i/n)",
+    "phase_representation": "integer exponent modulo n",
+    "character": "j_n(e)(m) = zeta_n^(e*m)",
+    "fusion": "(e,m) + (e',m')",
+    "dual": "(e,m) -> (-e,-m)",
+    "rotation": "(e,m) -> (m,-e)",
+    "twist_exponent": "e*m",
+    "mutual_monodromy_exponent": "e*m' + e'*m",
+    "semantic_scope": "finite label algebra only"
+  },
+  "label_order": [
+    "vacuum",
+    "electric",
+    "magnetic",
+    "composite"
+  ],
+  "labels": {
+    "vacuum": [
+      0,
+      0
+    ],
+    "electric": [
+      1,
+      0
+    ],
+    "magnetic": [
+      0,
+      1
+    ],
+    "composite": [
+      1,
+      1
+    ]
+  },
+  "fusion_table": [
+    [
+      "vacuum",
+      "electric",
+      "magnetic",
+      "composite"
+    ],
+    [
+      "electric",
+      "vacuum",
+      "composite",
+      "magnetic"
+    ],
+    [
+      "magnetic",
+      "composite",
+      "vacuum",
+      "electric"
+    ],
+    [
+      "composite",
+      "magnetic",
+      "electric",
+      "vacuum"
+    ]
+  ],
+  "dual_table": {
+    "vacuum": "vacuum",
+    "electric": "electric",
+    "magnetic": "magnetic",
+    "composite": "composite"
+  },
+  "rotation_table": {
+    "vacuum": "vacuum",
+    "electric": "magnetic",
+    "magnetic": "electric",
+    "composite": "composite"
+  },
+  "twist_exponents": {
+    "vacuum": 0,
+    "electric": 0,
+    "magnetic": 0,
+    "composite": 1
+  },
+  "mutual_monodromy_exponents": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      0
+    ]
+  ]
+}

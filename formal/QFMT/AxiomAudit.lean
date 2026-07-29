@@ -4,6 +4,7 @@ import QFMT.PoincareCohomology
 import QFMT.QuantumTorus
 import QFMT.FiniteFourier
 import QFMT.FiniteFourierUnitary
+import QFMT.QuantumDoubleLabels
 import QFMT.FiniteFrobeniusShadow
 
 /-!
@@ -56,6 +57,17 @@ ordinary package build and in CI.
 #print axioms QFMT.unitaryFiniteFourier_norm
 #print axioms QFMT.unitaryFiniteFourier_inner
 #print axioms QFMT.unitaryFiniteFourier_conj_weyl
+#print axioms QFMT.finiteChargeToQuantumDoubleLabel_poincare
+#print axioms QFMT.quantumDoubleQuarterTurn_sq
+#print axioms QFMT.quantumDoubleQuarterTurn_fourth
+#print axioms QFMT.quantumDoubleQuarterTurn_twist
+#print axioms QFMT.quantumDoubleQuarterTurn_monodromy
+#print axioms QFMT.quantumDoubleQuarterTurn_involutive_two
+#print axioms QFMT.quantumDoubleQuarterTurn_preserves_twist_two
+#print axioms QFMT.quantumDoubleQuarterTurn_preserves_monodromy_two
+#print axioms QFMT.quantumDoubleQuarterTurn_does_not_preserve_twist
+#print axioms QFMT.quantumDoubleQuarterTurn_does_not_preserve_monodromy
+#print axioms QFMT.finiteFourierWeylPhase_eq_quantumDoubleTwist
 #print axioms QFMT.reduceLattice_quantumFourierRotate
 #print axioms QFMT.finitePoincare_relabel_basis
 #print axioms QFMT.finiteFrobeniusShadow_Z_genus_eq_smul_id

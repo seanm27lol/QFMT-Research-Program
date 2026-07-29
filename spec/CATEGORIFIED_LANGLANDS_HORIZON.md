@@ -14,20 +14,25 @@ the present project:
 > itself the full nilpotent-support Betti-Langlands field theory.
 
 Nothing in this note completes QFMT Rung 1, unlocks QFMT Rung 2, completes
-CMCM's geometric-cobordism rung, or constructs the selected geometric,
-quantum-double-label, circuit, defect, or physical comparison.
+CMCM's geometric-cobordism rung, or constructs the selected geometric
+finite-shadow comparison, label-register encoding, circuit, defect, or
+physical comparison. The repository does now construct the narrower
+actual-character cyclic quantum-double label algebra and its transported
+coordinate quarter-turn.
 
 The repository now contains an **Abelian QFM Corridor** preview: an integral
 cohomological Poincaré-kernel transform, a project-local quantum-torus
 automorphism, an algebraically normalized finite DFT/Weyl realization, its
-\(1/\sqrt n\)-normalized unitary on the explicit cyclic Hilbert space, and a
-phase-forgetting CMCM finite diagonal Frobenius shadow all carry the same
-quarter-turn of charge labels. Each link is checked at its stated type.
+\(1/\sqrt n\)-normalized unitary on the explicit cyclic Hilbert space, an
+actual-character cyclic quantum-double label model, and a phase-forgetting
+CMCM finite diagonal Frobenius shadow all carry the same quarter-turn of
+coordinates or labels. Each link is checked at its stated type.
 There is no theorem identifying this corridor with the global nonabelian
 quantum geometric Langlands correspondence, a category-valued
 factorization-homology theory, a geometric Fourier--Mukai functor, the
-selected quantum-double label comparison, a circuit or physical process, or
-the smooth oriented bordism category.
+geometric-to-quantum-double comparison `QFMT-CMP-001`, a label-register
+encoding, a circuit or physical process, or the smooth oriented bordism
+category.
 
 ## 1. Four theories that must remain distinct
 
@@ -210,9 +215,36 @@ positive-exponent matrix. Character orthogonality proves that the matrix is
 unitary; its bundled linear isometry preserves norms and inner products and
 obeys the same phased Weyl conjugation law. This is the narrow
 `QFMT-FINQFT-001` operational certificate for that finite cyclic register,
-not a construction of geometric Fourier--Mukai provenance, the selected
-\(D(\mathbb Z_2)\) label encoding or comparison square, a compiled circuit,
+not a construction of geometric Fourier--Mukai provenance, a
+label-register encoding or geometric comparison square, a compiled circuit,
 hardware, physical defect, or topological protection.
+
+The file `formal/QFMT/QuantumDoubleLabels.lean` now provides the independent
+actual-character label type
+
+\[
+A_n=\operatorname{AddChar}(\mathbb Z/n\mathbb Z,\mathbb C)
+       \times \mathbb Z/n\mathbb Z,
+\]
+
+the additive coordinate equivalence
+`finiteChargeToQuantumDoubleLabel n`, and the transported quarter-turn
+`quantumDoubleQuarterTurn n`. Vacuum, fusion, duality, square, and
+fourth-power laws are Lean-verified. The same file proves that the Weyl
+coefficient is the corresponding twist scalar. For general nonzero \(n\),
+the quarter-turn inverts twist and the symmetric mutual-monodromy
+(double-braiding) scalar; it does not construct categorical braiding. At
+\(n=2\), inverse phases equal the original phases, so the label map preserves
+the frozen twist and mutual-monodromy tables. These are
+`QFMT-QDLABEL-001`, `QFMT-QDMODDATA-001`, `QFMT-QDCOORD-001`, and the
+label-level `QFMT-ANY-001`.
+
+This coordinate-to-label theorem is not a state-space equivalence. The
+verified cyclic Fourier Hilbert space
+\(H_{\mathrm{cyc}}(n)=\ell^2(\mathbb Z/n\mathbb Z)\) has dimension \(n\),
+whereas the unconstructed formal label register
+\(H_{\mathrm{lab}}(n)=\ell^2(A_n)\) has dimension \(n^2\). No encoding arrow
+between these two spaces is defined.
 
 ### 2.3 Quantum Betti Langlands and 2-Fourier--Mukai
 
@@ -259,10 +291,20 @@ algebraic Cob₂ words
 
 Its `TQFT2d` record packages an ordinary functor together with strong
 monoidal and braided structure. The source is an algebraic presentation, and
-the target is a one-category. Its geometric prelude bundles selected smooth
-one-manifolds and surfaces with parametrized boundary, but explicitly does
-not yet provide orientation, collars, composition by gluing, a
-diffeomorphism quotient, or comparison with the algebraic source.
+the target is a one-category. At the QFMT-pinned CMCM revision
+`b5b0590aef85e8e0b371298004de8653ede6e35e`, the geometric prelude now
+includes smooth tangent-orientation data, a verified
+boundary-parametrized cylinder, a homeomorphism from the stored
+parametrization to the model-theoretic boundary, a bundled smooth
+`BoundaryCollar`, and the convention that incoming boundary orientations are
+reversed while outgoing orientations are retained.
+
+Those collars are supplied as fields of bundled data. CMCM does not yet
+prove that every compact surface admits one, construct a collar for its
+cylinder, give the model-theoretic boundary subtype a smooth-manifold
+structure, construct smooth gluing, prove composition, identity, or
+associativity laws, form a diffeomorphism-class bordism category, or compare
+that geometric source with its algebraic generators-and-relations source.
 
 The character-stack path is higher-categorical:
 
@@ -397,13 +439,17 @@ T_F(r+dω)=d-rω̂                      S_q(e_(a,b))=q^(ab)e_(b,-a)
           |                                      |
           +--------- shared quarter-turn --------+
                              |
-                +------------+-------------+
-                |                          |
-      finite DFT/Weyl conjugation     CMCM diagonal shadow
-      F(U_aV_b)F⁻¹=χ(ab)U_bV_(-a)    δ_x ↦ δ_(Sx), Z(Σ_g)=n²
-                |
-      1/√n-normalized cyclic unitary
-      ‖Fψ‖=‖ψ‖, ⟪Fψ,Fφ⟫=⟪ψ,φ⟫
+             +---------------+------------------+
+             |               |                  |
+ finite DFT/Weyl       actual-character     CMCM diagonal shadow
+ conjugation           label algebra        δ_x ↦ δ_(Sx)
+ χ(ab)U_bV_(-a)        W_n(χ_e,m)           Z(Σ_g)=n²
+             |
+ normalized cyclic unitary on H_cyc(n), dimension n
+ ‖Fψ‖=‖ψ‖, ⟪Fψ,Fφ⟫=⟪ψ,φ⟫
+
+ formal label register H_lab(n)=ℓ²(A_n), dimension n²
+ QFMT-LAB-001: Conjecture; no encoding arrow from H_cyc(n)
 ```
 
 The vertical phrase “shared quarter-turn” means equality of the explicitly
@@ -446,6 +492,11 @@ checked algebraic corridor preview
   |-- QFMT-COHFM-001
   |-- QFMT-QTORUS-ALG-001
   |-- QFMT-FINDFT-001
+  |-- QFMT-FINQFT-001
+  |-- QFMT-QDLABEL-001
+  |-- QFMT-QDMODDATA-001
+  |-- QFMT-QDCOORD-001
+  |-- QFMT-QDCHECK-001
   `-- QFMT-CMCMFIN-001
 
 LG-0  source/type audit for the broader literature comparisons
@@ -536,8 +587,14 @@ This branch does not claim:
   Dijkgraaf--Witten theory; or
 - that the higher categorical theory supplies QFMT's finite anyon wall,
   encoding, circuit, device, or current geometric Fourier--Mukai theorem;
-- that the proved finite cyclic-register unitary supplies the selected
-  quantum-double label encoding, geometric comparison, circuit, device,
-  defect, or topological protection; or
+- that the proved finite cyclic-register unitary supplies the
+  \(n^2\)-dimensional quantum-double label-register encoding, geometric
+  comparison, circuit, device, defect, or topological protection;
+- that the bundled CMCM collar interface proves collar existence for every
+  compact surface, constructs a collared cylinder, supplies smooth gluing or
+  a geometric bordism category, or compares that category with the
+  algebraic source; or
 - that the Abelian QFM Corridor is a fully realized selected-case QFMT or a
   promotion of Rung 1 or Rung 2.
+
+Rung 1 remains `RECLASSIFY`, and Rung 2 remains locked.

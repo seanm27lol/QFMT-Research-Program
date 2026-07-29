@@ -1,6 +1,6 @@
 # QFMT Rung-0 Specification
 
-Version: 0.3
+Version: 0.4
 
 Status: frozen benchmark and theorem specification; no QFMT realization claimed
 
@@ -233,8 +233,10 @@ q_n(S_n(e,m))=q_n(e,m)^{-1}.
 
 For every \(n>2\), the witness \((e,m)=(1,1)\) gives
 \(q_n(S_n(1,1))=\zeta_n^{-1}\ne\zeta_n=q_n(1,1)\), so \(S_n\) does not
-preserve this quadratic function. This calculation is
-**Conjecture QFMT-ODD-001** until proved in a checked artifact.
+preserve this twist scalar. This calculation is
+**Lean-verified QFMT-ODD-001** in
+`formal/QFMT/QuantumDoubleLabels.lean`, with an independent exact-exponent
+check in `models/quantum_double/enumerate_labels.py`.
 
 The separate question whether the appropriate categorical target is
 anti-braided, orientation reversing, an opposite theory, or something else
@@ -250,7 +252,7 @@ are not definitionally or semantically interchangeable.
 |---|---|---|---|
 | finite numerical shadow | \(\overline N_2(E)=K_0^{\mathrm{num}}(E)/2K_0^{\mathrm{num}}(E)\) | parities of rank and degree | finite abelian group |
 | geometric torsion | \(E[2](\mathbb C):=\ker([2]:E(\mathbb C)\to E(\mathbb C))\) | complex two-torsion points of the elliptic curve | finite abelian group |
-| anyon labels | \(A_2=\widehat G\times G\) | electric character and magnetic flux labels of \(D(G)\) | fusion labels with quadratic and braiding data |
+| anyon labels | \(A_2=\widehat G\times G\) | electric character and magnetic flux labels of \(D(G)\) | fusion labels with twist and mutual-monodromy scalar data |
 
 No map \(\overline N_2(E)\to E[2](\mathbb C)\) is used in rung 0. No equality among the
 three objects is claimed. In particular, a coordinate bijection from
@@ -290,6 +292,9 @@ b\bigl((e,m),(e',m')\bigr)
   =(-1)^{em'+e'm}.
 \]
 
+Here \(b\) is the symmetric mutual-monodromy, or double-braiding, scalar. It
+is not by itself a categorical braiding morphism or braided category.
+
 The candidate electric--magnetic label permutation is the typed map
 
 \[
@@ -300,9 +305,42 @@ W_{\mathrm{EM}}(\chi_e,m)
 
 In exponent coordinates this is \((e,m)\mapsto(m,e)\). The target that this
 map is an involutive automorphism of the \(D(\mathbb Z_2)\) fusion labels and
-preserves their standard quadratic and braiding data is
-**Conjecture QFMT-ANY-001**. It is not yet a construction of a domain wall or
-a braided tensor autoequivalence.
+preserves their frozen twist and mutual-monodromy scalar data is now
+**Lean-verified QFMT-ANY-001** in
+`formal/QFMT/QuantumDoubleLabels.lean`; the retained four-label table is
+checked independently. It is not a construction of a domain wall, a
+categorical braiding, or a braided tensor autoequivalence.
+
+For every nonzero \(n\), the formal prepass uses the signed lift
+\[
+W_n(\chi_e,m)=\bigl(j_n(m),-j_n^{-1}(\chi_e)\bigr).
+\]
+The minus sign disappears at \(n=2\). For \(n>2\), it is essential and causes
+the proved inverse-twist and inverse-monodromy laws.
+
+The project now has two explicit Lean maps at this coordinate/label level:
+
+\[
+\texttt{finiteChargeToQuantumDoubleLabel}_n:
+  (\mathbb Z/n\mathbb Z)^2
+    \overset{\sim}{\longrightarrow}
+  \widehat{\mathbb Z_n}\times\mathbb Z_n
+\]
+
+and
+
+\[
+\texttt{quantumDoubleQuarterTurn}_n:
+  \widehat{\mathbb Z_n}\times\mathbb Z_n
+    \overset{\sim}{\longrightarrow}
+  \widehat{\mathbb Z_n}\times\mathbb Z_n.
+\]
+
+They are additive equivalences for nonzero \(n\), and their commuting square
+with the **defined coordinate map** `finitePoincareAction` is Lean-verified.
+Neither map has domain \(\overline N_n(E)\) as a geometrically constructed
+numerical-\(K\) quotient. Consequently they do not prove
+**QFMT-FIN-001** or **QFMT-CMP-001**.
 
 ## 5. Typed object-and-arrow inventory
 
@@ -311,14 +349,16 @@ a braided tensor autoequivalence.
 | \(\mathcal P\) | object of \(\operatorname{Coh}(E\times\widehat E)\) | -- | normalized kernel | **Conjecture QFMT-GEO-001** for the complete selected geometry |
 | \(\Phi_{\mathcal P}\) | \(\mathcal D_E\) | \(\mathcal D_{\widehat E}\) | exact derived functor | **Conjecture QFMT-FM-001** for its stated numerical action |
 | \(N(\Phi_{\mathcal P})\) | \(N(E)\) | \(N(\widehat E)\) | group homomorphism | **Conjecture QFMT-FM-001** |
-| \(T_F\) | integral even exterior-algebra model of \(E\) | integral even exterior-algebra model of \(\widehat E\) | Poincaré-curvature kernel transform by wedge product and fiber integration | **Conjecture QFMT-COHFM-001**; a cohomological precursor, not the derived functor |
+| \(T_F\) | integral even exterior-algebra model of \(E\) | integral even exterior-algebra model of \(\widehat E\) | Poincaré-curvature kernel transform by wedge product and fiber integration | **Lean-verified QFMT-COHFM-001**; a cohomological precursor, not the derived functor |
 | \(\rho_E\) | \(N(E)\) | \(\overline N_2(E)\) | quotient homomorphism | definition |
 | \(\overline\Phi_{\mathcal P}\) | \(\overline N_2(E)\) | \(\overline N_2(\widehat E)\) | induced group homomorphism | **Conjecture QFMT-FIN-001** |
 | `reduceCharge_numericalPoincareAction` | integral coordinate charge and \(n\) | equality of two finite coordinate charges | theorem that reduction commutes with the chosen formula | **Lean-verified QFMT-SCAFFOLD-001** |
 | \(j\) | \(G\) | \(\widehat G\) | chosen character isomorphism | definition |
+| `finiteChargeToQuantumDoubleLabel n` | `FiniteCharge n` | `QuantumDoubleLabel n` | additive equivalence from an electric exponent and magnetic coordinate to an actual character label | **Lean-verified finite label algebra** for nonzero \(n\); no geometric provenance |
+| `quantumDoubleQuarterTurn n` | `QuantumDoubleLabel n` | `QuantumDoubleLabel n` | transported additive label automorphism | **Lean-verified finite label algebra**; its twist and mutual-monodromy scalar laws are verified, but no categorical braiding is constructed |
 | \(\iota_E\) | \(\overline N_2(E)\) | \(A_2\) | chosen coordinate bijection | definition conditional on **Conjecture QFMT-NUM-001** |
 | \(\iota_{\widehat E}\) | \(\overline N_2(\widehat E)\) | \(A_2\) | chosen coordinate bijection | definition conditional on **Conjecture QFMT-NUM-001** |
-| \(W_{\mathrm{EM}}\) | \(A_2\) | \(A_2\) | label permutation | definition; properties are **Conjecture QFMT-ANY-001** |
+| \(W_{\mathrm{EM}}\) | \(A_2\) | \(A_2\) | label permutation | definition; fusion, dual, order, twist, and mutual-monodromy properties are **Lean-verified QFMT-ANY-001** |
 | \(U_{\mathrm{lab}}\) | \(H_{\mathrm{lab}}:=\ell^2(A_2)\) | \(H_{\mathrm{lab}}\) | linear extension of \(W_{\mathrm{EM}}\) | **Conjecture QFMT-LAB-001** until locally verified |
 | \(\operatorname{Enc}_{\mathrm{in}}\) | \(H_{\mathrm{lab}}\) | \(H_{\mathrm{in}}\) | proposed linear isometry | unconstructed; part of **Speculation QFMT-REAL-001** |
 | \(\operatorname{Enc}_{\mathrm{out}}\) | \(H_{\mathrm{lab}}\) | \(H_{\mathrm{out}}\) | proposed linear isometry | unconstructed; part of **Speculation QFMT-REAL-001** |
@@ -360,8 +400,11 @@ Equivalently,
 =W_{\mathrm{EM}}\circ\iota_E.
 \]
 
-This equality is **Conjecture QFMT-CMP-001** until the exact finite action and
-comparison are checked. Its complete truth table is:
+This equality is **Conjecture QFMT-CMP-001** until the geometric induced
+action and its comparison with the checked label map are constructed. The
+coordinate-to-label square and complete four-row label table are now checked,
+but they do not supply \(\overline\Phi_{\mathcal P}\). The target truth table
+is:
 
 | \((\bar r,\bar d)\) | finite FM output | anyon-coordinate output |
 |---|---|---|
@@ -374,7 +417,57 @@ Passing this square proves only equality of two maps between four-element
 label sets. It does not prove that \(\Phi_{\mathcal P}\) is physically
 implemented.
 
-### 6.1 Conditional operational square
+### 6.1 Three independent bridge obligations
+
+The remaining program has three distinct bridges, none of which is supplied
+by the verified coordinate-to-label equivalence:
+
+1. **Geometric-to-label bridge.** Construct the geometric finite descent
+   \(\overline\Phi_{\mathcal P}\) and prove that the chosen maps from the
+   numerical-\(K\) quotients to \(A_2\) make the comparison square commute.
+   This is the unresolved content of **QFMT-FIN-001** and
+   **QFMT-CMP-001**.
+2. **Categorical-defect bridge.** Construct the relevant quantum-double
+   category, a coherent categorical action, and an invertible defect or
+   domain wall inducing the checked permutation on simple labels. Scalar
+   twist and mutual-monodromy equalities do not construct categorical
+   braiding. This remains **Speculation QFMT-DEFECT-001**.
+3. **Physical/operational bridge.** Construct the intended label register,
+   its encoding into an actual device or process, and a unitary, isometry, or
+   CPTP map satisfying the operational square. This is not supplied by the
+   categorical-defect bridge and remains **QFMT-LAB-001** followed by
+   **Speculation QFMT-REAL-001**.
+
+These obligations may inform one another, but no one of them can be used as
+the proof of either of the others.
+
+### 6.2 Cyclic Fourier space versus the planned label register
+
+The verified normalized finite Fourier operator acts on
+
+\[
+H_{\mathrm{cyc}}(n):=\ell^2(\mathbb Z_n)
+  \simeq \operatorname{EuclideanSpace}_{\mathbb C}(\operatorname{ZMod} n),
+\qquad \dim H_{\mathrm{cyc}}(n)=n.
+\]
+
+The unconstructed label-register target in **QFMT-LAB-001** is instead
+
+\[
+H_{\mathrm{lab}}(n):=\ell^2(A_n),\qquad
+A_n=\widehat{\mathbb Z_n}\times\mathbb Z_n,\qquad
+\dim H_{\mathrm{lab}}(n)=n^2.
+\]
+
+The common exponent pair can index a Weyl operator on
+\(H_{\mathrm{cyc}}(n)\) and a basis vector planned for
+\(H_{\mathrm{lab}}(n)\), and their twist/phase scalars agree. That agreement
+is not a Hilbert-space equivalence, label encoding, or construction of
+\(U_{\mathrm{lab}}\). In particular, at \(n=2\) the verified cyclic Fourier
+space has dimension two while the planned four-label register has dimension
+four.
+
+### 6.3 Conditional operational square
 
 The label Hilbert space is only a formal linearization:
 
@@ -425,7 +518,7 @@ select one contract rather than switching between them after seeing data.
 This operational claim does not say the process is topological. An ordinary
 encoded unitary could satisfy the square without constructing a domain wall.
 
-### 6.2 Conditional categorical-defect contract
+### 6.4 Conditional categorical-defect contract
 
 The stronger topological claim must separately supply:
 
@@ -437,7 +530,9 @@ The stronger topological claim must separately supply:
   \(\mathfrak W_{\mathrm{EM}}\) in that hom-category;
 - fusion/coherence data and the induced action on simple labels; and
 - a theorem that the induced label action is exactly \(W_{\mathrm{EM}}\),
-  with all claimed braiding and twist compatibility.
+  together with the actual categorical braiding/twist coherence and a
+  separate theorem relating that structure to the checked twist and
+  mutual-monodromy scalars.
 
 The existence of such a wall is **Speculation QFMT-DEFECT-001**. A
 label-level symmetry or operational channel does not establish it.
@@ -626,14 +721,18 @@ physical realization, or experiment.
 ### QFMT-FIN-001 — finite descent
 
 Construct the quotient map and prove that the induced mod-2 action is
-\((\bar r,\bar d)\mapsto(\bar d,\bar r)\). Test all four elements.
+\((\bar r,\bar d)\mapsto(\bar d,\bar r)\). Test all four elements. This
+remains **Conjecture**: the verified `finitePoincareAction` and
+`finiteChargeToQuantumDoubleLabel` start from project-local coordinates, not
+from a constructed geometric numerical-\(K\) quotient.
 
 ### QFMT-ODD-001 — exact odd-modulus twist calculation
 
 For \(n>1\), prove equation (odd-twist). For every \(n>2\), prove non-
 preservation of \(q_n\) using the explicit witness \((1,1)\). This is a
 finite algebraic statement and does not determine a categorical
-interpretation.
+interpretation. **Completed as a Lean-verified label-algebra theorem** in
+`formal/QFMT/QuantumDoubleLabels.lean`.
 
 ### QFMT-ODDSEM-001 — odd-modulus semantic target
 
@@ -645,13 +744,20 @@ and compatibility statement are frozen.
 ### QFMT-ANY-001 — finite label symmetry
 
 For the stated \(D(\mathbb Z_2)\) conventions, prove that \(W_{\mathrm{EM}}\)
-is involutive, respects fusion, and preserves the selected quadratic and
-braiding functions. This remains a label-level result.
+is involutive, respects fusion, and preserves the selected twist and
+mutual-monodromy scalar functions. **Completed as a Lean-verified label-level
+result**, with an independent exact four-label table. No categorical
+braiding or wall follows.
 
 ### QFMT-CMP-001 — comparison square
 
 Prove the comparison square commutes by extensional equality and retain a
-deterministic four-row truth-table certificate.
+deterministic four-row truth-table certificate. This remains
+**Conjecture**. The verified square
+`finiteChargeToQuantumDoubleLabel_poincare` transports the explicitly defined
+coordinate action; it does not contain
+\(\overline\Phi_{\mathcal P}\), \(\iota_E\), or
+\(\iota_{\widehat E}\) with their required geometric provenance.
 
 ### QFMT-LAB-001 — formal label-register unitary
 
@@ -663,7 +769,11 @@ U_{\mathrm{lab}}|\chi_e,m\rangle
 \]
 
 on \(\ell^2(A_2)\) and prove it is unitary. The theorem must say “label
-register,” not “anyon wall” or “QFMT gate.”
+register,” not “anyon wall” or “QFMT gate.” This remains
+**Conjecture** and is not discharged by `unitaryFiniteFourier`, whose domain
+is the separate two-dimensional space \(H_{\mathrm{cyc}}(2)\), rather than
+the unconstructed four-dimensional label register
+\(H_{\mathrm{lab}}(2)\).
 
 ### QFMT-REAL-001 — operational realization
 

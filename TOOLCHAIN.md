@@ -25,7 +25,7 @@ automatically a project dependency or a project pin.
 | Tectonic Linux CI asset | official `tectonic-0.16.9-x86_64-unknown-linux-gnu.tar.gz`, SHA-256 `f3c825128095dc3399ea11c08c18035b33050a216930c295c79e8eb11bd21de4` | Required CI binary |
 | Tectonic TeX bundle | `https://relay.fullyjustified.net/default_bundle_v33.tar`; Tectonic cache content digest `6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c` | Required now for a reproducible PDF |
 | PDF source epoch | `SOURCE_DATE_EPOCH=1784937600` (`2026-07-25T00:00:00Z`) | Required metadata pin |
-| Plan PDF v0.4 | SHA-256 `68377ada79dd0faa2f3c65a6579445f26e1df24c643ee7a1d13244094e039295` | Required tracked output |
+| Plan PDF v0.7 | SHA-256 `025f25a7c74ac8da0c56afdd7d4b0c7006265aaab2320a15150ddafe3418a25d` | Required tracked output |
 | Python on `PATH` | CPython `3.14.6` at `/opt/homebrew/opt/python@3.14/bin/python3.14` | Observed only; not the QFMT runtime |
 | QFMT Python pin | CPython `3.12.12` at `/opt/homebrew/opt/python@3.12/bin/python3.12` | Adopted baseline |
 | `uv` on `PATH` | `0.11.32` (`3010295ae`, dated 2026-07-23, `aarch64-apple-darwin`) | Adopted environment/lock tool for CI and release checks |
@@ -98,10 +98,12 @@ grep -F 'Milestone Roadmap' /tmp/qfmt-plan.txt
 grep -F 'Toolchain' /tmp/qfmt-plan.txt
 ```
 
-The expected first line is `Tectonic 0.16.9`; the expected PDF digest is
-`68377ada79dd0faa2f3c65a6579445f26e1df24c643ee7a1d13244094e039295`.
-Two consecutive offline builds produced that same digest. The source epoch
-pins PDF creation metadata as well as the document inputs. On the audited machine,
+The expected first line is `Tectonic 0.16.9`; the current v0.7 PDF digest is
+`025f25a7c74ac8da0c56afdd7d4b0c7006265aaab2320a15150ddafe3418a25d`.
+Repeated offline builds produced that same digest, and selected pages were
+rendered and visually inspected. Earlier versioned PDF hashes remain in their
+historical gate addenda. The source epoch pins PDF creation metadata as well
+as the document inputs. On the audited machine,
 Tectonic's URL-to-content mapping can be checked with:
 
 ```bash
@@ -239,7 +241,8 @@ circuit is semantically correct.
    `Liquid-TQFT-CMCM-cont.`, not its paper mirror and not an Aristotle upload.
    QFMT integrations must record an exact upstream commit. The audited
    rung-0 reference is
-   `84ac5c2ad8211c2cfdc713d96ce12ca092560582`.
+   `84ac5c2ad8211c2cfdc713d96ce12ca092560582`; the current Lake integration
+   pin is `b5b0590aef85e8e0b371298004de8653ede6e35e`.
 2. QFMT must consume CMCM through a pinned Lake/Git dependency (or a
    provenance-equivalent read-only checkout). It must not copy
    `RequestProject/*.lean`, `Ribbon.lean`, generated `.olean` files, or a

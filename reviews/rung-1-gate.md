@@ -13,7 +13,12 @@ Review date: 2026-07-25
 Rung-0 release base:
 `989592f6cf8e521492d7ebf5467f056a0e323510`
 
-Reviewed content digest: `sha256:c6f71930dd293db3eb43098fe3692e45619f4525d83d5552265afdb54ec8239a`
+Reviewed content digest: `sha256:7da4beb332caed67aee2c26465328ac843d6a89a0bbab2e80d72ef18388a7eda`
+
+The digest covers every tracked or nonignored release file except this record
+and the parallel quantum-double gate record. Excluding both mutable
+digest-record files prevents a circular self-reference; it excludes no source,
+specification, checker, paper, lockfile, or evidence artifact.
 
 Independent internal reviewers:
 
@@ -243,8 +248,8 @@ typed Lean results without changing the Rung-1 decision:
   diagonal Frobenius shadow imported from CMCM.
 
 The QFMT Lake package pins CMCM at immutable revision
-`007cff2220e06ab1fdf1d18a367c38e2e23b03fd`. The complete QFMT build,
-including the cross-repository target, completed 8,049 jobs. The expanded
+`b5b0590aef85e8e0b371298004de8653ede6e35e`. The complete QFMT build,
+including the cross-repository target, completed 8,050 jobs. The expanded
 axiom audit reports only subsets of `propext`, `Classical.choice`, and
 `Quot.sound`; no declaration depends on `sorryAx` or a custom project axiom.
 
@@ -267,6 +272,43 @@ rendered and visually inspected. The dedicated evidence records are
 
 The algebraic preview is accepted at its stated types. Geometric promotion
 remains blocked, the decision remains **RECLASSIFY**, and Rung 2 remains
+locked.
+
+### Quantum-double label and CMCM-collar addendum
+
+On 2026-07-29, the reviewed corpus added a parallel, non-promoting
+quantum-double label-algebra prepass. The actual-character label equivalence,
+transported signed quarter-turn, fusion/dual/order laws, inverse twist and
+mutual-monodromy scalar laws, modulus-two preservation boundary, and explicit
+all-\(n>2\) obstructions are Lean-verified. The exact-exponent checker
+exhausts moduli one through eight: 204 labels, 8,772 pairs, 446,964 triples,
+and 12 nonpreservation witnesses; its retained modulus-two table has SHA-256
+`a152f9c082515886a5c684ed7905d4c0b154f075f2f55a6bca933bf87a684372`.
+
+The label set has \(n^2\) elements and is not the \(n\)-dimensional cyclic
+Fourier Hilbert space. The proved mutual-monodromy function is a
+double-braiding scalar, not a categorical braiding. The prepass constructs no
+geometric Fourier--Mukai descent, label-register unitary, categorical wall,
+circuit, or physical process. `QFMT-FIN-001` and `QFMT-CMP-001` remain
+Conjecture.
+
+The same release repins CMCM to
+`b5b0590aef85e8e0b371298004de8653ede6e35e`. That source now includes tangent
+orientations, the boundary-parametrized cylinder, a boundary homeomorphism,
+and chosen collar/orientation-compatibility data; it still proves no collar
+existence, explicit cylinder collar, smooth gluing, geometric bordism
+category, or algebraic/geometric comparison. The complete QFMT Lean build
+passes all 8,050 jobs, and the expanded axiom audit contains only
+`propext`, `Classical.choice`, and `Quot.sound`.
+
+The v0.7 plan PDF has 23 pages and SHA-256
+`025f25a7c74ac8da0c56afdd7d4b0c7006265aaab2320a15150ddafe3418a25d`.
+The title page, label-prepass section, first-benchmark transition, and
+conclusion were rendered and visually inspected. The dedicated evidence
+record is `reviews/quantum-double-label-prepass-gate.md`.
+
+This addendum does not change the gate decision: Rung 1 remains
+**RECLASSIFY**, geometric promotion remains blocked, and Rung 2 remains
 locked.
 
 ### Finite cyclic-register unitary addendum

@@ -15,7 +15,10 @@ The Rung-1 algebraic release now verifies `A0`, `S1`, the coordinate parts of
 `I1`, and the original coordinate-arithmetic scaffold `R1a`. It also verifies
 the coefficient-level nonsingular Weierstrass model and records an independent
 exact computation. `G1`, geometric `R1b`, and categorical `C1` remain
-Conjecture, so these results supply no Fourier--Mukai provenance.
+Conjecture, so these results supply no Fourier--Mukai provenance.  The
+parallel label prepass now completes the actual-character encoding `E0`, the
+defined coordinate-to-label square `EC`, and the scalar modular-data audit
+`T0`; none substitutes for geometric square `E1`.
 
 In particular, this document does not claim that a Fourier--Mukai functor is a
 quantum gate, that a finite charge shadow determines the derived functor, or
@@ -67,7 +70,7 @@ and the alternating forms
 
 The condition \(n\ge2\) is part of a finite operational benchmark. Lean may
 also prove algebraic lemmas for broader `ZMod n` conventions, but those must
-not be used to call \(n=0\) or \(n=1\) a nontrivial finite anyon model.
+not be used to call \(n=0\) or \(n=1\) a nontrivial finite label model.
 Modulus \(2\) deliberately erases the sign because \(-1=1\); therefore
 \(n=3\) is the mandatory sign-sensitive reference calculation, but not yet an
 operational \(D(\mathbb Z_3)\) wall target.
@@ -84,9 +87,10 @@ flowchart TD
   S1["S1: S_n preserves omega_n"]
   I1["I1: inverse and order laws"]
   C1["C1: numerical composition law"]
-  E0["E0: explicit finite label encoding"]
-  E1["E1: encoded commuting square"]
-  T0["T0: fusion/braiding/twist audit"]
+  E0["E0: actual-character finite label encoding (verified)"]
+  EC["EC: defined coordinate-to-label square (verified)"]
+  E1["E1: geometric finite-shadow/label square"]
+  T0["T0: fusion/twist/mutual-monodromy scalar audit (verified)"]
   H0["H0: formal label-register unitary"]
   Q0["Q0: physical unitary/isometric/CPTP realization"]
   IR0["IR0: typed IR and denotational semantics"]
@@ -106,9 +110,12 @@ flowchart TD
   A0 --> I1
   G1 --> C1
   I1 --> C1
+  R1a --> EC
+  I1 --> EC
+  E0 --> EC
+  EC --> T0
   E0 --> E1
   R1b --> E1
-  E1 --> T0
   E1 --> H0
   T0 --> Q0
   E1 --> Q0
@@ -124,9 +131,12 @@ flowchart TD
 
 The arrows are proof/evidence dependencies. They are not all functors and do
 not assert that experimental evidence proves upstream mathematics.
-`A0`, `S1`, `I1`, and `C1` are also mandatory rung-1 review gates before the
-program promotes encoding work, although the bare definition of the
-independent label set `E0` does not logically depend on those matrix theorems.
+`A0`, `S1`, `I1`, and `C1` remain mandatory rung-1 review gates before the
+program promotes the geometric comparison.  `E0`, `EC`, and `T0` have been
+completed as a parallel algebraic prepass.  The bare definition of the
+independent label set `E0` does not logically depend on the missing geometric
+theorems; `EC` begins with the defined coordinate map, while `E1` still
+requires `R1b`.
 
 ## Parallel string-theory dependency branch
 
@@ -182,9 +192,10 @@ characters until a separate theorem constructs and identifies those maps.
 `ST3` and `ST4` correspond to `QFMT-STDEF-001` and `QFMT-RRFM-001`; both
 remain Speculation until their exact local types are frozen. `ST5` and `ST6`
 correspond to `QFMT-CMCMDEF-001`. The existing CMCM source supplies useful
-monoidal, symmetric, Frobenius, and TQFT packaging, but it currently lacks
-the phase-region, line-defect, junction, and RR-field decorations required by
-these nodes.
+monoidal, symmetric, Frobenius, TQFT, tangent-orientation, boundary, and
+chosen-collar packaging, but it currently lacks the phase-region,
+line-defect, junction, and RR-field decorations required by these nodes. Its
+collar interface does not prove collar existence or geometric gluing.
 
 There are deliberately no arrows from this branch to `E1`, `T0`, `H0`, or
 `Q0`. A sigma-model defect is not an anyon wall, and an RR transform is not a
@@ -237,10 +248,12 @@ the exact finite Weyl phase. `QFMT-FINQFT-001` normalizes that transform by
 retains the phased Weyl law. `QFMT-CMCMFIN-001` proves the corresponding
 finite diagonal basis relabeling and genus values after forgetting that
 phase. The new unitary is a narrow finite-model operational certificate; it
-does not supply the separately selected quantum-double label encoding,
-comparison square, circuit, physical process, or geometric provenance. None
-of these nodes discharges the broader elliptic-double invariant comparison
-`QFMT-QTORUS-001`.
+does not supply a state-space encoding into the separately verified
+\(n^2\)-element quantum-double label inventory, the geometric comparison
+square, circuit, physical process, or geometric provenance. The separate
+label module compares the Weyl coefficient with a label twist at the
+operator-index level only. None of these nodes discharges the broader
+elliptic-double invariant comparison `QFMT-QTORUS-001`.
 
 For the CMCM edge, choose a categorified theory \(Z\), a named
 one-categorical sector \(\mathcal B_Z\) obtained by an explicit
@@ -279,9 +292,9 @@ exist. Names may change only together with this graph and the claim ledger.
 | `QFMT-CMCMFIN-001` | `formal/QFMT/FiniteFrobeniusShadow.lean` plus the Lake-pinned CMCM dependency | Completed finite delta-basis relabeling and connected genus value \(n^2\); ordinary phase-forgetting TQFT shadow only |
 | `LG2`, `QFMT-QTORUS-001` | planned exact elliptic-double/invariant comparison | Brochier--Jordan source object, hypotheses, invariant extraction, and comparison with the project-local algebra; no finite Hilbert-space or circuit semantics |
 | `LG3`, `LG4`, `QFMT-CATDEC-001` | planned cross-project comparison specification | Exact higher theory, one-categorical codimension/truncation sector, induced ordinary functor, symmetric-monoidal shadow, pinned CMCM source comparison, extracted Frobenius datum, and monoidal natural isomorphism |
-| `E0`, `T0` | `formal/QFMT/QuantumDoubleLabels.lean` | \(D(\mathbb Z_2)\) labels, character convention, fusion, braiding, and twist |
-| `E1` | `formal/QFMT/FiniteComparison.lean` | The four-element comparison square, depending on both finite charge and label modules |
-| `H0` | `formal/QFMT/LabelRegister.lean` | Formal finite Hilbert-space permutation only |
+| `E0`, `EC`, `T0` | `formal/QFMT/QuantumDoubleLabels.lean` | Completed actual-character label encoding, defined coordinate-to-label square, fusion, ordered phase, twist, and mutual-monodromy scalar audit; no categorical braiding |
+| `E1` | planned `formal/QFMT/FiniteComparison.lean` | Geometric finite-shadow-to-label square, depending on the still-missing numerical-\(K\)/Fourier--Mukai descent |
+| `H0` | planned `formal/QFMT/LabelRegister.lean` | Formal \(n^2\)-dimensional label-register permutation only; distinct from the verified \(n\)-dimensional cyclic Fourier unitary |
 | `Q0` | `formal/QFMT/PhysicalRealization.lean` | A future explicitly selected code/defect/process; must not be populated with an assumed bridge |
 | `IR0` | `formal/QFMT/IR/Syntax.lean` and `formal/QFMT/IR/Semantics.lean` | Typed syntax and denotation, with label-only and physical scopes distinguished |
 | `L0` | `formal/QFMT/CompilerSoundness.lean` and `compiler/` | Lowering relation, checker soundness, emitted artifact, and certificate |
@@ -291,8 +304,10 @@ exist. Names may change only together with this graph and the claim ledger.
 | `X2` | `experiments/hardware/` | Registered physical-device observations, raw data, calibration provenance, uncertainty analysis, and decision |
 
 The rung-zero file `formal/QFMT/Specification.lean` verifies one elementary
-well-typed coordinate identity. That scaffold result does not discharge
-`G1`, `R1b`, `E0`, `Q0`, or any other semantic bridge in this table.
+well-typed coordinate identity. That scaffold result does not by itself
+discharge `G1`, `R1b`, `E1`, `Q0`, or any other semantic bridge in this
+table. The later label module separately completes `E0`, `EC`, and the scalar
+part of `T0`.
 
 ## Node contracts and gates
 
@@ -429,8 +444,10 @@ quotient of numerical charges, not a functor from
 independent checker exhausts moduli 1 through 8. This establishes preservation
 of the chosen alternating form only.
 
-It does **not** by itself establish preservation of the fusion, braiding,
-topological-spin, dagger, or positivity data of \(D(\mathbb Z_n)\).
+It does **not** by itself establish preservation of fusion, categorical
+braiding, topological spin, dagger, or positivity data of
+\(D(\mathbb Z_n)\). The later label module separately proves fusion and the
+frozen twist/mutual-monodromy scalar laws without constructing the category.
 
 ### I1 — inverse and finite composition identities
 
@@ -472,63 +489,94 @@ of their \(2\times2\) numerical matrices.
 
 ### E0 — explicit finite label encoding
 
-The primary simple algebraic label set \(L_2\) must be related to the actual
-label convention for \(D(\mathbb Z_2)\), naturally
-\(\widehat{\mathbb Z_2}\times\mathbb Z_2\), with electric label first. The
-frozen identification is \(j(e)(m)=(-1)^{em}\). A later identification
-\(\widehat{\mathbb Z_n}\cong\mathbb Z_n\) must record the chosen character,
-root of unity, flux/electric order, and sign.
+**Status: Lean-verified `QFMT-QDLABEL-001`.** For every nonzero modulus,
+`finiteChargeToQuantumDoubleLabel` is the additive equivalence
 
-**Target: Conjecture `QFMT-ANY-001`.** A bijection `encodeLabel` with an
-explicit inverse, not an analogy between coordinate pairs.
+\[
+(e,m)\longmapsto(j_n(e),m),\qquad
+j_n(e)(m)=\zeta_n^{em},
+\]
 
-**Gate:** Lean bijection and inverse laws; checked enumeration for the first
-modulus. No Hilbert-space or hardware language is licensed yet.
+from the coordinate type to
+\(\widehat{\mathbb Z}_n\times\mathbb Z_n\), with electric character first.
+The root, coordinate order, sign, and inverse are frozen explicitly.
+
+**Gate result:** the Lean equivalence and inverse laws build, the label set
+has cardinality \(n^2\), and the independent exact checker retains the full
+modulus-two table. This is a coordinate-label equivalence, not the missing
+map from numerical \(K\)-theory and not a Hilbert-space encoding.
+
+### EC — defined coordinate-to-label square
+
+**Status: Lean-verified `QFMT-QDCOORD-001`.** Transporting the defined
+coordinate quarter-turn gives a label automorphism \(W_n\) and an exact
+commuting square:
+
+\[
+\operatorname{encodeLabel}\circ S_n
+=W_n\circ\operatorname{encodeLabel}.
+\]
+
+The same file proves \(W_n^2=-I\), \(W_n^4=I\), and identifies the finite-Weyl
+coefficient with the twist of the corresponding operator-index label. This
+square begins with the project-local coordinate formula. It is not the
+geometric square `E1` and does not identify the \(n\)-dimensional Fourier
+Hilbert space with an \(n^2\)-dimensional label register.
 
 ### E1 — encoded finite commuting square
 
-**Target: Conjecture `QFMT-CMP-001`.** The frozen mod-2 electric--magnetic
-swap \(W_{\mathrm{EM}}(e,m)=(m,e)\) satisfies
+**Target: Conjecture `QFMT-CMP-001`.** After constructing the geometric
+finite shadow and the selected coordinate identifications, the frozen
+modulus-two electric--magnetic swap must satisfy
 
 \[
-W_{\mathrm{EM}}\circ\operatorname{encodeLabel}
-=\operatorname{encodeLabel}\circ S_2.
+W_{\mathrm{EM}}\circ\iota_E
+=\iota_{\widehat E}\circ\overline\Phi_{\mathcal P}.
 \]
 
-**Gate:** Lean pointwise or function equality and exhaustive finite check.
-This is the first finite QFMT-shadow comparison square. It says nothing yet
-about whether \(W_{\mathrm{EM}}\) is a lawful topological defect or physical
-process.
+**Gate:** `G1` and `R1b`, construction of both geometric quotient maps and
+coordinate identifications, Lean pointwise or function equality, and the
+exhaustive finite check. The completed coordinate analogue `EC` may close the
+last calculation only after the geometric provenance is supplied. Even then,
+the square says nothing by itself about whether \(W_{\mathrm{EM}}\) is a
+lawful topological defect or physical process.
 
 ### T0 — topological-data audit
 
-**Targets: Conjectures `QFMT-ANY-001` and `QFMT-ODD-001`.** Determine, rather
-than assume, whether the mod-2 \(W_{\mathrm{EM}}\), or any later selected
-\(W_n\), preserves:
+**Scalar status: Lean-verified `QFMT-QDMODDATA-001`,
+`QFMT-ODD-001`, and the label-level part of `QFMT-ANY-001`.** The label
+quarter-turn preserves vacuum, fusion, and duality. For the frozen twist
+\(\theta\) and mutual-monodromy scalar \(B\),
 
-1. vacuum and fusion;
-2. the full braiding/modular pairing;
-3. topological spin; and
-4. any required orientation or dagger structure.
+\[
+\theta(W_nx)=\theta(x)^{-1},\qquad
+B(W_nx,W_ny)=B(x,y)^{-1}.
+\]
 
-At \(n=2\), the frozen swap is intended to preserve the selected fusion,
-quadratic, and braiding functions, but this remains to be checked on all
-finite cases. The alternating form on rank-degree charges is not automatically the
-bilinear/quadratic data of the quantum double. In particular, a sign that is
-harmless for symplectic algebra can reverse topological spin. If the audit
-finds an anti-braided or orientation-reversing action, the result must be
-reported with that type; it must not be advertised as a transparent
-orientation-preserving wall.
+At \(n=2\), inversion is trivial: the electric--magnetic swap is involutive
+and preserves both complete scalar tables. For every \(n>2\), explicit
+witnesses prove nonpreservation. These are exact Lean theorems with an
+independent exponent checker.
 
-**Gate:** formulas and finite tests first, then Lean theorems for the selected
-model. A failed spin/braiding gate is a valid negative result and blocks the
-strong wall claim without invalidating `G1`--`E1`.
+The function \(B\) is the double-braiding scalar, not a categorical braiding
+morphism. No representation category, associator, braiding, ribbon
+coherence, dagger, or positivity structure is constructed. The generic
+inverse laws do not select an anti-braided, orientation-reversing,
+opposite-category, or other semantic lift.
+
+**Remaining categorical gate:** construct the selected category and functor,
+then prove its tensor, braiding-or-reversed-braiding, twist, orientation, and
+dagger/coherence laws. Until that succeeds, no transparent or
+orientation-preserving wall is claimed.
 
 ### H0 — formal label-register unitary
 
 **Target: Conjecture `QFMT-LAB-001`.** Linearly extend the four-element
 permutation \(W_{\mathrm{EM}}\) to the explicitly defined basis of
 \(\ell^2(A_2)\), and prove that this finite permutation matrix is unitary.
+This label register has dimension four at \(n=2\) and dimension \(n^2\) in
+general. It is not the already verified two-dimensional, or generally
+\(n\)-dimensional, cyclic Fourier register.
 
 A permutation of a finite orthonormal basis gives a unitary algebraic model
 once that Hilbert-space encoding is defined. That fact alone does not prove
@@ -645,8 +693,10 @@ Fourier--Mukai-to-anyon functor.
   Fourier--Mukai shadow.
 - If `R1b` is available without any later encoding, claims stop at a lossy
   numerical quotient.
-- If `T0` fails braiding or spin preservation, classify the precise
-  orientation/anti-braided behavior or stop at the finite charge action.
+- The scalar part of `T0` is complete: at \(n>2\) the signed quarter-turn
+  inverts twist and mutual monodromy. Do not infer an anti-braided,
+  orientation-reversing, or wall semantics without the remaining categorical
+  construction and gate.
 - If `Q0` is absent, do not use “gate,” “channel,” or “physical QFMT.”
 - If `L0` lacks a checked certificate, experiments use an uncertified
   implementation and must say so.

@@ -14,6 +14,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GATE = Path("reviews/rung-1-gate.md")
+RELEASE_GATE_RECORDS = {
+    GATE,
+    Path("reviews/quantum-double-label-prepass-gate.md"),
+}
 FORBIDDEN_LEAN = re.compile(
     r"\b(?:sorry|admit|sorryAx|native_decide|unsafe)\b|^\s*axiom\b",
     re.MULTILINE,
@@ -25,7 +29,7 @@ PROJECT_LEAN_FILES = [
 GATE_DIGEST = re.compile(r"Reviewed content digest: `sha256:([0-9a-f]{64})`")
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 EXPECTED_UV_LOCK_SHA256 = "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
-EXPECTED_CMCM_REV = "007cff2220e06ab1fdf1d18a367c38e2e23b03fd"
+EXPECTED_CMCM_REV = "b5b0590aef85e8e0b371298004de8653ede6e35e"
 
 REQUIRED = [
     "formal/QFMT/EllipticGeometry.lean",
@@ -37,20 +41,28 @@ REQUIRED = [
     "formal/QFMT/QuantumTorus.lean",
     "formal/QFMT/FiniteFourier.lean",
     "formal/QFMT/FiniteFourierUnitary.lean",
+    "formal/QFMT/QuantumDoubleLabels.lean",
     "formal/QFMT/FiniteFrobeniusShadow.lean",
     "formal/AXIOM_AUDIT.md",
     "models/elliptic/reference.py",
     "models/elliptic/reference_vectors.json",
     "models/elliptic/tests/test_reference.py",
     "models/elliptic/CHECKS.md",
+    "models/quantum_double/README.md",
+    "models/quantum_double/enumerate_labels.py",
+    "models/quantum_double/reference_tables/quantum_double_n2.json",
+    "models/quantum_double/tests/test_enumerate_labels.py",
     "spec/RUNG1_GEOMETRY_AUDIT.md",
+    "spec/FINITE_SHADOW_LOSS.md",
     "spec/STRING_T_DUALITY_BRANCH.md",
     "spec/STRING_T_DUALITY_TYPE_DIAGRAM.md",
     "spec/CATEGORIFIED_LANGLANDS_HORIZON.md",
     "spec/CLAIM_LEDGER.md",
     "reviews/abelian-qfm-corridor-gate.md",
     "reviews/finite-unitary-qft-gate.md",
+    "reviews/quantum-double-label-prepass-gate.md",
     "reviews/rung-1-gate.md",
+    "scripts/validate_quantum_double_prepass.py",
 ]
 
 HEADLINE_DECLARATIONS = [
@@ -91,6 +103,17 @@ HEADLINE_DECLARATIONS = [
     "unitaryFiniteFourier_norm",
     "unitaryFiniteFourier_inner",
     "unitaryFiniteFourier_conj_weyl",
+    "finiteChargeToQuantumDoubleLabel_poincare",
+    "quantumDoubleQuarterTurn_sq",
+    "quantumDoubleQuarterTurn_fourth",
+    "quantumDoubleQuarterTurn_twist",
+    "quantumDoubleQuarterTurn_monodromy",
+    "quantumDoubleQuarterTurn_involutive_two",
+    "quantumDoubleQuarterTurn_preserves_twist_two",
+    "quantumDoubleQuarterTurn_preserves_monodromy_two",
+    "quantumDoubleQuarterTurn_does_not_preserve_twist",
+    "quantumDoubleQuarterTurn_does_not_preserve_monodromy",
+    "finiteFourierWeylPhase_eq_quantumDoubleTwist",
     "reduceLattice_quantumFourierRotate",
     "finitePoincare_relabel_basis",
     "finiteFrobeniusShadow_Z_genus_eq_smul_id",
@@ -122,7 +145,7 @@ def audited_content_digest() -> str:
     paths = sorted(
         Path(raw.decode())
         for raw in result.stdout.split(b"\0")
-        if raw and Path(raw.decode()) != GATE
+        if raw and Path(raw.decode()) not in RELEASE_GATE_RECORDS
     )
     digest = hashlib.sha256()
     for relative in paths:
@@ -325,6 +348,20 @@ for marker in (
 ):
     if marker not in unitary_gate:
         fail(f"finite-unitary gate is missing boundary marker: {marker}")
+
+quantum_double_gate = (
+    ROOT / "reviews/quantum-double-label-prepass-gate.md"
+).read_text(encoding="utf-8")
+for marker in (
+    "Decision: ACCEPTED AS A PARALLEL ALGEBRAIC PREPASS; "
+    "RUNG 1 RECLASSIFY UNCHANGED; RUNG 2 LOCKED",
+    "finite label algebra",
+    "not a braided tensor autoequivalence",
+    "not a topological wall",
+    "a152f9c082515886a5c684ed7905d4c0b154f075f2f55a6bca933bf87a684372",
+):
+    if marker not in quantum_double_gate:
+        fail(f"quantum-double prepass gate is missing boundary marker: {marker}")
 
 digest = audited_content_digest()
 if args.allow_pending:

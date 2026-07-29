@@ -9,7 +9,7 @@ Rung-2 status: **LOCKED**
 Review date: 2026-07-29
 
 Pinned CMCM source:
-`007cff2220e06ab1fdf1d18a367c38e2e23b03fd`
+`b5b0590aef85e8e0b371298004de8653ede6e35e`
 
 ## Accepted checked scope
 
@@ -64,7 +64,7 @@ promote Rung 1 or unlock Rung 2.
 QFMT imports CMCM as the Lake package `RibbonLean` from
 `https://github.com/seanm27lol/Liquid-TQFT-CMCM-cont.` at the exact immutable
 revision
-`007cff2220e06ab1fdf1d18a367c38e2e23b03fd`.
+`b5b0590aef85e8e0b371298004de8653ede6e35e`.
 The source is consumed as a dependency rather than copied into QFMT.
 
 ## Validation record
@@ -86,7 +86,7 @@ make pdf
 git diff --check
 ```
 
-The full Lean package build completed 8,049 jobs. The CMCM-dependent target
+The full Lean package build completed 8,050 jobs. The CMCM-dependent target
 and the complete axiom-audit file compile under Lean 4.28.0 and Mathlib
 v4.28.0. The project-source admission scan finds no executable `sorry`,
 `admit`, `sorryAx`, custom `axiom`, `unsafe`, or `native_decide`.

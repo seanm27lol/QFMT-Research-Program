@@ -37,6 +37,24 @@ dual and normalized Poincaré bundle, a Fourier--Mukai functor, or numerical
 \(K\)-theory. Consequently `QFMT-FM-001` and its geometric descent remain
 **Conjecture**, and Rung 2 is not unlocked.
 
+Work has nevertheless completed a deliberately parallel
+[quantum-double label algebra prepass](models/quantum_double/README.md).
+Lean converts the first modular coordinate into an actual cyclic character,
+transports the signed quarter-turn to the distinct
+electric-character/magnetic-flux label type, and proves its fusion, dual,
+order, twist, and mutual-monodromy laws. At modulus two it is the involutive
+electric--magnetic swap and preserves the frozen twist and
+mutual-monodromy tables. For every modulus greater than two, exact witnesses
+prove that both scalar functions are inverted rather than preserved. An
+independent exact-exponent checker exhausts moduli 1 through 8 and retains a
+hashed canonical four-label table. This accepts the \(n^2\)-element label
+algebra and its operator-index scalar bridge as a parallel prepass: the Weyl
+coefficient \(\chi(em)\) on the \(n\)-dimensional cyclic Fourier space equals
+the twist of the corresponding label. It neither supplies the missing
+geometric comparison `QFMT-CMP-001`, a Hilbert-space encoding or unitary on
+the \(n^2\)-element label register, categorical braiding, nor a wall. Rung 1
+therefore remains `RECLASSIFY`, and Rung 2 remains locked.
+
 A parallel [string-theory T-duality and defect
 branch](spec/STRING_T_DUALITY_BRANCH.md) now builds directly on
 Leung--Yau--Zaslow and Gevorgyan--Sarkissian. Its first precise invariant
@@ -54,8 +72,13 @@ categories, twisted-\(D\)-algebra Fourier duality, and the punctured-torus
 quantum Fourier automorphism. Its first project-local quantum-torus
 \(S\)-automorphism is now checked; the Brochier--Jordan
 elliptic-double/invariant comparison and the higher CMCM shadow still require
-separate constructions. It neither upgrades the finite QFMT ladder nor
-completes CMCM's geometric bordism comparison.
+separate constructions. The pinned CMCM source now supplies locally
+compatible tangent orientations, a topological boundary identification, and
+chosen-collar neighborhood and orientation-compatibility data. It still
+proves no collar-existence theorem, explicit cylinder collar, smooth gluing,
+geometric cobordism category, or comparison with such a category. This
+horizon neither upgrades the finite QFMT ladder nor completes that geometric
+bordism program.
 
 The first **Abelian QFM Corridor** preview now supplies five narrower,
 Lean-verified links:
@@ -87,11 +110,13 @@ QFMT. The exterior calculation does not construct the derived
 Fourier--Mukai functor, the quantum torus is not the general nonabelian
 quantum geometric Langlands equivalence, and the CMCM model is an ordinary
 algebraic TQFT that forgets the quantum phase. The normalized finite Fourier
-module supplies a narrow finite-Hilbert-space operational certificate for
-that declared cyclic register. It does not supply the selected geometric
-Fourier--Mukai provenance, the \(D(\mathbb Z_2)\) label comparison, a compiled
-circuit, a physical realization, or topological protection. The exact CMCM
-revision is recorded by the QFMT Lake dependency.
+module supplies a narrow finite-Hilbert-space operational certificate on the
+declared \(n\)-dimensional cyclic register. Its verified operator-index phase
+agrees with the corresponding quantum-double twist, but it neither encodes
+nor acts unitarily on the \(n^2\)-element label register. It also does not
+supply the selected geometric Fourier--Mukai provenance or `QFMT-CMP-001`, a
+compiled circuit, a physical realization, or topological protection. The
+exact CMCM revision is recorded by the QFMT Lake dependency.
 
 The phrase **Fully Realized Selected-Case QFMT** is reserved until one
 selected case has all five certificates: mathematical/geometric, quantum
@@ -129,6 +154,11 @@ remains `RECLASSIFY`, and Rung 2 remains locked.
 - [Finite cyclic-register unitary
   gate](reviews/finite-unitary-qft-gate.md) -- semantic and axiom review for
   the narrow `QFMT-FINQFT-001` operational certificate.
+- [Quantum-double label prepass](models/quantum_double/README.md), its
+  [information-loss audit](spec/FINITE_SHADOW_LOSS.md), and
+  [gate](reviews/quantum-double-label-prepass-gate.md) -- actual-character
+  labels, exact modular-data laws and obstructions, and the non-promoting
+  decision boundary.
 - [Exact checker](models/elliptic/CHECKS.md) -- frozen vectors, exhaustive
   finite checks, and trust boundary.
 - [Research plan](QFMT_Project_Plan.pdf) -- compiled program report; source is
@@ -153,6 +183,7 @@ make formal
 make python-lock
 make rung1-python
 make spec
+make quantum-double-label-prepass
 ```
 
 `make rung0` retains the historical base checks without attempting to

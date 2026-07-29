@@ -40,6 +40,17 @@ The parallel **Abelian QFM Corridor** preview adds five modules:
   `n ^ 2` for every nonzero modulus (with explicit modulus-two and
   modulus-three theorems).
 
+A separate, non-promoting quantum-double label prepass adds
+`QFMT/QuantumDoubleLabels.lean`.  It replaces the first modular coordinate
+with an actual positive-exponent additive character, proves the label
+equivalence, fusion/unit/dual laws, the exact transported coordinate square,
+and the quarter-turn identities.  The transported map inverts twist and
+mutual monodromy in general; it becomes the involutive electric--magnetic
+swap preserving those scalar tables at modulus two, while explicit witnesses
+prove nonpreservation for every modulus greater than two.  The mutual
+monodromy scalar is not categorical braiding data, and this module constructs
+no tensor functor or wall.
+
 These files deliberately do not claim construction of a projective elliptic
 scheme, Picard dual, normalized Poincaré bundle, derived integral transform,
 or numerical `K`-group. The corridor files also do not construct
@@ -53,6 +64,13 @@ quantum-double label comparison, circuit, hardware process, or topological
 protection. In particular, the finite Frobenius shadow remembers the rotation
 of labels and deliberately forgets the central quantum-torus/finite-Weyl
 phase.
+
+The quantum-double prepass is likewise separate from the
+`n`-dimensional Fourier register: its full label inventory has `n ^ 2`
+elements.  The proved equality between the Weyl coefficient and a label
+twist is an index/scalar comparison, not a Hilbert-space encoding.  The
+geometric comparison remains blocked, so Rung 1 stays `RECLASSIFY` and Rung 2
+stays locked.
 
 `QFMT/AxiomAudit.lean` keeps the exact kernel-dependency report in the package
 build, with recorded output in `AXIOM_AUDIT.md`. The external CMCM source is

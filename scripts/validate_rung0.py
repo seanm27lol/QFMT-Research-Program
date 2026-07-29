@@ -95,7 +95,7 @@ REQUIRED_LEDGER_CLAIM_IDS = REQUIRED_SPEC_CLAIM_IDS | {
 
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 EXPECTED_UV_LOCK_SHA256 = "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
-EXPECTED_PLAN_PDF_SHA256 = "5c0584e4b3d0602a57b83641dafe0373f284c3d80e894bd9f8c597f858b80613"
+EXPECTED_PLAN_PDF_SHA256 = "025f25a7c74ac8da0c56afdd7d4b0c7006265aaab2320a15150ddafe3418a25d"
 EXPECTED_SOURCE_DATE_EPOCH = "1784937600"
 
 FORBIDDEN_LEAN = re.compile(
@@ -255,7 +255,9 @@ for stale_status_phrase in (
         )
 if "**Speculation:** existence of a physical topological wall" not in rungs:
     fail("Rung 2 must retain speculative status for the unconstructed physical wall")
-if "speculative, unconstructed physical realization" not in plan:
+if "speculative, unconstructed physical realization" not in re.sub(
+    r"\s+", " ", plan
+):
     fail("the project plan must retain speculative status for physical realization")
 
 type_diagram = (ROOT / "spec/TYPE_DIAGRAM.md").read_text()

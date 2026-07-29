@@ -36,11 +36,23 @@ algebraically normalized finite DFT/Weyl conjugation, its independently
 proved \(1/\sqrt n\)-normalized unitary on the explicit cyclic Hilbert space,
 and a CMCM finite diagonal Frobenius shadow of the same label rotation. This
 is a useful vertical comparison slice, not a rung promotion. It does not
-construct the derived geometric transform, the selected quantum-double label
-comparison, a circuit or physical implementation, factorization-homology
-theory, higher Langlands equivalence, topological defect, or smooth bordism
-category. Accordingly Rung 1 remains `RECLASSIFY`, Rung 2 remains locked, and
-no existing gate decision changes.
+construct the derived geometric transform, the geometric-to-label comparison,
+a circuit or physical implementation, factorization-homology theory, higher
+Langlands equivalence, topological defect, or smooth bordism category.
+Accordingly Rung 1 remains `RECLASSIFY`, Rung 2 remains locked, and no
+existing gate decision changes.
+
+A parallel quantum-double algebra prepass now supplies the independently
+typed actual-character label space, its additive equivalence with the defined
+modular coordinates, fusion/unit/dual laws, the transported signed
+quarter-turn, and exact twist and mutual-monodromy results.  It proves the
+modulus-two preservation boundary and the all-\(n>2\) nonpreservation
+obstruction in Lean, with an independent exact-exponent table checker.  This
+completes useful Rung-2 infrastructure without bypassing its missing
+prerequisite: the square proved locally begins with the defined coordinate
+action, not the geometric \(\overline\Phi_{\mathcal P}\).  The scalar inverse
+laws do not construct a categorical braiding or choose braided,
+anti-braided, orientation-reversing, or opposite-category semantics.
 
 ## Five-certificate release vocabulary
 
@@ -253,8 +265,10 @@ a realization, and which observations could refute the claim.
   - the ordered rank–degree/charge convention and sign/shift convention;
   - a primary modulus \(n_0\ge 2\);
   - if \(n_0=2\), sign-sensitive integral reference cases and an explicit
-    statement that reduction modulo \(2\) cannot recover the sign; an odd
-    modulus requires its own braided/orientation semantic review;
+    statement that reduction modulo \(2\) cannot recover the sign; larger
+    moduli may be used as algebraic obstruction diagnostics, while any
+    categorical interpretation requires its own separately typed
+    orientation/coherence review;
   - definitions of the finite source labels, target labels, encodings, and
     proposed process;
   - a typed statement of the finite comparison square;
@@ -798,6 +812,34 @@ comparison.
 
 ## Rung 2 — Compare with a finite \(D(\mathbb Z_n)\) label model
 
+**Parallel prepass decision (2026-07-29): accepted without promotion.**
+`formal/QFMT/QuantumDoubleLabels.lean`, the exact checker, retained modulus-two
+table, and information-loss audit are complete.  The result is an additive
+label automorphism with proved scalar modular-data laws and obstructions.  It
+is not the geometric comparison `QFMT-CMP-001`, a categorical braiding
+construction, or a wall.  Rung 1 remains `RECLASSIFY`, so this rung remains
+locked.
+
+The completed prepass inventory is:
+
+- `finiteChargeToQuantumDoubleLabel n`, a verified additive equivalence from
+  the defined coordinate type to the actual-character label type for nonzero
+  \(n\);
+- `quantumDoubleQuarterTurn n`, the verified transport of the defined signed
+  coordinate quarter-turn to that label type;
+- verified generic laws sending the twist and mutual-monodromy **scalars** to
+  their inverses;
+- verified preservation of those scalars at \(n=2\), where negation
+  collapses; and
+- verified all-\(n>2\) witnesses showing scalar nonpreservation.
+
+The already verified cyclic Fourier unitary acts on
+\(H_{\mathrm{cyc}}(n)=\ell^2(\mathbb Z_n)\), of dimension \(n\). The planned
+label register \(H_{\mathrm{lab}}(n)=
+\ell^2(\widehat{\mathbb Z_n}\times\mathbb Z_n)\), of dimension \(n^2\), and
+its unitary `QFMT-LAB-001` remain unconstructed. A shared exponent pair and
+phase scalar do not identify these Hilbert spaces.
+
 **Evidence level sought:** Lean-verified finite algebra and verified exhaustive
 computation. The unconstructed physical realization remains speculative.
 
@@ -805,24 +847,33 @@ computation. The unconstructed physical realization remains speculative.
 
 Define the electric/magnetic label system of the chosen finite quantum-double
 model and determine whether the reduced charge action is fusion-, duality-,
-braiding-, and twist-compatible. Classify it honestly as braided,
-anti-braided/orientation-reversing, or inadmissible.
+ordered-phase-, mutual-monodromy-, and twist-compatible.  Keep these scalar
+functions distinct from categorical braiding.  A later categorical
+construction must separately classify any braided, orientation-reversed,
+opposite-theory, or inadmissible semantics.
 
 ### Prerequisites
 
 - Rung 1 is `PASS`.
-- The exact \(D(\mathbb Z_n)\) convention for labels, fusion, duals, braiding,
-  twists, and orientation is frozen.
-- The finite-charge-to-label map is explicit and its kernel/image are known.
+- The exact \(D(\mathbb Z_n)\) convention for labels, fusion, duals, ordered
+  phase, twist scalar, and mutual-monodromy scalar is frozen.
+- Any claim about categorical braiding, anti-braiding, orientation reversal,
+  or an opposite category has a separately frozen category, functor, and
+  coherence statement.
+- The project-local coordinate-to-label equivalence is explicit and verified.
+  The geometrically sourced maps from the numerical-\(K\) quotients, their
+  kernel/image statements, and `QFMT-CMP-001` remain separate obligations.
 
 ### Exact artifacts
 
-- `formal/QFMT/QuantumDoubleLabels.lean`.
+- `formal/QFMT/QuantumDoubleLabels.lean` (parallel prepass complete).
 - `formal/QFMT/FiniteComparison.lean`.
-- `models/quantum_double/enumerate_labels.py`.
+- `models/quantum_double/enumerate_labels.py` (parallel prepass complete).
 - `models/quantum_double/reference_tables/` containing hashed fusion,
-  braiding, and twist tables for the primary modulus.
-- `spec/FINITE_SHADOW_LOSS.md`, documenting forgotten and identified data.
+  mutual-monodromy, and twist tables for the primary modulus (parallel
+  prepass complete).
+- `spec/FINITE_SHADOW_LOSS.md`, documenting forgotten and identified data
+  (parallel prepass complete).
 - `reviews/rung-2-gate.md`.
 
 ### Theorem, computation, and experiment targets
@@ -837,11 +888,15 @@ anti-braided/orientation-reversing, or inadmissible.
     the numerical-coordinate map `S₂` must not be applied directly to the
     distinct anyon-label type;
   - compatibility or incompatibility with fusion;
-  - compatibility or incompatibility with braiding and twist;
-  - inverse and composition laws for the admitted label action.
+  - the ordered-phase, twist-scalar, and mutual-monodromy-scalar laws;
+  - inverse and composition laws for the admitted label action; and
+  - if categorical admissibility is claimed, the separately constructed
+    categorical functor and its actual braiding/orientation coherence laws.
 - **Verified computation:** exhaustive enumeration for the primary modulus,
-  compared against retained tables. Any secondary modulus is tested only
-  after its braided/orientation semantics has been admitted explicitly.
+  compared against retained tables. Larger moduli may be enumerated as
+  algebraic obstruction diagnostics; those computations do not by themselves
+  establish a braided, anti-braided, orientation-reversing, or
+  opposite-category semantics.
 - **Speculation:** existence of a physical topological wall realizing an
   admissible label action remains untyped and unconstructed unless independently
   specified and constructed at Rung 3.
@@ -867,19 +922,38 @@ ROOT="$(git rev-parse --show-toplevel)"
 )
 ```
 
+The completed non-promoting subset is checked separately by:
+
+```bash
+make quantum-double-label-prepass
+```
+
 ### Exit criteria
 
+- Rung 1 has first received `PASS`; the parallel prepass cannot waive this
+  prerequisite.
 - The finite comparison square is Lean-verified.
-- The action’s braided, anti-braided, or inadmissible status is proved rather
-  than inferred from a suggestive matrix.
-- Fusion, dual, braiding, twist, sign, and orientation edge cases pass.
+- Fusion, dual, ordered-phase, twist-scalar, mutual-monodromy, sign, and
+  modulus edge cases pass.
+- Any categorical braided, anti-braided, orientation-reversing, or
+  opposite-category classification is supported by an actual category,
+  functor, and coherence proof rather than inferred from scalar inverse laws.
 - Exhaustive small-model computations match the formal result.
 - The information-loss document makes clear why this is only a finite shadow.
+
+These criteria are not currently met: `QFMT-FIN-001` and `QFMT-CMP-001`
+remain Conjecture, categorical admissibility is unconstructed, and Rung 2 is
+locked.
 
 ### Explicit nonclaims
 
 - A compatible anyon-label permutation is not by itself a domain wall,
   locality-preserving logical operation, code deformation, or physical gate.
+- The verified twist and mutual-monodromy functions are scalar data, not a
+  categorical braiding or braided tensor autoequivalence.
+- The verified coordinate-to-label square is not the geometrically sourced
+  comparison `QFMT-CMP-001`, and the cyclic Fourier unitary is not the
+  label-register unitary `QFMT-LAB-001`.
 - This does not identify the derived category of the elliptic curve with the
   quantum-double phase.
 - No modular tensor category or conventional Dijkgraaf–Witten state-sum
@@ -887,22 +961,24 @@ ROOT="$(git rev-parse --show-toplevel)"
 
 ### Rollback and no-go conditions
 
-- If the action fails twist or braiding preservation, classify the precise
-  anti-braided/orientation-reversing possibility; do not call it a transparent
-  oriented wall.
+- The action is now proved to invert twist and mutual monodromy in general.
+  Do not infer an anti-braided/orientation-reversing category from those
+  scalar identities alone, and do not call it a transparent oriented wall.
 - If the label comparison works only because \(n=2\) erases a sign, retain
   that limitation explicitly and rely on Rung 1—not the mod-2 experiment—for
-  the integral sign. Do not generalize to odd \(n\) without a new semantic
-  gate.
+  the integral sign. Larger moduli remain algebraic obstruction diagnostics
+  until a separate categorical semantic gate is constructed and passed.
 - If the map preserves only the underlying set or fusion group, publish that
   narrower result and stop the topological-wall branch.
 
 ### Optional Aristotle tasks
 
 Good bounded jobs are finite-group fusion/dual lemmas, exhaustive
-finite-extensionality proofs, and a frozen braiding-form compatibility
-statement. Aristotle must not introduce the desired wall as a structure field
-or weaken twist/braiding preservation to fusion preservation.
+finite-extensionality proofs, and frozen ordered-phase, twist, or
+mutual-monodromy scalar statements. Aristotle must not introduce the desired
+categorical functor or wall as a structure field, infer categorical braiding
+from scalar identities, or weaken a requested compatibility theorem to fusion
+preservation.
 
 ---
 
