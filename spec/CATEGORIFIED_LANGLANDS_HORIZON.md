@@ -14,17 +14,20 @@ the present project:
 > itself the full nilpotent-support Betti-Langlands field theory.
 
 Nothing in this note completes QFMT Rung 1, unlocks QFMT Rung 2, completes
-CMCM's geometric-cobordism rung, or constructs a finite quantum process.
+CMCM's geometric-cobordism rung, or constructs the selected geometric,
+quantum-double-label, circuit, defect, or physical comparison.
 
 The repository now contains an **Abelian QFM Corridor** preview: an integral
 cohomological Poincaré-kernel transform, a project-local quantum-torus
-automorphism, an algebraically normalized finite DFT/Weyl realization, and a
+automorphism, an algebraically normalized finite DFT/Weyl realization, its
+\(1/\sqrt n\)-normalized unitary on the explicit cyclic Hilbert space, and a
 phase-forgetting CMCM finite diagonal Frobenius shadow all carry the same
-quarter-turn of charge labels. Each link is checked at its stated algebraic
-type. There is no theorem identifying this corridor with the global
-nonabelian quantum geometric Langlands correspondence, a category-valued
-factorization-homology theory, a geometric Fourier--Mukai functor, a unitary
-physical process, or the smooth oriented bordism category.
+quarter-turn of charge labels. Each link is checked at its stated type.
+There is no theorem identifying this corridor with the global nonabelian
+quantum geometric Langlands correspondence, a category-valued
+factorization-homology theory, a geometric Fourier--Mukai functor, the
+selected quantum-double label comparison, a circuit or physical process, or
+the smooth oriented bordism category.
 
 ## 1. Four theories that must remain distinct
 
@@ -200,6 +203,16 @@ benchmarks, and proves that the quadratic rephasing equation \(2c=-1\) has a
 solution for odd moduli and no solution for even moduli. This is an exact
 finite complex-linear theorem, not a unitary-normalization or physical-gate
 claim.
+
+The separate file `formal/QFMT/FiniteFourierUnitary.lean` uses the explicit
+Hilbert space `EuclideanSpace ℂ (ZMod n)` and the \(1/\sqrt n\)-normalized
+positive-exponent matrix. Character orthogonality proves that the matrix is
+unitary; its bundled linear isometry preserves norms and inner products and
+obeys the same phased Weyl conjugation law. This is the narrow
+`QFMT-FINQFT-001` operational certificate for that finite cyclic register,
+not a construction of geometric Fourier--Mukai provenance, the selected
+\(D(\mathbb Z_2)\) label encoding or comparison square, a compiled circuit,
+hardware, physical defect, or topological protection.
 
 ### 2.3 Quantum Betti Langlands and 2-Fourier--Mukai
 
@@ -388,6 +401,9 @@ T_F(r+dω)=d-rω̂                      S_q(e_(a,b))=q^(ab)e_(b,-a)
                 |                          |
       finite DFT/Weyl conjugation     CMCM diagonal shadow
       F(U_aV_b)F⁻¹=χ(ab)U_bV_(-a)    δ_x ↦ δ_(Sx), Z(Σ_g)=n²
+                |
+      1/√n-normalized cyclic unitary
+      ‖Fψ‖=‖ψ‖, ⟪Fψ,Fφ⟫=⟪ψ,φ⟫
 ```
 
 The vertical phrase “shared quarter-turn” means equality of the explicitly
@@ -406,9 +422,10 @@ selected case has all five certificates:
 5. checked comparison maps joining those four layers.
 
 The corridor supplies a mathematical invariant-model calculation, a local
-quantum-algebraic certificate, a finite linear-equivalence comparison, and an
-ordinary phase-forgetting TQFT shadow. It does not yet supply the geometric,
-operational, higher-topological, or full comparison certificates.
+quantum-algebraic certificate, a narrow finite-cyclic-register operational
+certificate, and an ordinary phase-forgetting TQFT shadow. It does not yet
+supply the actual geometric provenance, the higher-topological certificate,
+or the full comparison joining the selected layers.
 
 ### `QFMT-QTORUS-001`
 
@@ -519,7 +536,8 @@ This branch does not claim:
   Dijkgraaf--Witten theory; or
 - that the higher categorical theory supplies QFMT's finite anyon wall,
   encoding, circuit, device, or current geometric Fourier--Mukai theorem;
-- that the finite DFT theorem has a proved unitary normalization or an
-  operational realization; or
+- that the proved finite cyclic-register unitary supplies the selected
+  quantum-double label encoding, geometric comparison, circuit, device,
+  defect, or topological protection; or
 - that the Abelian QFM Corridor is a fully realized selected-case QFMT or a
   promotion of Rung 1 or Rung 2.

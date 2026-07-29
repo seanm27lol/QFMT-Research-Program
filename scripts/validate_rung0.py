@@ -89,12 +89,13 @@ REQUIRED_LEDGER_CLAIM_IDS = REQUIRED_SPEC_CLAIM_IDS | {
     "QFMT-CHECK-001",
     "QFMT-QTORUS-ALG-001",
     "QFMT-FINDFT-001",
+    "QFMT-FINQFT-001",
     "QFMT-CMCMFIN-001",
 }
 
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 EXPECTED_UV_LOCK_SHA256 = "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
-EXPECTED_PLAN_PDF_SHA256 = "597b9fc0f34f22b498160eb7bb6e55fe19f7aabeb9bd2269dc2f1176955f18b0"
+EXPECTED_PLAN_PDF_SHA256 = "5c0584e4b3d0602a57b83641dafe0373f284c3d80e894bd9f8c597f858b80613"
 EXPECTED_SOURCE_DATE_EPOCH = "1784937600"
 
 FORBIDDEN_LEAN = re.compile(
@@ -397,10 +398,11 @@ for lean_verified_id in (
     "QFMT-COHFM-001",
     "QFMT-QTORUS-ALG-001",
     "QFMT-FINDFT-001",
+    "QFMT-FINQFT-001",
     "QFMT-CMCMFIN-001",
 ):
     if status_by_id.get(lean_verified_id) != "Lean-verified":
-        fail(f"{lean_verified_id} must have Lean-verified status in ledger v0.5")
+        fail(f"{lean_verified_id} must have Lean-verified status in ledger v0.6")
 if status_by_id.get("QFMT-CHECK-001") != "Verified computation":
     fail("QFMT-CHECK-001 must retain its Verified computation status")
 for speculative_id in (

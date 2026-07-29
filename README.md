@@ -57,7 +57,7 @@ elliptic-double/invariant comparison and the higher CMCM shadow still require
 separate constructions. It neither upgrades the finite QFMT ladder nor
 completes CMCM's geometric bordism comparison.
 
-The first **Abelian QFM Corridor** preview now supplies four narrower,
+The first **Abelian QFM Corridor** preview now supplies five narrower,
 Lean-verified links:
 
 - an integral exterior-algebra Poincaré-kernel calculation sends
@@ -72,6 +72,11 @@ Lean-verified links:
   \(F(U_aV_b)F^{-1}=\chi(ab)U_bV_{-a}\), including checked \(n=2\) and \(n=3\)
   benchmarks, an odd-modulus quadratic-phase coefficient, and its
   even-modulus obstruction; and
+- on the explicit Hilbert space
+  \(\ell^2(\mathbb Z/n\mathbb Z)=\mathrm{EuclideanSpace}_{\mathbb C}
+  (\mathbb Z/n\mathbb Z)\), the \(1/\sqrt n\)-normalized positive-exponent
+  Fourier matrix is unitary, preserves norms and inner products, and obeys
+  the same phased Weyl conjugation law; and
 - for every nonzero modulus, the coordinate rotation relabels CMCM's finite
   diagonal Frobenius basis, induces an isomorphism of its interpreted
   algebraic symmetric theory, and leaves every connected genus-word value
@@ -80,17 +85,22 @@ Lean-verified links:
 These are comparison-compatible algebraic shadows, not a fully realized
 QFMT. The exterior calculation does not construct the derived
 Fourier--Mukai functor, the quantum torus is not the general nonabelian
-quantum geometric Langlands equivalence, the finite DFT is not claimed
-unitary under the chosen algebraic normalization, and the CMCM model is an
-ordinary algebraic TQFT that forgets the quantum phase. The exact CMCM
+quantum geometric Langlands equivalence, and the CMCM model is an ordinary
+algebraic TQFT that forgets the quantum phase. The normalized finite Fourier
+module supplies a narrow finite-Hilbert-space operational certificate for
+that declared cyclic register. It does not supply the selected geometric
+Fourier--Mukai provenance, the \(D(\mathbb Z_2)\) label comparison, a compiled
+circuit, a physical realization, or topological protection. The exact CMCM
 revision is recorded by the QFMT Lake dependency.
 
 The phrase **Fully Realized Selected-Case QFMT** is reserved until one
 selected case has all five certificates: mathematical/geometric, quantum
 algebraic, operational, topological, and comparison. The corridor presently
-contains rigorous parts of the first two and a narrow ordinary-TQFT
-comparison shadow; it has no operational or higher-topological certificate.
-Rung 1 therefore remains `RECLASSIFY`, and Rung 2 remains locked.
+contains rigorous parts of the first two, a finite-model operational
+certificate, and a narrow ordinary-TQFT comparison shadow. It still lacks the
+geometric provenance, higher-topological certificate, and full comparison
+that would connect those pieces into one selected-case QFMT. Rung 1 therefore
+remains `RECLASSIFY`, and Rung 2 remains locked.
 
 ## Checkpoint artifacts
 
@@ -116,6 +126,9 @@ Rung 1 therefore remains `RECLASSIFY`, and Rung 2 remains locked.
   decategorification boundary with CMCM.
 - [Rung-1 gate](reviews/rung-1-gate.md) -- algebraic-release evidence and the
   `RECLASSIFY` decision.
+- [Finite cyclic-register unitary
+  gate](reviews/finite-unitary-qft-gate.md) -- semantic and axiom review for
+  the narrow `QFMT-FINQFT-001` operational certificate.
 - [Exact checker](models/elliptic/CHECKS.md) -- frozen vectors, exhaustive
   finite checks, and trust boundary.
 - [Research plan](QFMT_Project_Plan.pdf) -- compiled program report; source is

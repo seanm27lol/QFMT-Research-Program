@@ -25,7 +25,7 @@ PROJECT_LEAN_FILES = [
 GATE_DIGEST = re.compile(r"Reviewed content digest: `sha256:([0-9a-f]{64})`")
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 EXPECTED_UV_LOCK_SHA256 = "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
-EXPECTED_CMCM_REV = "5a40a4091c02b72055f8a79801b84126a1ebd23b"
+EXPECTED_CMCM_REV = "007cff2220e06ab1fdf1d18a367c38e2e23b03fd"
 
 REQUIRED = [
     "formal/QFMT/EllipticGeometry.lean",
@@ -36,6 +36,7 @@ REQUIRED = [
     "formal/QFMT/PoincareCohomology.lean",
     "formal/QFMT/QuantumTorus.lean",
     "formal/QFMT/FiniteFourier.lean",
+    "formal/QFMT/FiniteFourierUnitary.lean",
     "formal/QFMT/FiniteFrobeniusShadow.lean",
     "formal/AXIOM_AUDIT.md",
     "models/elliptic/reference.py",
@@ -48,6 +49,7 @@ REQUIRED = [
     "spec/CATEGORIFIED_LANGLANDS_HORIZON.md",
     "spec/CLAIM_LEDGER.md",
     "reviews/abelian-qfm-corridor-gate.md",
+    "reviews/finite-unitary-qft-gate.md",
     "reviews/rung-1-gate.md",
 ]
 
@@ -84,6 +86,11 @@ HEADLINE_DECLARATIONS = [
     "modThree_fourier_conj_U",
     "oddPhaseCoefficient_spec",
     "even_no_phaseCoefficient",
+    "normalizedFiniteFourierMatrix_conjTranspose_mul",
+    "normalizedFiniteFourierMatrix_mem_unitaryGroup",
+    "unitaryFiniteFourier_norm",
+    "unitaryFiniteFourier_inner",
+    "unitaryFiniteFourier_conj_weyl",
     "reduceLattice_quantumFourierRotate",
     "finitePoincare_relabel_basis",
     "finiteFrobeniusShadow_Z_genus_eq_smul_id",
@@ -230,6 +237,7 @@ required_statuses = {
     "QFMT-COHFM-001": "Lean-verified",
     "QFMT-QTORUS-ALG-001": "Lean-verified",
     "QFMT-FINDFT-001": "Lean-verified",
+    "QFMT-FINQFT-001": "Lean-verified",
     "QFMT-CMCMFIN-001": "Lean-verified",
     "QFMT-STDEF-001": "Speculation",
     "QFMT-RRFM-001": "Speculation",
@@ -297,11 +305,26 @@ for marker in (
     "QFMT-COHFM-001",
     "QFMT-QTORUS-ALG-001",
     "QFMT-FINDFT-001",
+    "QFMT-FINQFT-001",
     "QFMT-CMCMFIN-001",
     "No `sorryAx` or custom project axiom",
 ):
     if marker not in corridor_gate:
         fail(f"corridor gate is missing boundary marker: {marker}")
+
+unitary_gate = (ROOT / "reviews/finite-unitary-qft-gate.md").read_text(
+    encoding="utf-8"
+)
+for marker in (
+    "Release decision: **ACCEPTED AS A NARROW FINITE-REGISTER OPERATIONAL CERTIFICATE**",
+    "QFMT-FINQFT-001",
+    "Rung-1 decision: **RECLASSIFY (UNCHANGED)**",
+    "Rung-2 status: **LOCKED**",
+    "does not upgrade `QFMT-REAL-001`",
+    "No `sorryAx` or custom project axiom",
+):
+    if marker not in unitary_gate:
+        fail(f"finite-unitary gate is missing boundary marker: {marker}")
 
 digest = audited_content_digest()
 if args.allow_pending:

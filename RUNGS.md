@@ -29,16 +29,18 @@ categorified-Langlands and quantum-Fourier horizon is registered in
 `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; it likewise creates no bypass around
 the geometric Rung-1 gate.
 
-An **Abelian QFM Corridor** preview now joins four Lean-verified algebraic
-results across those parallel branches: the integral cohomological
+An **Abelian QFM Corridor** preview now joins five Lean-verified results
+across those parallel branches: the integral cohomological
 Poincaré-kernel formula, an exact quantum-torus \(S\)-automorphism, exact
-algebraically normalized finite DFT/Weyl conjugation, and a CMCM finite
-diagonal Frobenius shadow of the same label rotation. This is a useful
-vertical comparison slice, not a rung promotion. It does not construct the
-derived geometric transform, a unitary or physical operational transform,
-factorization-homology theory, higher Langlands equivalence, topological
-defect, or smooth bordism category. Accordingly Rung 1 remains
-`RECLASSIFY`, Rung 2 remains locked, and no existing gate decision changes.
+algebraically normalized finite DFT/Weyl conjugation, its independently
+proved \(1/\sqrt n\)-normalized unitary on the explicit cyclic Hilbert space,
+and a CMCM finite diagonal Frobenius shadow of the same label rotation. This
+is a useful vertical comparison slice, not a rung promotion. It does not
+construct the derived geometric transform, the selected quantum-double label
+comparison, a circuit or physical implementation, factorization-homology
+theory, higher Langlands equivalence, topological defect, or smooth bordism
+category. Accordingly Rung 1 remains `RECLASSIFY`, Rung 2 remains locked, and
+no existing gate decision changes.
 
 ## Five-certificate release vocabulary
 
@@ -57,10 +59,12 @@ selected case carrying all five certificates below:
    equivalence.
 3. **Operational certificate:** an explicit finite encoding and a
    unitary, isometric, or CPTP process implement the stated transform on the
-   declared domain. The exact finite DFT/Weyl theorem is an algebraically
-   normalized complex-linear equivalence; without a proved unitary
-   normalization and operational comparison, this certificate is not
-   present.
+   declared domain. `FiniteFourierUnitary.lean` now supplies this certificate
+   for the narrow positive-exponent Fourier transform on
+   `EuclideanSpace ℂ (ZMod n)`: its \(1/\sqrt n\)-normalized matrix is unitary
+   and obeys the exact Weyl law. This does not establish the separate
+   geometric, quantum-double-label, circuit, physical, or topological
+   comparisons required by the full selected-case program.
 4. **Topological certificate:** the relevant geometric bordism,
    factorization-homology, or defect gluing theorem is constructed at its
    actual categorical level. An ordinary CMCM Frobenius theory is not this
@@ -743,8 +747,16 @@ F(U_aV_b)F^{-1}=\chi(ab)U_bV_{-a}.
 
 It checks the \(n=2\) and sign-sensitive \(n=3\) benchmarks and proves that a
 coefficient \(c\) with \(2c=-1\) exists for odd moduli and cannot exist for
-even moduli. The chosen inverse DFT is normalized algebraically. No unitary,
-circuit, defect, or hardware claim follows.
+even moduli. The chosen inverse DFT is normalized algebraically.
+
+`formal/QFMT/FiniteFourierUnitary.lean` then changes to the explicit finite
+Hilbert space `EuclideanSpace ℂ (ZMod n)`, normalizes the same
+positive-exponent matrix by \(1/\sqrt n\), proves that matrix unitary, bundles
+it as a linear isometry equivalence, proves norm and inner-product
+preservation, and transports the exact phased Weyl conjugation law. This is a
+narrow finite-model operational certificate. It is not a circuit, hardware
+implementation, selected \(D(\mathbb Z_2)\) label comparison, topological
+defect, or geometric Fourier--Mukai realization.
 
 ### LG-3 — CMCM-compatible ordinary shadow
 

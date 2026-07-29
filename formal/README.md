@@ -15,7 +15,7 @@ interface in `QFMT/Specification.lean`. Rung 1 adds:
   identities; and
 - `QFMT/EllipticChargeExamples.lean`: frozen edge and sign examples.
 
-The parallel **Abelian QFM Corridor** preview adds four modules:
+The parallel **Abelian QFM Corridor** preview adds five modules:
 
 - `QFMT/PoincareCohomology.lean`: an integral exterior-algebra kernel,
   determinant-based coefficient extraction, source-fiber integration, and
@@ -30,6 +30,10 @@ The parallel **Abelian QFM Corridor** preview adds four modules:
   character phase, modulus-two and modulus-three benchmarks, and the
   existence of the quadratic rephasing coefficient precisely at odd
   moduli; and
+- `QFMT/FiniteFourierUnitary.lean`: the explicit Hilbert space
+  `EuclideanSpace ℂ (ZMod n)`, the `1 / √n` positive-exponent matrix, its
+  unitary-group and linear-isometry packaging, norm and inner-product
+  preservation, and exact phased Weyl conjugation; and
 - `QFMT/FiniteFrobeniusShadow.lean`: the cross-repository interface to CMCM's
   finite diagonal Frobenius datum, including rotation of delta-basis labels,
   the induced interpreted-theory isomorphism, and connected genus-word value
@@ -40,11 +44,15 @@ These files deliberately do not claim construction of a projective elliptic
 scheme, Picard dual, normalized Poincaré bundle, derived integral transform,
 or numerical `K`-group. The corridor files also do not construct
 factorization homology, a quantum-Betti equivalence, a topological defect, or
-a geometric smooth bordism comparison. `finiteFourier` is an exact complex
-linear equivalence under Mathlib's algebraic inverse-DFT normalization; this
-module does not prove a unitary normalization or physical realization. In
-particular, the finite Frobenius shadow remembers the rotation of labels and
-deliberately forgets the central quantum-torus/finite-Weyl phase.
+a geometric smooth bordism comparison. `finiteFourier` remains an exact
+complex-linear equivalence under Mathlib's algebraic inverse-DFT
+normalization. The separate `unitaryFiniteFourier` construction proves a
+narrow operational certificate on its declared finite cyclic Hilbert space;
+it does not construct the geometric Fourier--Mukai provenance, selected
+quantum-double label comparison, circuit, hardware process, or topological
+protection. In particular, the finite Frobenius shadow remembers the rotation
+of labels and deliberately forgets the central quantum-torus/finite-Weyl
+phase.
 
 `QFMT/AxiomAudit.lean` keeps the exact kernel-dependency report in the package
 build, with recorded output in `AXIOM_AUDIT.md`. The external CMCM source is

@@ -13,7 +13,7 @@ Review date: 2026-07-25
 Rung-0 release base:
 `989592f6cf8e521492d7ebf5467f056a0e323510`
 
-Reviewed content digest: `sha256:909b39c8bfd5611166c9df6735f9a88bbd407d65a8d9b884b15751b3b8b4d10d`
+Reviewed content digest: `sha256:c6f71930dd293db3eb43098fe3692e45619f4525d83d5552265afdb54ec8239a`
 
 Independent internal reviewers:
 
@@ -243,28 +243,53 @@ typed Lean results without changing the Rung-1 decision:
   diagonal Frobenius shadow imported from CMCM.
 
 The QFMT Lake package pins CMCM at immutable revision
-`5a40a4091c02b72055f8a79801b84126a1ebd23b`. The complete QFMT build,
-including the cross-repository target, completed 8,048 jobs. The expanded
+`007cff2220e06ab1fdf1d18a367c38e2e23b03fd`. The complete QFMT build,
+including the cross-repository target, completed 8,049 jobs. The expanded
 axiom audit reports only subsets of `propext`, `Classical.choice`, and
 `Quot.sound`; no declaration depends on `sorryAx` or a custom project axiom.
 
 The new release vocabulary reserves **Fully Realized Selected-Case QFMT**
 until a single selected case has mathematical/geometric, quantum-algebraic,
 operational, topological, and comparison certificates. The present corridor
-does not construct the derived geometric transform, a unitary physical
-implementation, factorization homology or defect gluing, or a structure-
-preserving comparison across all layers. The broader `QFMT-QTORUS-001` and
-`QFMT-CATDEC-001` claims therefore remain **Speculation**.
+now contains a narrow unitary finite-cyclic-register operational certificate;
+it does not construct the derived geometric transform, selected
+quantum-double label comparison, circuit or physical implementation,
+factorization homology or defect gluing, or a structure-preserving comparison
+across all layers. The broader `QFMT-QTORUS-001` and `QFMT-CATDEC-001` claims
+therefore remain **Speculation**.
 
-The v0.5 plan PDF has 22 pages and SHA-256
-`597b9fc0f34f22b498160eb7bb6e55fe19f7aabeb9bd2269dc2f1176955f18b0`.
+The v0.6 plan PDF has 22 pages and SHA-256
+`5c0584e4b3d0602a57b83641dafe0373f284c3d80e894bd9f8c597f858b80613`.
 The title page, corridor/five-certificate section, and conclusion were
-rendered and visually inspected. The dedicated evidence record is
-`reviews/abelian-qfm-corridor-gate.md`.
+rendered and visually inspected. The dedicated evidence records are
+`reviews/abelian-qfm-corridor-gate.md` and
+`reviews/finite-unitary-qft-gate.md`.
 
 The algebraic preview is accepted at its stated types. Geometric promotion
 remains blocked, the decision remains **RECLASSIFY**, and Rung 2 remains
 locked.
+
+### Finite cyclic-register unitary addendum
+
+On 2026-07-29, the corridor added `QFMT-FINQFT-001` as a separate
+**Lean-verified** claim. For every nonzero modulus, the
+\(1/\sqrt n\)-normalized positive-exponent Fourier matrix on
+`EuclideanSpace ℂ (ZMod n)` is unitary. The bundled linear isometry
+equivalence preserves norms and inner products and satisfies the exact
+phased Weyl conjugation law.
+
+This is a narrow operational certificate for that explicitly declared finite
+cyclic Hilbert space. It does not construct the selected quantum-double label
+register, label-to-state encoding, geometric comparison square, circuit,
+hardware process, physical defect, topological protection, or geometric
+Fourier--Mukai provenance. It does not upgrade `QFMT-REAL-001`.
+
+The focused source compile and full axiom audit passed. Each of the five new
+headline declarations depends only on `[propext, Classical.choice,
+Quot.sound]`; no `sorryAx` or custom project axiom appears. The dedicated
+semantic record is `reviews/finite-unitary-qft-gate.md`.
+
+The Rung-1 decision remains **RECLASSIFY**, and Rung 2 remains locked.
 
 ## Promotion blocker
 

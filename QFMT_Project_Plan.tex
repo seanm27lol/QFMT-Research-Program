@@ -39,7 +39,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\textcolor{QFMTGray}{QFMT Research Program}}
-\rhead{\textcolor{QFMTGray}{Private Working Plan v0.5}}
+\rhead{\textcolor{QFMTGray}{Private Working Plan v0.6}}
 \cfoot{\textcolor{QFMTGray}{\thepage}}
 \renewcommand{\headrulewidth}{0.3pt}
 
@@ -91,7 +91,7 @@
   \color{white}
   \vspace*{1.0cm}
 
-  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.5}
+  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.6}
 
   \vspace{1.3cm}
   {\Huge\bfseries Quantum Fourier--Mukai\\[0.18em] Transform Research Program\par}
@@ -114,8 +114,8 @@
   \vfill
   \begin{tabular}{@{}ll@{}}
     \textbf{Program lead:} & Sean Mahdavian \\
-    \textbf{Updated:} & July 28, 2026 \\
-    \textbf{Status:} & Abelian corridor preview; Rung 1 remains \code{RECLASSIFY} \\
+    \textbf{Updated:} & July 29, 2026 \\
+    \textbf{Status:} & Finite unitary corridor certificate; Rung 1 remains \code{RECLASSIFY} \\
     \textbf{Primary formal language:} & Lean 4 / Mathlib \\
     \textbf{Initial physical target:} & Finite topological codes and defects
   \end{tabular}
@@ -394,7 +394,7 @@ and realization theorem.
 
 \subsection{Abelian QFM Corridor preview and five certificates}
 
-Four placeholder-free Lean modules now form an \emph{Abelian QFM Corridor}
+Five placeholder-free Lean modules now form an \emph{Abelian QFM Corridor}
 preview:
 
 \begin{enumerate}
@@ -410,20 +410,27 @@ preview:
         \]
         for every nonzero modulus, with checked $n=2$ and sign-sensitive
         $n=3$ benchmarks and a proved odd/even boundary for solving
-        $2c=-1$; and
+        $2c=-1$;
+  \item on the explicit Hilbert space
+        $\mathrm{EuclideanSpace}_{\mathbb C}(\mathbb Z/n\mathbb Z)$, the
+        $1/\sqrt n$-normalized positive-exponent Fourier matrix is unitary,
+        preserves norms and inner products, and obeys the same phased Weyl
+        conjugation law; and
   \item the Lake-pinned CMCM finite diagonal Frobenius theory relabels
         $\delta_x$ by the same modular quarter-turn and evaluates every
         connected genus word to $n^2$ times the unit identity, including
         the explicit values $4$ and $9$ for $n=2$ and $n=3$.
 \end{enumerate}
 
-The third result is an exact complex-linear equivalence under an algebraic
-normalization; no unitary normalization or physical implementation is
-claimed. The fourth is an ordinary one-categorical algebraic TQFT shadow. It
-forgets the central phase and is not factorization homology, a defect theory,
-or a comparison with the smooth oriented bordism category. The exact CMCM
-revision is recorded by the QFMT Lake dependency in the integrated source,
-not by a copied source snapshot.
+The third result remains an exact complex-linear equivalence under an
+algebraic normalization. The fourth is a narrow operational certificate for
+the declared finite cyclic Hilbert space, not the selected quantum-double
+label encoding or comparison, a compiled circuit, a physical process, a
+defect, or topological protection. The fifth is an ordinary
+one-categorical algebraic TQFT shadow. It forgets the central phase and is not
+factorization homology, a defect theory, or a comparison with the smooth
+oriented bordism category. The exact CMCM revision is recorded by the QFMT
+Lake dependency in the integrated source, not by a copied source snapshot.
 
 The title \emph{Fully Realized Selected-Case QFMT} is reserved until one
 selected case carries all five of the following certificates:
@@ -442,11 +449,12 @@ selected case carries all five of the following certificates:
         the preceding four layers without discarding unreported structure.
 \end{enumerate}
 
-The corridor supplies rigorous pieces of the first two certificates, an exact
-finite linear-algebra comparison, and a narrow phase-forgetting ordinary-TQFT
-shadow. It does not supply the geometric, operational, higher-topological, or
-full comparison certificates. It therefore does not change the Rung-1
-\code{RECLASSIFY} decision or unlock Rung 2.
+The corridor supplies rigorous pieces of the first two certificates, a narrow
+finite-cyclic-register operational certificate, and a phase-forgetting
+ordinary-TQFT shadow. It does not supply the actual geometric provenance,
+higher-topological certificate, or full comparison joining the selected
+layers. It therefore does not change the Rung-1 \code{RECLASSIFY} decision or
+unlock Rung 2.
 
 \subsection{Existing experimental infrastructure}
 
@@ -1075,12 +1083,14 @@ structure, and current quantum hardware.
 Rung 0 supplies the specification and reproducibility contract, and the
 Rung-1 \code{RECLASSIFY} release verifies the complete algebra of the selected
 coordinate action while leaving its geometric provenance open. The immediate
-positive-rung target is still the actual Poincar\'e/numerical-$K$ bridge. The
-first finite comparison and label-level unitary remain later mathematical
-targets; a genuine anyon-permuting defect is a separate categorical target,
-and a device implementation becomes a physical and experimental target only
-after an explicit operational realization exists. Condensed mathematics,
-HMS, and D-branes then become increasingly ambitious extensions of a verified
+positive-rung target is still the actual Poincar\'e/numerical-$K$ bridge. A
+\(1/\sqrt n\)-normalized Fourier transform is now Lean-verified as a unitary
+on an explicit finite cyclic Hilbert space, including its phased Weyl
+conjugation law. The selected quantum-double label encoding and comparison
+remain later mathematical targets; a genuine anyon-permuting defect is a
+separate categorical target, and a compiled or device implementation remains
+a separate operational and experimental target. Condensed mathematics, HMS,
+and D-branes then become increasingly ambitious extensions of a verified
 spine, not unsupported starting assumptions.
 
 The new parallel string-theory branch supplies a disciplined way to build on
@@ -1101,14 +1111,15 @@ registered comparison claims remain Speculation until their exact higher
 theories, algebras, invariant extractions, and equalities are fixed.
 
 The Abelian QFM Corridor preview is the first checked vertical slice across
-these forks. Its exterior-kernel, twisted-Laurent, finite-Weyl, and CMCM
-diagonal-Frobenius results agree on the retained quarter-turn while explicitly
-tracking where the central phase is forgotten. This is meaningful progress,
-but it is not the derived geometric transform, the global nonabelian quantum
-Langlands equivalence, a unitary operational gate, a higher
-factorization-homology comparison, or a geometric-bordism theorem. The five
-certificate rule keeps the phrase ``Fully Realized Selected-Case QFMT''
-reserved until those missing bridges are actually constructed.
+these forks. Its exterior-kernel, twisted-Laurent, finite-Weyl,
+finite-cyclic-unitary, and CMCM diagonal-Frobenius results agree on the
+retained quarter-turn while explicitly tracking where the central phase is
+forgotten. This is meaningful progress, but it is not the derived geometric
+transform, the global nonabelian quantum Langlands equivalence, the selected
+quantum-double/circuit/physical realization, a higher factorization-homology
+comparison, or a geometric-bordism theorem. The five-certificate rule keeps
+the phrase ``Fully Realized Selected-Case QFMT'' reserved until those missing
+bridges are actually constructed.
 
 \clearpage
 \small

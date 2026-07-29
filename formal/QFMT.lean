@@ -7,5 +7,6 @@ import QFMT.EllipticChargeExamples
 import QFMT.PoincareCohomology
 import QFMT.QuantumTorus
 import QFMT.FiniteFourier
+import QFMT.FiniteFourierUnitary
 import QFMT.FiniteFrobeniusShadow
 import QFMT.AxiomAudit

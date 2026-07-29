@@ -203,6 +203,7 @@ flowchart TD
   FC["QFMT-FINCALC-001: modular charge action"]
   QA["QFMT-QTORUS-ALG-001: local twisted algebra"]
   FD["QFMT-FINDFT-001: finite DFT/Weyl"]
+  FU["QFMT-FINQFT-001: normalized cyclic-register unitary"]
   FS["QFMT-CMCMFIN-001: finite ordinary shadow"]
   LG1["LG1: abelian elliptic twisted-D specialization"]
   LG2["LG2: quantum-torus / elliptic-double S automorphism"]
@@ -213,6 +214,7 @@ flowchart TD
   OP["finite operational QFT"]
 
   FC --> FD
+  FD --> FU
   FC --> FS
   QA -. "same exponent rotation; separate proof" .-> FD
   QA --> FS
@@ -222,6 +224,7 @@ flowchart TD
   LG0 --> LG3
   LG3 --> LG4
   LG4 --> CD
+  FU -. "finite Fourier model only; no selected label/geometric square" .-> OP
   QF -. "requires separate encoding and realization" .-> OP
   CD -. "does not construct a quantum process" .-> OP
 ```
@@ -229,9 +232,14 @@ flowchart TD
 The first project-local algebraic target is complete: the twisted Laurent
 algebra, its explicit modular-\(S\) automorphism, and its fourth-power law are
 `QFMT-QTORUS-ALG-001`. `QFMT-FINDFT-001` proves the same charge rotation with
-the exact finite Weyl phase, while `QFMT-CMCMFIN-001` proves the corresponding
+the exact finite Weyl phase. `QFMT-FINQFT-001` normalizes that transform by
+\(1/\sqrt n\) on the explicit cyclic Hilbert space, proves unitarity, and
+retains the phased Weyl law. `QFMT-CMCMFIN-001` proves the corresponding
 finite diagonal basis relabeling and genus values after forgetting that
-phase. None discharges the broader elliptic-double invariant comparison
+phase. The new unitary is a narrow finite-model operational certificate; it
+does not supply the separately selected quantum-double label encoding,
+comparison square, circuit, physical process, or geometric provenance. None
+of these nodes discharges the broader elliptic-double invariant comparison
 `QFMT-QTORUS-001`.
 
 For the CMCM edge, choose a categorified theory \(Z\), a named
@@ -267,6 +275,7 @@ exist. Names may change only together with this graph and the claim ledger.
 | `LG1` | planned source card before any formal module | Abelian twisted-\(D\)-algebra specialization with exact polarization, twisting, and reciprocal-level convention |
 | `QFMT-QTORUS-ALG-001` | `formal/QFMT/QuantumTorus.lean` | Completed project-local twisted Laurent algebra, phase-corrected quarter-turn automorphism, and power law; no elliptic-double identification |
 | `QFMT-FINDFT-001` | `formal/QFMT/FiniteFourier.lean` | Completed algebraically normalized inverse-DFT/Weyl conjugation, \(n=2,3\) benchmarks, and odd/even phase boundary; no unitary or operational claim |
+| `QFMT-FINQFT-001` | `formal/QFMT/FiniteFourierUnitary.lean` | Completed \(1/\sqrt n\)-normalized unitary on `EuclideanSpace ℂ (ZMod n)`, norm/inner-product preservation, and exact phased Weyl conjugation; finite cyclic-register certificate only, with no selected label/geometric/circuit/physical comparison |
 | `QFMT-CMCMFIN-001` | `formal/QFMT/FiniteFrobeniusShadow.lean` plus the Lake-pinned CMCM dependency | Completed finite delta-basis relabeling and connected genus value \(n^2\); ordinary phase-forgetting TQFT shadow only |
 | `LG2`, `QFMT-QTORUS-001` | planned exact elliptic-double/invariant comparison | Brochier--Jordan source object, hypotheses, invariant extraction, and comparison with the project-local algebra; no finite Hilbert-space or circuit semantics |
 | `LG3`, `LG4`, `QFMT-CATDEC-001` | planned cross-project comparison specification | Exact higher theory, one-categorical codimension/truncation sector, induced ordinary functor, symmetric-monoidal shadow, pinned CMCM source comparison, extracted Frobenius datum, and monoidal natural isomorphism |

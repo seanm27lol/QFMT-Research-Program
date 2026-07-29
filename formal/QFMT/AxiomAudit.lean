@@ -3,6 +3,7 @@ import QFMT.EllipticChargeExamples
 import QFMT.PoincareCohomology
 import QFMT.QuantumTorus
 import QFMT.FiniteFourier
+import QFMT.FiniteFourierUnitary
 import QFMT.FiniteFrobeniusShadow
 
 /-!
@@ -50,6 +51,11 @@ ordinary package build and in CI.
 #print axioms QFMT.modThree_fourier_conj_U
 #print axioms QFMT.oddPhaseCoefficient_spec
 #print axioms QFMT.even_no_phaseCoefficient
+#print axioms QFMT.normalizedFiniteFourierMatrix_conjTranspose_mul
+#print axioms QFMT.normalizedFiniteFourierMatrix_mem_unitaryGroup
+#print axioms QFMT.unitaryFiniteFourier_norm
+#print axioms QFMT.unitaryFiniteFourier_inner
+#print axioms QFMT.unitaryFiniteFourier_conj_weyl
 #print axioms QFMT.reduceLattice_quantumFourierRotate
 #print axioms QFMT.finitePoincare_relabel_basis
 #print axioms QFMT.finiteFrobeniusShadow_Z_genus_eq_smul_id

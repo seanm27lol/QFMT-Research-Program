@@ -1,6 +1,6 @@
 # QFMT Claim Ledger
 
-Version: 0.5
+Version: 0.6
 
 Specification: [`../QFMT-SPEC.md`](../QFMT-SPEC.md)
 
@@ -56,6 +56,15 @@ shadow. None upgrades the broader `QFMT-QTORUS-001`,
 `QFMT-CATDEC-001`, `QFMT-FM-001`, or any operational/topological claim.
 Rung 1 remains `RECLASSIFY`, and Rung 2 remains locked.
 
+Ledger version 0.6 adds `QFMT-FINQFT-001`. For every nonzero modulus, the
+positive-exponent \(1/\sqrt n\) Fourier matrix on the explicit cyclic Hilbert
+space is now proved unitary and its bundled linear isometry obeys the exact
+phased Weyl conjugation law. This is a narrow finite-register operational
+certificate. It does not construct the selected quantum-double label
+encoding, comparison square, circuit, hardware realization, topological
+defect, or geometric Fourier--Mukai provenance; it does not upgrade
+`QFMT-REAL-001`, change the Rung-1 decision, or unlock Rung 2.
+
 ## Ledger
 
 | Stable ID | Exact claim | Status | Current evidence artifact | Dependencies | Falsification or upgrade gate |
@@ -84,6 +93,7 @@ Rung 1 remains `RECLASSIFY`, and Rung 2 remains locked.
 | `QFMT-CMCMDEF-001` | A defect-decorated extension of the pinned CMCM cobordism source admits a packaged theory in which the selected T-duality defect has the declared cohomological or RR-field action. | **Speculation** | Integration contract only in `spec/STRING_T_DUALITY_BRANCH.md`; the current CMCM source has no such decorations | `QFMT-STDEF-001` or `QFMT-RRFM-001`, plus a newly defined decorated source | **Falsify:** required region/line/junction data, gluing, or comparison cannot be typed. Upgrade to `Conjecture`: pin CMCM and define the decorated source, target, defect label, functor, and charge-action proposition. Existing `TQFT2d` packaging alone is insufficient. |
 | `QFMT-QTORUS-ALG-001` | For a commutative ring \(R\) and a unit \(q\), the project-local finite-support twisted Laurent algebra on \(\mathbb Z^2\), with \(e_{(a,b)}e_{(c,d)}=q^{-bc}e_{(a+c,b+d)}\), has an \(R\)-algebra automorphism \(e_{(a,b)}\mapsto q^{ab}e_{(b,-a)}\); it sends \(U\) to \(e_{(0,-1)}\), sends \(V\) to \(U\), and its fourth power is the identity. | **Lean-verified** | `QFMT.QuantumTorus.U_mul_V`, `quantumFourier`, `quantumFourier_monomial`, `quantumFourier_U`, `quantumFourier_V`, and `quantumFourier_fourth` in `formal/QFMT/QuantumTorus.lean`; focused pinned build and standard-axiom audit | none; this is the explicitly defined project-local algebra | **Falsify/downgrade:** associativity, cocycle compatibility, invertibility, a generator image, or the fourth-power theorem fails under the pins. This claim does not identify the algebra with a Brochier--Jordan elliptic double, a factorization-homology value, a finite-dimensional Hilbert-space QFT, or a physical process. |
 | `QFMT-FINDFT-001` | For every nonzero modulus \(n\), Mathlib's algebraically normalized positive-exponent inverse DFT on complex functions over \(\mathbb Z/n\mathbb Z\) satisfies \(F(U_aV_b)F^{-1}=\chi(ab)U_bV_{-a}\); the generator laws hold at \(n=2,3\), and a coefficient \(c\) with \(2c=-1\) exists for odd \(n\) but not for even \(n\). | **Lean-verified** | `QFMT.finiteFourier_weyl_intertwining`, `finiteFourier_conj_weyl`, `finiteFourier_conj_U`, `finiteFourier_conj_V`, the modulus-two/three benchmarks, `oddPhaseCoefficient_spec`, and `even_no_phaseCoefficient` in `formal/QFMT/FiniteFourier.lean`; focused pinned build | `QFMT-FINCALC-001` for the shared coordinate action | **Falsify/downgrade:** the character phase, conjugated exponents, benchmark signs, or odd/even arithmetic fails under the pins. This is an exact finite linear-algebra result; no unitary normalization, physical encoding, circuit, defect, or hardware implementation is claimed. |
+| `QFMT-FINQFT-001` | For every nonzero modulus \(n\), the positive-exponent \(1/\sqrt n\) Fourier matrix on `EuclideanSpace ℂ (ZMod n)` is unitary; its bundled linear-isometry equivalence preserves norms and inner products and conjugates the transported ordered Weyl maps by \(F(U_aV_b)F^{-1}=\chi(ab)U_bV_{-a}\). | **Lean-verified** | `QFMT.normalizedFiniteFourierMatrix_conjTranspose_mul`, `normalizedFiniteFourierMatrix_mem_unitaryGroup`, `unitaryFiniteFourier_norm`, `unitaryFiniteFourier_inner`, and `unitaryFiniteFourier_conj_weyl` in `formal/QFMT/FiniteFourierUnitary.lean`; focused pinned build and standard-axiom audit | `QFMT-FINDFT-001` for the established algebraic Weyl law and `QFMT-FINCALC-001` for the charge action | **Falsify/downgrade:** the normalization, unitary identity, norm/inner-product law, central phase, or conjugated exponents fail under the pins. This is a narrow finite-cyclic-register operational certificate; it does not construct the selected \(D(\mathbb Z_2)\) label register, label-to-state encoding, comparison square, compiled circuit, hardware process, physical defect, topological protection, or geometric Fourier--Mukai provenance, and it does not upgrade `QFMT-REAL-001`. |
 | `QFMT-CMCMFIN-001` | For every nonzero modulus \(n\), the finite charge rotation relabels the delta basis of CMCM's diagonal Frobenius datum, induces its interpreted algebraic symmetric-theory automorphism, and every connected genus word evaluates to \(n^2\) times the unit identity; the checked \(n=2\) and \(n=3\) values are \(4\) and \(9\). | **Lean-verified** | `QFMT.reduceLattice_quantumFourierRotate`, `finitePoincareFrobeniusIso`, `finitePoincareInterpretedIso`, `finitePoincare_relabel_basis`, `finiteFrobeniusShadow_Z_genus_eq_smul_id`, and the modulus-two/three theorems in `formal/QFMT/FiniteFrobeniusShadow.lean`; CMCM is imported through the QFMT Lake dependency, whose revision pin is authoritative in the integrated tree | `QFMT-FINCALC-001`, `QFMT-QTORUS-ALG-001`, and CMCM's finite diagonal Frobenius API | **Falsify/downgrade:** the cross-repository pinned build fails, basis relabeling differs from the modular charge action, or a genus evaluation differs. This ordinary algebraic TQFT shadow forgets the central quantum phase and does not prove a higher categorical, geometric-bordism, defect, or operational comparison. |
 | `QFMT-QTORUS-001` | For a frozen quasitriangular Hopf algebra, elliptic double, punctured-torus mapping-class lift, and invariant extraction, the Brochier--Jordan quantum Fourier automorphism induces the selected QFMT matrix or a precisely stated deformation of it. | **Speculation** | Initial literature/type boundary in `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; the exact LG-0 audit, algebra, extraction, and comparison are not selected locally | future completed exact LG-0 source/type audit | **Falsify:** the induced action is ill-typed or differs from the stated matrix/deformation. Upgrade to `Conjecture`: fix the ground ring, Hopf/ribbon/factorizability hypotheses, exact automorphism, invariant, bases, \(q\)-specialization, and equality. A shared modular-\(S\) symbol and the phrase “quantum Fourier” are insufficient. |
 | `QFMT-CATDEC-001` | A selected higher character-stack or quantum-character-stack theory admits an explicit one-categorical codimension/truncation sector, induced ordinary functor, and symmetric-monoidal invariant-extraction functor whose gluing maps compare, through a monoidal natural isomorphism, with the ordinary CMCM algebraic surface theory generated by the extracted commutative Frobenius datum. | **Speculation** | Typed theorem template and strict nonclaims in `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; no higher theory, one-categorical sector, induced functor, shadow, source comparison, or common target is constructed locally | a pinned CMCM source plus selected higher theory and completed exact LG-0 audit | **Falsify:** no such sector/functor exists, gluing is not preserved, or the comparison is ill-typed. Upgrade to `Conjecture`: fix \(Z\), the codimension/hom-category truncation or dimensional reduction, \(Z_1\), symmetric-monoidal shadow, source comparison, target, extracted datum, and natural-isomorphism proposition. CMCM's universal property classifies an ordinary shadow but cannot construct these inputs. |
@@ -150,7 +160,7 @@ QFMT-QTORUS-ALG-001 ---- exponent rotation ----+
                                                |
 QFMT-FINCALC-001 -------- finite reduction ----+--> QFMT-CMCMFIN-001
             |
-            +--------------> QFMT-FINDFT-001
+            +--------------> QFMT-FINDFT-001 --> QFMT-FINQFT-001
 
 source/type audit --> QFMT-QTORUS-001 --> selected invariant comparison
         |
@@ -159,12 +169,14 @@ source/type audit --> QFMT-QTORUS-001 --> selected invariant comparison
 
 The first two rows form the Abelian QFM Corridor's narrow algebraic shadow;
 the `QFMT-CMCMFIN-001` edge forgets the quantum coefficient phase. It is not
-the higher comparison requested by `QFMT-CATDEC-001`. The latter edges still
-require selected elliptic doubles or higher categories, source comparisons,
-and invariant-extraction functors. None points directly to
-`QFMT-LAB-001`, `QFMT-REAL-001`, or `QFMT-COMP-001`. In particular, a quantum
-Fourier automorphism or a 2-Fourier--Mukai equivalence is not a finite
-quantum-computing QFT without a separate encoding and
+the higher comparison requested by `QFMT-CATDEC-001`. `QFMT-FINQFT-001`
+supplies a unitary on its explicit cyclic Hilbert space, but has no edge to
+the separately selected quantum-double label register, geometric transform,
+compiler, defect, or hardware process. The latter edges still require
+selected elliptic doubles or higher categories, source comparisons, and
+invariant-extraction functors. In particular, neither a quantum Fourier
+automorphism nor a 2-Fourier--Mukai equivalence becomes a finite
+quantum-computing QFT without its own explicit encoding and
 unitarity/isometry/CPTP theorem.
 
 `QFMT-LAB-001` can be completed as a formal label-register result without
@@ -193,6 +205,7 @@ claim.
 | 2026-07-28 | `QFMT-QTORUS-ALG-001` | unregistered | **Lean-verified** | `formal/QFMT/QuantumTorus.lean`; exact twisted-Laurent algebra automorphism, generator images, and fourth-power law |
 | 2026-07-28 | `QFMT-FINDFT-001` | unregistered | **Lean-verified** | `formal/QFMT/FiniteFourier.lean`; exact algebraically normalized DFT/Weyl conjugation, \(n=2,3\) benchmarks, and odd/even phase-coefficient boundary |
 | 2026-07-28 | `QFMT-CMCMFIN-001` | unregistered | **Lean-verified** | `formal/QFMT/FiniteFrobeniusShadow.lean`; pinned cross-repository finite diagonal basis relabeling and genus-word evaluations; phase-forgetting ordinary shadow only |
+| 2026-07-29 | `QFMT-FINQFT-001` | unregistered | **Lean-verified** | `formal/QFMT/FiniteFourierUnitary.lean`; exact \(1/\sqrt n\)-normalized unitary cyclic-register Fourier transform, norm/inner-product preservation, and phased Weyl conjugation |
 
 Future rows are append-only. If a claim changes materially, allocate a new
 stable ID or version the exact statement rather than silently rewriting its
