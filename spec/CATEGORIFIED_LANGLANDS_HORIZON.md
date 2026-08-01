@@ -292,7 +292,7 @@ algebraic Cob₂ words
 Its `TQFT2d` record packages an ordinary functor together with strong
 monoidal and braided structure. The source is an algebraic presentation, and
 the target is a one-category. At the QFMT-pinned CMCM revision
-`e370a0192454341e89fda716e1e503fd530f4a68`, the geometric prelude now
+`7fd53c60217c271436168e42e56bfb594efc0064`, the geometric prelude now
 includes smooth tangent-orientation data, a verified
 boundary-parametrized cylinder, a homeomorphism from the stored
 parametrization to the model-theoretic boundary, a bundled smooth
@@ -302,12 +302,13 @@ compact pushout in `TopCat` of two collared cobordisms along their common
 parametrized seam. The canonical inclusions are injective; cross-piece
 equalities are exactly the unique seam identifications; the outer boundary is
 injective; and the descent, uniqueness, collar-zero, and seam-orientation
-laws are proved.
+laws are proved. The glued carrier is compact, Hausdorff, and second
+countable.
 
 Those collars are supplied as fields of bundled data. CMCM does not yet
 prove that every compact surface admits one, construct a collar for its
 cylinder, give the model-theoretic boundary subtype a smooth-manifold
-structure, prove the topological pushout Hausdorff or locally Euclidean,
+structure, prove the topological pushout locally Euclidean with boundary,
 equip it with a compatible smooth structure, prove smooth composition,
 identity, or associativity laws, form a diffeomorphism-class bordism category,
 or compare that geometric source with its algebraic
@@ -411,6 +412,21 @@ one-categorical Frobenius theory, receives labels rather than a
 factorization-homology category, and forgets the central coefficient phase in
 both the quantum-torus and finite Weyl formulas.
 
+There is also a distinct checked ordinary-topological sewing result.
+`formal/QFMT/TopologicalChargeGluing.lean` uses CMCM's compact Hausdorff
+second-countable seam pushout to identify continuous fields valued in the
+discrete modular charge space with pairs of continuous fields on the pieces
+that agree on the seam. The restriction/gluing equivalence is equivariant for
+the finite Poincaré quarter-turn, and the discrete integral-to-modular
+reduction square remains compatible after sewing, including the `ZMod 0`
+edge case.
+
+This is `QFMT-CMCMGLUE-001`, not `QFMT-CATDEC-001` or
+`QFMT-CMCMDEF-001`. It is the universal mapping property of an ordinary
+`TopCat` pushout with a discrete target. It is not factorization homology, a
+smooth gluing theorem, a defect or state-space TQFT, geometric
+Fourier--Mukai provenance, or the program's topological certificate.
+
 ### `QFMT-CATDEC-001`
 
 **Speculation.** A selected higher character-stack or quantum-character-stack
@@ -457,6 +473,10 @@ T_F(r+dω)=d-rω̂                      S_q(e_(a,b))=q^(ab)e_(b,-a)
 
  formal label register H_lab(n)=ℓ²(A_n), dimension n²
  QFMT-LAB-001: Conjecture; no encoding arrow from H_cyc(n)
+
+ separate ordinary-topological precursor:
+ Cont(CMCM seam pushout, A_n) ≃ seam-compatible fields on the pieces
+ restriction/gluing commutes with S_n and integral-to-modular reduction
 ```
 
 The vertical phrase “shared quarter-turn” means equality of the explicitly
@@ -476,9 +496,11 @@ selected case has all five certificates:
 
 The corridor supplies a mathematical invariant-model calculation, a local
 quantum-algebraic certificate, a narrow finite-cyclic-register operational
-certificate, and an ordinary phase-forgetting TQFT shadow. It does not yet
-supply the actual geometric provenance, the higher-topological certificate,
-or the full comparison joining the selected layers.
+certificate, an ordinary phase-forgetting TQFT shadow, and a narrow
+discrete-field topological sewing precursor. The last result is not the
+topological certificate in item 4. The corridor does not yet supply the actual
+geometric provenance, the higher-topological certificate, or the full
+comparison joining the selected layers.
 
 ### `QFMT-QTORUS-001`
 
@@ -495,7 +517,7 @@ invariant, bases, \(q\)-specialization, and equality. A shared
 ## 5. Evidence-gated research fork
 
 ```text
-checked algebraic corridor preview
+checked Abelian corridor preview
   |-- QFMT-COHFM-001
   |-- QFMT-QTORUS-ALG-001
   |-- QFMT-FINDFT-001
@@ -504,7 +526,8 @@ checked algebraic corridor preview
   |-- QFMT-QDMODDATA-001
   |-- QFMT-QDCOORD-001
   |-- QFMT-QDCHECK-001
-  `-- QFMT-CMCMFIN-001
+  |-- QFMT-CMCMFIN-001
+  `-- QFMT-CMCMGLUE-001
 
 LG-0  source/type audit for the broader literature comparisons
   |
@@ -599,9 +622,12 @@ This branch does not claim:
   comparison, circuit, device, defect, or topological protection;
 - that the bundled CMCM collar interface proves collar existence for every
   compact surface, constructs a collared cylinder, proves its compact
-  topological seam pushout Hausdorff or smooth, supplies smooth composition
-  or a geometric bordism category, or compares that category with the
-  algebraic source; or
+  Hausdorff second-countable topological seam pushout locally Euclidean or
+  smooth, supplies smooth composition or a geometric bordism category, or
+  compares that category with the algebraic source;
+- that sewing continuous discrete modular-charge fields across that pushout
+  is factorization homology, a defect or state-space TQFT, geometric
+  Fourier--Mukai provenance, or a completed topological certificate; or
 - that the Abelian QFM Corridor is a fully realized selected-case QFMT or a
   promotion of Rung 1 or Rung 2.
 

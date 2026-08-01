@@ -83,13 +83,17 @@ compatible tangent orientations, a topological boundary identification, and
 chosen-collar neighborhood and orientation-compatibility data. It also
 constructs the compact `TopCat` pushout of two collared cobordisms along their
 parametrized seam, proves the exact seam identifications, retains injective
-outer boundary data, and exposes the pushout descent/uniqueness API. It still
-proves no collar-existence theorem, Hausdorff or smooth structure on that
-pushout, smooth composition, geometric cobordism category, or comparison with
-such a category. This horizon neither upgrades the finite QFMT ladder nor
-completes that geometric bordism program.
+outer boundary data, exposes the pushout descent/uniqueness API, and proves
+that the glued carrier is Hausdorff and second countable. QFMT now uses that
+API to sew continuous fields valued in the discrete modular charge space,
+with an exact restriction/gluing equivalence equivariant for the finite
+Poincaré quarter-turn and compatible with integral-to-modular reduction. CMCM
+still proves no general collar-existence theorem, local-Euclidean-with-boundary
+or compatible smooth structure on the pushout, smooth composition, geometric
+cobordism category, or comparison with such a category. This horizon neither
+upgrades the finite QFMT ladder nor completes that geometric bordism program.
 
-The first **Abelian QFM Corridor** preview now supplies six narrower,
+The first **Abelian QFM Corridor** preview now supplies seven narrower,
 Lean-verified links:
 
 - an integral exterior-algebra Poincaré-kernel calculation sends
@@ -107,22 +111,33 @@ Lean-verified links:
   operators by
   \(F(U_aV_b)F^{-1}=\chi(ab)U_bV_{-a}\), including checked \(n=2\) and \(n=3\)
   benchmarks, an odd-modulus quadratic-phase coefficient, and its
-  even-modulus obstruction; and
+  even-modulus obstruction;
 - on the explicit Hilbert space
   \(\ell^2(\mathbb Z/n\mathbb Z)=\mathrm{EuclideanSpace}_{\mathbb C}
   (\mathbb Z/n\mathbb Z)\), the \(1/\sqrt n\)-normalized positive-exponent
   Fourier matrix is unitary, preserves norms and inner products, and obeys
-  the same phased Weyl conjugation law; and
+  the same phased Weyl conjugation law;
 - for every nonzero modulus, the coordinate rotation relabels CMCM's finite
   diagonal Frobenius basis, induces an isomorphism of its interpreted
   algebraic symmetric theory, and leaves every connected genus-word value
-  equal to \(n^2\).
+  equal to \(n^2\); and
+- for every modulus, including Mathlib's infinite `ZMod 0` case, continuous
+  modular-charge fields on CMCM's compact Hausdorff second-countable seam
+  pushout are equivalent to seam-compatible fields on its two pieces; this
+  sewing equivalence commutes with the finite quarter-turn and with the
+  integral-to-modular reduction square.
 
-These are comparison-compatible algebraic shadows, not a fully realized
-QFMT. The exterior calculation and conditional bridge do not construct the
+These are comparison-compatible algebraic results together with one narrow
+topological sewing precursor, not a fully realized QFMT. The exterior
+calculation and conditional bridge do not construct the
 derived Fourier--Mukai functor or numerical \(K\)-groups, the quantum torus
 is not the general nonabelian quantum geometric Langlands equivalence, and
-the CMCM model is an ordinary algebraic TQFT that forgets the quantum phase.
+the CMCM Frobenius model is an ordinary algebraic TQFT that forgets the
+quantum phase. The charge-field sewing theorem is the universal mapping law
+for a `TopCat` pushout with a discrete target. Registered as
+`QFMT-CMCMGLUE-001`, it is a narrow topological sewing precursor, not
+factorization homology, a smooth gluing theorem, a defect or state-space TQFT,
+or the program's topological certificate.
 The normalized finite Fourier module supplies a narrow finite-Hilbert-space
 operational certificate on the declared \(n\)-dimensional cyclic register.
 Its verified operator-index phase agrees with the corresponding
@@ -136,10 +151,11 @@ The phrase **Fully Realized Selected-Case QFMT** is reserved until one
 selected case has all five certificates: mathematical/geometric, quantum
 algebraic, operational, topological, and comparison. The corridor presently
 contains rigorous parts of the first two, a finite-model operational
-certificate, and a narrow ordinary-TQFT comparison shadow. It still lacks the
-geometric provenance, higher-topological certificate, and full comparison
-that would connect those pieces into one selected-case QFMT. Rung 1 therefore
-remains `RECLASSIFY`, and Rung 2 remains locked.
+certificate, a narrow ordinary-TQFT comparison shadow, and a discrete-field
+topological sewing precursor. It still lacks the geometric provenance,
+higher-topological certificate, and full comparison that would connect those
+pieces into one selected-case QFMT. Rung 1 therefore remains `RECLASSIFY`,
+and Rung 2 remains locked.
 
 ## Checkpoint artifacts
 

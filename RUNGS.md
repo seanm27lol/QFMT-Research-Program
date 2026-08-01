@@ -33,17 +33,22 @@ categorified-Langlands and quantum-Fourier horizon is registered in
 `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; it likewise creates no bypass around
 the geometric Rung-1 gate.
 
-An **Abelian QFM Corridor** preview now joins six Lean-verified results
+An **Abelian QFM Corridor** preview now joins seven Lean-verified results
 across those parallel branches: the integral cohomological
 Poincaré-kernel formula, the conditional two-generator numerical bridge, an
 exact quantum-torus \(S\)-automorphism, exact
 algebraically normalized finite DFT/Weyl conjugation, its independently
 proved \(1/\sqrt n\)-normalized unitary on the explicit cyclic Hilbert space,
-and a CMCM finite diagonal Frobenius shadow of the same label rotation. This
-is a useful vertical comparison slice, not a rung promotion. It does not
-construct the derived geometric transform, the geometric-to-label comparison,
-a circuit or physical implementation, factorization-homology theory, higher
-Langlands equivalence, topological defect, or smooth bordism category.
+the CMCM finite diagonal Frobenius shadow of the same label rotation, and an
+exact sewing equivalence for continuous fields valued in the discrete modular
+charge space on CMCM's topological seam pushout. The sewing equivalence is
+equivariant for the finite quarter-turn and compatible with
+integral-to-modular reduction, including the `ZMod 0` edge case. This is a
+useful vertical comparison slice, not a rung promotion. It does not construct
+the derived geometric transform, the geometric-to-label comparison, a
+circuit or physical implementation, factorization-homology theory, higher
+Langlands equivalence, topological defect, state-space TQFT, or smooth bordism
+category.
 Accordingly Rung 1 remains `RECLASSIFY`, Rung 2 remains locked, and no
 existing gate decision changes.
 
@@ -51,9 +56,14 @@ The pinned CMCM geometric branch has also advanced from chosen collars to a
 compact pushout in `TopCat` along a common parametrized seam. It proves the
 canonical inclusions, exact cross-piece identification criterion, outer
 boundary injection, descent and uniqueness, collar-zero agreement, and seam
-orientation cancellation. It does not prove the pushout is Hausdorff or
-smooth, so it is not smooth cobordism composition and does not supply the
-topological certificate below.
+orientation cancellation. The pinned revision additionally proves that this
+compact pushout is Hausdorff and second countable. It does not prove that the
+pushout is locally Euclidean with boundary or smoothly compatible across the
+seam, so it is not smooth cobordism composition and does not supply the
+topological certificate below. `QFMT-CMCMGLUE-001` uses only this ordinary
+topological carrier and its universal mapping law to sew discrete charge
+fields; it does not close those remaining geometric or higher-categorical
+gaps.
 
 A parallel quantum-double algebra prepass now supplies the independently
 typed actual-character label space, its additive equivalence with the defined
@@ -776,6 +786,15 @@ CMCM's finite diagonal Frobenius datum in
 `formal/QFMT/FiniteFrobeniusShadow.lean`. That ordinary algebraic TQFT shadow
 forgets the coefficient phase; it is not factorization homology and does not
 upgrade `QFMT-CATDEC-001`.
+
+The separate `formal/QFMT/TopologicalChargeGluing.lean` now proves
+`QFMT-CMCMGLUE-001`: continuous discrete modular-charge fields on CMCM's
+compact Hausdorff second-countable seam pushout are exactly seam-compatible
+fields on the pieces, and this restriction/gluing equivalence commutes with
+the finite quarter-turn and integral reduction. This is ordinary topological
+sewing only. It does not supply the categorified theory, smooth source,
+factorization-homology gluing, defect data, or invariant-extraction functor
+required by LG-3.
 
 Separately, `formal/QFMT/FiniteFourier.lean` realizes the same modular
 rotation on finite Weyl operators:

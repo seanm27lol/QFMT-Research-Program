@@ -11,9 +11,11 @@ Its worldsheet-defect and RR-field arrows do not alter or unlock this frozen
 finite benchmark.
 
 The pinned CMCM dependency separately constructs a compact `TopCat` pushout
-along a parametrized collared-cobordism seam. That topological carrier has not
-been proved Hausdorff or smooth, so it is not inserted as a smooth
-composition arrow in this finite diagram.
+along a parametrized collared-cobordism seam and proves that its carrier is
+Hausdorff and second countable. It has not been proved locally Euclidean with
+boundary or smoothly compatible across the seam, so it is not inserted as a
+smooth composition arrow in this finite diagram. The separate solid sewing
+diagram below uses only its ordinary topological universal mapping property.
 
 The categorified-Langlands and quantum-Fourier fork is kept in
 [`CATEGORIFIED_LANGLANDS_HORIZON.md`](CATEGORIFIED_LANGLANDS_HORIZON.md).
@@ -87,7 +89,32 @@ The unconstructed formal label register is
 \(H_{\mathrm{lab}}(n)=\ell^2(A_n)\), of dimension \(n^2\). There is no
 encoding arrow between them.
 
-## Verified coordinate commuting squares
+## Verified sewing and coordinate commuting squares
+
+The CMCM/QFMT topological sewing theorem has the distinct type boundary
+
+```text
+Cont(X, FiniteCharge n)  -- restriction/gluing equivalence -->
+  {(f : Cont(W, FiniteCharge n), g : Cont(V, FiniteCharge n))
+      | f and g agree on N}
+          |                                      |
+          | postcompose finite quarter-turn      | rotate both fields
+          v                                      v
+Cont(X, FiniteCharge n)  -- restriction/gluing equivalence --> compatible pairs
+```
+
+Here \(X\) is CMCM's compact Hausdorff second-countable seam pushout and every
+charge space carries the discrete topology. The square holds for every
+Mathlib modulus, including the infinite `ZMod 0` case. A second checked square
+postcomposes a discrete integral charge field first with the integral
+quarter-turn and reduction, or first with reduction and then with the finite
+quarter-turn; restriction to the pieces gives the same compatible pair. This
+is **Lean-verified QFMT-CMCMGLUE-001** in
+`formal/QFMT/TopologicalChargeGluing.lean`.
+
+Neither diagram constructs a smooth surface, factorization homology, a defect
+or state-space TQFT, or a geometric Fourier--Mukai map. It is therefore not
+the dashed geometric finite comparison and does not unlock Rung 2.
 
 The generic conditional bridge has the following type boundary:
 

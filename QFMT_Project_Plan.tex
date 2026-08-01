@@ -39,7 +39,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\textcolor{QFMTGray}{QFMT Research Program}}
-\rhead{\textcolor{QFMTGray}{Private Working Plan v0.8}}
+\rhead{\textcolor{QFMTGray}{Private Working Plan v0.9}}
 \cfoot{\textcolor{QFMTGray}{\thepage}}
 \renewcommand{\headrulewidth}{0.3pt}
 
@@ -91,7 +91,7 @@
   \color{white}
   \vspace*{1.0cm}
 
-  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.8}
+  {\small\bfseries\color{QFMTGold} PRIVATE WORKING RESEARCH PROGRAM \hfill VERSION 0.9}
 
   \vspace{1.3cm}
   {\Huge\bfseries Quantum Fourier--Mukai\\[0.18em] Transform Research Program\par}
@@ -114,8 +114,8 @@
   \vfill
   \begin{tabular}{@{}ll@{}}
     \textbf{Program lead:} & Sean Mahdavian \\
-    \textbf{Updated:} & July 29, 2026 \\
-    \textbf{Status:} & Unitary/label prepasses; Rung 1 \code{RECLASSIFY}, Rung 2 locked \\
+    \textbf{Updated:} & August 1, 2026 \\
+    \textbf{Status:} & Topological sewing precursor; Rung 1 \code{RECLASSIFY}, Rung 2 locked \\
     \textbf{Primary formal language:} & Lean 4 / Mathlib \\
     \textbf{Initial physical target:} & Finite topological codes and defects
   \end{tabular}
@@ -130,7 +130,7 @@
 \hypersetup{pageanchor=true}
 \nopagecolor
 
-\tableofcontents
+{\small\tableofcontents}
 \newpage
 
 \section{Executive Decision}
@@ -266,7 +266,8 @@ foundation \cite{liquidrepo}. Its reusable contributions include:
   \item a compact topological gluing carrier for two chosen-collared pieces,
         constructed as a pushout in \code{TopCat}, with injective piece maps,
         an injective outer-boundary parametrization, exact unique-seam
-        identification, and the pushout descent/uniqueness law; and
+        identification, the pushout descent/uniqueness law, and proofs of
+        Hausdorffness and second countability; and
   \item ribbon-category identities for quantum trace, dimension, and
         $S$-pairing.
 \end{itemize}
@@ -281,10 +282,11 @@ pieces it now constructs their compact \code{TopCat} pushout, proves that the
 two pieces and the remaining outer boundary inject, characterizes every
 cross-piece equality by a unique point of the seam, proves the universal
 mapping law, identifies the two collar zero slices, and checks cancellation
-of the stored incoming/outgoing boundary orientations. It does not prove that
-arbitrary surfaces admit those collars, construct an explicit cylinder
-collar, or prove that this pushout is Hausdorff, second countable, locally
-Euclidean with boundary, or smoothly compatible across the seam. Thus it
+of the stored incoming/outgoing boundary orientations. At the exact CMCM pin
+consumed here, the pushout is also proved Hausdorff and second countable. It
+does not prove that arbitrary surfaces admit those collars, construct an
+explicit cylinder collar, or prove that this pushout is locally Euclidean
+with boundary or smoothly compatible across the seam. Thus it
 does not yet define smooth cobordism composition, prove the cylinder identity
 or associativity up to diffeomorphism, form the geometric category, or compare
 it with the algebraic source. The repository also does not formalize a
@@ -440,9 +442,9 @@ that broader invariant comparison remains \status{Speculation}. It is not a
 quantum-computing QFT, circuit, or unitary without a separate finite encoding
 and realization theorem.
 
-\subsection{Abelian QFM Corridor preview and six formal components}
+\subsection{Abelian QFM Corridor preview and seven formal components}
 
-Six placeholder-free Lean modules now form an \emph{Abelian QFM Corridor}
+Seven placeholder-free Lean modules now form an \emph{Abelian QFM Corridor}
 preview:
 
 \begin{enumerate}
@@ -470,7 +472,13 @@ preview:
   \item the Lake-pinned CMCM finite diagonal Frobenius theory relabels
         $\delta_x$ by the same modular quarter-turn and evaluates every
         connected genus word to $n^2$ times the unit identity, including
-        the explicit values $4$ and $9$ for $n=2$ and $n=3$.
+        the explicit values $4$ and $9$ for $n=2$ and $n=3$; and
+  \item continuous modular-charge fields from CMCM's compact Hausdorff
+        second-countable seam pushout are equivalent to seam-compatible
+        fields on the two pieces. This sewing equivalence commutes with the
+        modular quarter-turn, while integral rotation and coordinatewise
+        reduction form the corresponding \code{TopCat} square before and
+        after sewing.
 \end{enumerate}
 
 The fourth result remains an exact complex-linear equivalence under an
@@ -483,7 +491,11 @@ constructed. The fifth result is also not a compiled circuit, physical
 process, defect, or topological-protection theorem. The sixth is an ordinary
 one-categorical algebraic TQFT shadow. It forgets the central phase and is not
 factorization homology, a defect theory, or a comparison with the smooth
-oriented bordism category. The exact CMCM revision is recorded by the QFMT
+oriented bordism category. The seventh is a universal sewing theorem for maps
+to the discrete charge space; it is not smooth cobordism composition,
+factorization homology, a state-space TQFT, a topological defect, or geometric
+Fourier--Mukai provenance. It retains the $n=0$ edge case, where
+$\mathbb Z/0\mathbb Z=\mathbb Z$ in the formal convention. The exact CMCM revision is recorded by the QFMT
 Lake dependency in the integrated source, not by a copied source snapshot.
 
 The title \emph{Fully Realized Selected-Case QFMT} is reserved until one
@@ -507,7 +519,9 @@ The corridor supplies rigorous pieces of the first two certificates, a narrow
 finite-cyclic-register operational certificate, and a phase-forgetting
 ordinary-TQFT shadow. Its conditional bridge says exactly which future
 geometric rank--degree data would close the numerical triangle; it does not
-supply that data. The corridor therefore does not supply the actual geometric
+supply that data. Its discrete-field sewing result is a topological precursor,
+not the higher topological certificate named above. The corridor therefore
+does not supply the actual geometric
 provenance, higher-topological certificate, or full comparison joining the
 selected layers. It therefore does not change the Rung-1
 \code{RECLASSIFY} decision or unlock Rung 2.
@@ -1178,6 +1192,9 @@ negative classification theorem would be as valuable as a device proposal.
 
 \clearpage
 \section{Conclusion}
+\begingroup
+\setlength{\parskip}{0.15em}
+\enlargethispage{2\baselineskip}
 
 The intuition can be turned into a disciplined research program by making
 ``kernel as defect'' the central hypothesis and by demanding a certified path
@@ -1228,17 +1245,21 @@ theories, algebras, invariant extractions, and equalities are fixed.
 CMCM's chosen-collar layer now advances to a genuine compact topological
 pushout of composable pieces: both pieces and the outer boundary inject, the
 seam is characterized exactly and uniquely, the universal mapping law holds,
-the collar zero slices agree, and the stored seam orientations cancel. This
-is topological gluing data, not yet smooth cobordism composition: Hausdorff,
-second-countable, locally-Euclidean-with-boundary, and smooth compatibility
-remain unproved, as do the cylinder identity, associativity up to
+the collar zero slices agree, the stored seam orientations cancel, and the
+carrier is Hausdorff and second countable. QFMT now uses that universal law to
+sew discrete modular-charge fields equivariantly under the quarter-turn and
+modular reduction. This is topological gluing data, not yet smooth cobordism
+composition: locally-Euclidean-with-boundary and smooth compatibility remain
+unproved at the consumed pin, as do the cylinder identity, associativity up to
 diffeomorphism, and the geometric bordism category needed by the bridge.
 
 The Abelian QFM Corridor preview is the first checked vertical slice across
 these forks. Its exterior-kernel, twisted-Laurent, finite-Weyl,
 finite-cyclic-unitary, and CMCM diagonal-Frobenius results agree on the
 retained quarter-turn while explicitly tracking where the central phase is
-forgotten. The parallel label prepass now verifies the actual-character
+forgotten; its discrete-field sewing theorem verifies one exact topological
+compatibility without claiming factorization homology or smooth gluing. The
+parallel label prepass now verifies the actual-character
 encoding and exposes the generic inverse-modular-data obstruction, with the
 special modulus-two preservation boundary stated exactly. This is meaningful
 progress, but it is not the derived geometric transform, the global
@@ -1247,6 +1268,7 @@ a circuit or physical realization, a higher factorization-homology
 comparison, or a geometric-bordism theorem. The five-certificate rule keeps
 the phrase ``Fully Realized Selected-Case QFMT'' reserved until those missing
 bridges are actually constructed.
+\endgroup
 
 \clearpage
 \small

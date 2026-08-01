@@ -7,6 +7,7 @@ import QFMT.FiniteFourier
 import QFMT.FiniteFourierUnitary
 import QFMT.QuantumDoubleLabels
 import QFMT.FiniteFrobeniusShadow
+import QFMT.TopologicalChargeGluing
 
 /-!
 # Abelian QFM Corridor axiom audit
@@ -77,3 +78,8 @@ headlines, visible in the ordinary package build and in CI.
 #print axioms QFMT.finiteFrobeniusShadow_Z_genus_eq_smul_id
 #print axioms QFMT.finiteFrobeniusShadow_two_Z_genus
 #print axioms QFMT.finiteFrobeniusShadow_three_Z_genus
+#print axioms QFMT.cmcmTopologicalGluingRegularity
+#print axioms QFMT.finiteChargeFieldGluingEquiv
+#print axioms QFMT.finiteChargeFieldGluingEquiv_poincare
+#print axioms QFMT.numericalPoincareTopHom_reduceCharge
+#print axioms QFMT.finiteChargeFieldGluingEquiv_reduce_poincare

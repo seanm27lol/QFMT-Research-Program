@@ -72,6 +72,11 @@ Output under Lean 4.28.0 and Mathlib v4.28.0:
 'QFMT.finiteFrobeniusShadow_Z_genus_eq_smul_id' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QFMT.finiteFrobeniusShadow_two_Z_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QFMT.finiteFrobeniusShadow_three_Z_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.cmcmTopologicalGluingRegularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.finiteChargeFieldGluingEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.finiteChargeFieldGluingEquiv_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.numericalPoincareTopHom_reduceCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.finiteChargeFieldGluingEquiv_reduce_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 `propext`, `Classical.choice`, and `Quot.sound` are standard Lean

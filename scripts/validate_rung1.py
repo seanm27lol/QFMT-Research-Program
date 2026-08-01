@@ -14,9 +14,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GATE = Path("reviews/rung-1-gate.md")
+TOPOLOGICAL_GATE = Path("reviews/topological-charge-gluing-gate.md")
 RELEASE_GATE_RECORDS = {
     GATE,
     Path("reviews/quantum-double-label-prepass-gate.md"),
+    TOPOLOGICAL_GATE,
 }
 FORBIDDEN_LEAN = re.compile(
     r"\b(?:sorry|admit|sorryAx|native_decide|unsafe)\b|^\s*axiom\b",
@@ -29,7 +31,8 @@ PROJECT_LEAN_FILES = [
 GATE_DIGEST = re.compile(r"Reviewed content digest: `sha256:([0-9a-f]{64})`")
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 EXPECTED_UV_LOCK_SHA256 = "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
-EXPECTED_CMCM_REV = "e370a0192454341e89fda716e1e503fd530f4a68"
+EXPECTED_CMCM_REV = "7fd53c60217c271436168e42e56bfb594efc0064"
+HISTORICAL_CORRIDOR_CMCM_REV = "e370a0192454341e89fda716e1e503fd530f4a68"
 
 REQUIRED = [
     "formal/QFMT/EllipticGeometry.lean",
@@ -44,6 +47,7 @@ REQUIRED = [
     "formal/QFMT/FiniteFourierUnitary.lean",
     "formal/QFMT/QuantumDoubleLabels.lean",
     "formal/QFMT/FiniteFrobeniusShadow.lean",
+    "formal/QFMT/TopologicalChargeGluing.lean",
     "formal/AXIOM_AUDIT.md",
     "models/elliptic/reference.py",
     "models/elliptic/reference_vectors.json",
@@ -62,6 +66,7 @@ REQUIRED = [
     "reviews/abelian-qfm-corridor-gate.md",
     "reviews/finite-unitary-qft-gate.md",
     "reviews/quantum-double-label-prepass-gate.md",
+    "reviews/topological-charge-gluing-gate.md",
     "reviews/rung-1-gate.md",
     "scripts/validate_quantum_double_prepass.py",
 ]
@@ -70,6 +75,14 @@ CONDITIONAL_BRIDGE_HEADLINES = [
     "inducedRankDegreeAction_eq_numericalPoincare_of_basis",
     "conditional_numericalPoincare_triangle",
     "conditional_finitePoincare_triangle",
+]
+
+TOPOLOGICAL_GLUE_HEADLINES = [
+    "cmcmTopologicalGluingRegularity",
+    "finiteChargeFieldGluingEquiv",
+    "finiteChargeFieldGluingEquiv_poincare",
+    "numericalPoincareTopHom_reduceCharge",
+    "finiteChargeFieldGluingEquiv_reduce_poincare",
 ]
 
 HEADLINE_DECLARATIONS = [
@@ -127,6 +140,7 @@ HEADLINE_DECLARATIONS = [
     "finiteFrobeniusShadow_Z_genus_eq_smul_id",
     "finiteFrobeniusShadow_two_Z_genus",
     "finiteFrobeniusShadow_three_Z_genus",
+    *TOPOLOGICAL_GLUE_HEADLINES,
 ]
 
 
@@ -242,7 +256,7 @@ for declaration in HEADLINE_DECLARATIONS:
 recorded_axiom_audit = (ROOT / "formal/AXIOM_AUDIT.md").read_text(
     encoding="utf-8"
 )
-for declaration in CONDITIONAL_BRIDGE_HEADLINES:
+for declaration in CONDITIONAL_BRIDGE_HEADLINES + TOPOLOGICAL_GLUE_HEADLINES:
     marker = f"'QFMT.{declaration}' depends on axioms:"
     if marker not in recorded_axiom_audit:
         fail(f"conditional headline absent from recorded axiom audit: {declaration}")
@@ -279,6 +293,7 @@ required_statuses = {
     "QFMT-FINQFT-001": "Lean-verified",
     "QFMT-CMCMFIN-001": "Lean-verified",
     "QFMT-NUMBRIDGE-001": "Lean-verified",
+    "QFMT-CMCMGLUE-001": "Lean-verified",
     "QFMT-STDEF-001": "Speculation",
     "QFMT-RRFM-001": "Speculation",
     "QFMT-CMCMDEF-001": "Speculation",
@@ -341,7 +356,7 @@ for marker in (
     "Release decision: **ACCEPTED AS A NARROW ALGEBRAIC PREVIEW**",
     "Rung-1 decision: **RECLASSIFY (UNCHANGED)**",
     "Rung-2 status: **LOCKED**",
-    EXPECTED_CMCM_REV,
+    HISTORICAL_CORRIDOR_CMCM_REV,
     "QFMT-COHFM-001",
     "QFMT-QTORUS-ALG-001",
     "QFMT-FINDFT-001",
@@ -381,6 +396,19 @@ for marker in (
     if marker not in quantum_double_gate:
         fail(f"quantum-double prepass gate is missing boundary marker: {marker}")
 
+topological_gate = (ROOT / TOPOLOGICAL_GATE).read_text(encoding="utf-8")
+for marker in (
+    "Decision: **ACCEPTED AS A NARROW TOPOLOGICAL SEWING PRECURSOR**",
+    "Rung-1 decision: **RECLASSIFY (UNCHANGED)**",
+    "Rung-2 status: **LOCKED**",
+    EXPECTED_CMCM_REV,
+    "QFMT-CMCMGLUE-001",
+    "not smooth cobordism composition",
+    "No `sorryAx` or custom project axiom",
+):
+    if marker not in topological_gate:
+        fail(f"topological charge-gluing gate is missing boundary marker: {marker}")
+
 digest = audited_content_digest()
 if args.allow_pending:
     print(f"PASS: Rung-1 pre-gate structure; reviewed content digest sha256:{digest}")
@@ -392,6 +420,14 @@ else:
         fail(
             "Rung-1 content changed after review: "
             f"expected {match.group(1)}, found {digest}"
+        )
+    topological_match = GATE_DIGEST.search(topological_gate)
+    if not topological_match:
+        fail("topological charge-gluing gate does not record a reviewed content digest")
+    if topological_match.group(1) != digest:
+        fail(
+            "topological charge-gluing content changed after review: "
+            f"expected {topological_match.group(1)}, found {digest}"
         )
 
 print("PASS: QFMT Rung-1 algebraic-release structure and evidence boundaries")

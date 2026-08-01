@@ -206,7 +206,8 @@ line-defect, junction, and RR-field decorations required by these nodes. Its
 collar interface does not prove collar existence. The pinned revision now
 also constructs the compact `TopCat` pushout along a parametrized seam,
 including its exact identifications and universal mapping property, but does
-not prove that pushout is Hausdorff or smooth and therefore does not
+prove that pushout is Hausdorff and second countable. It does not prove local
+Euclidean-with-boundary or compatible smooth structure and therefore does not
 construct smooth geometric composition.
 
 There are deliberately no arrows from this branch to `E1`, `T0`, `H0`, or
@@ -228,6 +229,9 @@ flowchart TD
   FD["QFMT-FINDFT-001: finite DFT/Weyl"]
   FU["QFMT-FINQFT-001: normalized cyclic-register unitary"]
   FS["QFMT-CMCMFIN-001: finite ordinary shadow"]
+  CS["CMCM compact/T2/second-countable seam pushout"]
+  RS["QFMT-SCAFFOLD-001: integral reduction square"]
+  SG["QFMT-CMCMGLUE-001: discrete charge-field sewing"]
   LG1["LG1: abelian elliptic twisted-D specialization"]
   LG2["LG2: quantum-torus / elliptic-double S automorphism"]
   LG3["LG3: selected invariant extraction"]
@@ -239,6 +243,9 @@ flowchart TD
   FC --> FD
   FD --> FU
   FC --> FS
+  FC --> SG
+  CS --> SG
+  RS --> SG
   QA -. "same exponent rotation; separate proof" .-> FD
   QA --> FS
   LG0 --> LG1
@@ -266,6 +273,15 @@ square, circuit, physical process, or geometric provenance. The separate
 label module compares the Weyl coefficient with a label twist at the
 operator-index level only. None of these nodes discharges the broader
 elliptic-double invariant comparison `QFMT-QTORUS-001`.
+
+`QFMT-CMCMGLUE-001` is a separate completed ordinary-topological node. It
+identifies continuous discrete modular-charge fields on CMCM's seam pushout
+with seam-compatible fields on the two pieces, proves equivariance for the
+finite quarter-turn, and combines this with the integral reduction square.
+There is deliberately no edge from this node to `QFMT-CATDEC-001`: the sewing
+theorem does not construct a categorified theory, invariant-extraction
+functor, factorization homology, defect data, state-space TQFT, smooth
+composition, or geometric Fourier--Mukai provenance.
 
 For the CMCM edge, choose a categorified theory \(Z\), a named
 one-categorical sector \(\mathcal B_Z\) obtained by an explicit
@@ -303,6 +319,7 @@ exist. Names may change only together with this graph and the claim ledger.
 | `QFMT-FINDFT-001` | `formal/QFMT/FiniteFourier.lean` | Completed algebraically normalized inverse-DFT/Weyl conjugation, \(n=2,3\) benchmarks, and odd/even phase boundary; no unitary or operational claim |
 | `QFMT-FINQFT-001` | `formal/QFMT/FiniteFourierUnitary.lean` | Completed \(1/\sqrt n\)-normalized unitary on `EuclideanSpace ℂ (ZMod n)`, norm/inner-product preservation, and exact phased Weyl conjugation; finite cyclic-register certificate only, with no selected label/geometric/circuit/physical comparison |
 | `QFMT-CMCMFIN-001` | `formal/QFMT/FiniteFrobeniusShadow.lean` plus the Lake-pinned CMCM dependency | Completed finite delta-basis relabeling and connected genus value \(n^2\); ordinary phase-forgetting TQFT shadow only |
+| `QFMT-CMCMGLUE-001` | `formal/QFMT/TopologicalChargeGluing.lean` plus CMCM revision `7fd53c60217c271436168e42e56bfb594efc0064` | Completed restriction/gluing equivalence for continuous discrete modular-charge fields, finite-quarter-turn equivariance, and sewn integral-reduction square on the compact Hausdorff second-countable pushout; no local-Euclidean, smooth, factorization-homology, defect, state-space, or geometric-transform claim |
 | `LG2`, `QFMT-QTORUS-001` | planned exact elliptic-double/invariant comparison | Brochier--Jordan source object, hypotheses, invariant extraction, and comparison with the project-local algebra; no finite Hilbert-space or circuit semantics |
 | `LG3`, `LG4`, `QFMT-CATDEC-001` | planned cross-project comparison specification | Exact higher theory, one-categorical codimension/truncation sector, induced ordinary functor, symmetric-monoidal shadow, pinned CMCM source comparison, extracted Frobenius datum, and monoidal natural isomorphism |
 | `E0`, `EC`, `T0` | `formal/QFMT/QuantumDoubleLabels.lean` | Completed actual-character label encoding, defined coordinate-to-label square, fusion, ordered phase, twist, and mutual-monodromy scalar audit; no categorical braiding |

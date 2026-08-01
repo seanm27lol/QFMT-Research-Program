@@ -365,6 +365,9 @@ numerical-\(K\) quotient. Consequently they do not prove
 | \(\rho_E\) | \(N(E)\) | \(\overline N_2(E)\) | quotient homomorphism | definition |
 | \(\overline\Phi_{\mathcal P}\) | \(\overline N_2(E)\) | \(\overline N_2(\widehat E)\) | induced group homomorphism | **Conjecture QFMT-FIN-001** |
 | `reduceCharge_numericalPoincareAction` | integral coordinate charge and \(n\) | equality of two finite coordinate charges | theorem that reduction commutes with the chosen formula | **Lean-verified QFMT-SCAFFOLD-001** |
+| `finitePoincareTopIso n` | discrete `finiteChargeSpace n` | discrete `finiteChargeSpace n` | isomorphism in `TopCat` induced by the modular quarter-turn | **Lean-verified QFMT-CMCMGLUE-001**; coordinate topology only |
+| `reduceChargeTopHom n` | discrete integral `numericalChargeSpace` | discrete `finiteChargeSpace n` | continuous coordinatewise reduction | **Lean-verified QFMT-CMCMGLUE-001** together with its Poincaré square |
+| `finiteChargeFieldGluingEquiv n W V` | continuous maps from CMCM's seam pushout to `finiteChargeSpace n` | pairs of continuous maps on \(W,V\) agreeing on the seam | restriction/gluing equivalence | **Lean-verified QFMT-CMCMGLUE-001** for every \(n\), including `ZMod 0`; ordinary topological sewing only |
 | \(j\) | \(G\) | \(\widehat G\) | chosen character isomorphism | definition |
 | `finiteChargeToQuantumDoubleLabel n` | `FiniteCharge n` | `QuantumDoubleLabel n` | additive equivalence from an electric exponent and magnetic coordinate to an actual character label | **Lean-verified finite label algebra** for nonzero \(n\); no geometric provenance |
 | `quantumDoubleQuarterTurn n` | `QuantumDoubleLabel n` | `QuantumDoubleLabel n` | transported additive label automorphism | **Lean-verified finite label algebra**; its twist and mutual-monodromy scalar laws are verified, but no categorical braiding is constructed |
@@ -720,6 +723,35 @@ commutative-Frobenius universal property would classify the ordinary shadow;
 it does not construct the categorified theory, its one-categorical sector,
 the extraction functor, or geometric bordism comparison.
 
+### QFMT-CMCMGLUE-001 — discrete modular-charge field sewing
+
+For collared oriented parametrized smooth cobordisms \(W:M\to N\) and
+\(V:N\to P\), let \(X=W\mathbin{\cup_N}V\) denote CMCM's `TopCat` pushout and
+let \(A_n=(\mathbb Z/n\mathbb Z)^2\) carry the discrete topology. Prove, for
+every Mathlib modulus \(n\), the exact restriction/gluing equivalence
+
+\[
+\operatorname{Cont}(X,A_n)
+\simeq
+\{(f,g)\mid f|_N=g|_N\}.
+\]
+
+Also prove that this equivalence is equivariant for the defined finite
+Poincaré quarter-turn, that the integral-to-modular reduction square commutes
+in `TopCat`, and that reduction followed by the quarter-turn remains
+compatible after sewing. The theorem deliberately includes `ZMod 0 = ℤ`, so
+the target named `FiniteCharge 0` is discrete but infinite.
+
+This claim is **Lean-verified** in
+`formal/QFMT/TopologicalChargeGluing.lean`, using the CMCM revision pinned by
+Lake. That revision supplies compactness, Hausdorffness, second countability,
+and the pushout universal mapping law. The theorem does not construct local
+Euclidean charts or a smooth glued surface, a smooth bordism category,
+factorization homology, a defect or state-space TQFT, or geometric
+Fourier--Mukai provenance. It does not upgrade **QFMT-FM-001**,
+**QFMT-CMCMDEF-001**, or **QFMT-CATDEC-001**, change Rung 1 from
+`RECLASSIFY`, or unlock Rung 2.
+
 ### QFMT-SCAFFOLD-001 — coordinate reduction compatibility
 
 The theorem
@@ -843,8 +875,12 @@ or RR-field action. Its present status is **Speculation**. The current CMCM
 `TQFT2d` and `toSymmetricTQFT2d` APIs do not themselves supply these
 decorations or the comparison theorem. Its geometric branch now constructs a
 compact topological pushout along a parametrized seam and proves its universal
-mapping property, but it does not prove that carrier is Hausdorff or smooth
-and therefore does not yet define smooth cobordism composition.
+mapping property, compactness, Hausdorffness, and second countability. It does
+not prove that the carrier is locally Euclidean with boundary or smoothly
+compatible across the seam and therefore does not yet define smooth
+cobordism composition. `QFMT-CMCMGLUE-001` uses this carrier only to sew
+discrete modular-charge fields; it supplies none of the defect decorations
+required here.
 
 ### QFMT-COMP-001 — scope-indexed certified compiler
 
@@ -982,6 +1018,9 @@ Rung 0 makes none of the following claims:
   construction is a quantum-computing QFT;
 - that CMCM's ordinary Frobenius universal property constructs a
   categorified field theory or an invariant-extraction functor;
+- that the discrete-field sewing equivalence **QFMT-CMCMGLUE-001** is smooth
+  cobordism gluing, factorization homology, a defect or state-space TQFT, or
+  the program's topological certificate;
 - that a digital circuit demonstrates passive topological protection;
 - that condensed mathematics currently supplies a physical advantage;
 - that HMS or a D-brane device has been constructed;

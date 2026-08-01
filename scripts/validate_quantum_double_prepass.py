@@ -17,6 +17,7 @@ GATE = Path("reviews/quantum-double-label-prepass-gate.md")
 RELEASE_GATE_RECORDS = {
     GATE,
     Path("reviews/rung-1-gate.md"),
+    Path("reviews/topological-charge-gluing-gate.md"),
 }
 REFERENCE = Path(
     "models/quantum_double/reference_tables/quantum_double_n2.json"
@@ -30,7 +31,7 @@ EXPECTED_REFERENCE_SHA256 = (
     "a152f9c082515886a5c684ed7905d4c0b154f075f2f55a6bca933bf87a684372"
 )
 EXPECTED_MATHLIB_REV = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
-EXPECTED_CMCM_REV = "e370a0192454341e89fda716e1e503fd530f4a68"
+EXPECTED_CMCM_REV = "7fd53c60217c271436168e42e56bfb594efc0064"
 EXPECTED_UV_LOCK_SHA256 = (
     "d8de250f773970b2dd8ceb9e727a21abb40b8d92e69e148e7862795b1d1a1153"
 )
@@ -52,6 +53,7 @@ REQUIRED = [
     "formal/QFMT.lean",
     "formal/QFMT/AxiomAudit.lean",
     "formal/QFMT/ConditionalNumericalBridge.lean",
+    "formal/QFMT/TopologicalChargeGluing.lean",
     "formal/QFMT/QuantumDoubleLabels.lean",
     "models/quantum_double/README.md",
     "models/quantum_double/enumerate_labels.py",

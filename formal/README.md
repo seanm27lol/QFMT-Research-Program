@@ -19,7 +19,7 @@ interface in `QFMT/Specification.lean`. Rung 1 adds:
   identities; and
 - `QFMT/EllipticChargeExamples.lean`: frozen edge and sign examples.
 
-The parallel **Abelian QFM Corridor** preview adds five modules:
+The parallel **Abelian QFM Corridor** preview adds six modules:
 
 - `QFMT/PoincareCohomology.lean`: an integral exterior-algebra kernel,
   determinant-based coefficient extraction, source-fiber integration, and
@@ -33,16 +33,22 @@ The parallel **Abelian QFM Corridor** preview adds five modules:
   exponent inverse DFT on `ZMod n`, exact Weyl conjugation with its central
   character phase, modulus-two and modulus-three benchmarks, and the
   existence of the quadratic rephasing coefficient precisely at odd
-  moduli; and
+  moduli;
 - `QFMT/FiniteFourierUnitary.lean`: the explicit Hilbert space
   `EuclideanSpace ℂ (ZMod n)`, the `1 / √n` positive-exponent matrix, its
   unitary-group and linear-isometry packaging, norm and inner-product
-  preservation, and exact phased Weyl conjugation; and
+  preservation, and exact phased Weyl conjugation;
 - `QFMT/FiniteFrobeniusShadow.lean`: the cross-repository interface to CMCM's
   finite diagonal Frobenius datum, including rotation of delta-basis labels,
   the induced interpreted-theory isomorphism, and connected genus-word value
   `n ^ 2` for every nonzero modulus (with explicit modulus-two and
-  modulus-three theorems).
+  modulus-three theorems); and
+- `QFMT/TopologicalChargeGluing.lean`: the cross-repository sewing equivalence
+  between continuous modular-charge fields on CMCM's compact Hausdorff
+  second-countable seam pushout and seam-compatible fields on its pieces,
+  together with equivariance for the finite quarter-turn and compatibility
+  with discrete integral-to-modular reduction, including `ZMod 0`
+  (`QFMT-CMCMGLUE-001`).
 
 A separate, non-promoting quantum-double label prepass adds
 `QFMT/QuantumDoubleLabels.lean`.  It replaces the first modular coordinate
@@ -71,6 +77,13 @@ protection. In particular, the finite Frobenius shadow remembers the rotation
 of labels and deliberately forgets the central quantum-torus/finite-Weyl
 phase.
 
+The topological charge module uses the universal mapping property of CMCM's
+ordinary `TopCat` pushout with a discrete target. It does not construct local
+Euclidean charts, a smooth glued surface, smooth cobordism composition,
+factorization homology, a defect or state-space TQFT, or geometric
+Fourier--Mukai provenance. It therefore does not supply the program's
+topological certificate or change either rung decision.
+
 The quantum-double prepass is likewise separate from the
 `n`-dimensional Fourier register: its full label inventory has `n ^ 2`
 elements.  The proved equality between the Weyl coefficient and a label
@@ -83,8 +96,9 @@ build, with recorded output in `AXIOM_AUDIT.md`. The external CMCM source is
 consumed through the Lake dependency rather than copied into this package;
 that dependency is the authoritative revision pin after integration. The
 pinned CMCM revision constructs a compact `TopCat` seam pushout and its
-universal mapping API, but not a Hausdorff or smooth glued surface and not
-smooth cobordism composition.
+universal mapping API and proves that the carrier is Hausdorff and second
+countable. It does not prove local Euclidean-with-boundary or compatible
+smooth structure and does not construct smooth cobordism composition.
 
 Build from this directory:
 
