@@ -1,6 +1,6 @@
 # QFMT Claim Ledger
 
-Version: 1.0
+Version: 1.1
 
 Specification: [`../QFMT-SPEC.md`](../QFMT-SPEC.md)
 
@@ -108,6 +108,15 @@ operator, proves Weil's explicit formula, constructs an analytic
 Hilbert--Pólya operator, or locates an \(L\)-function zero. Rung 1 remains
 `RECLASSIFY`, and Rung 2 remains locked.
 
+Ledger version 1.1 adds `QFMT-WEYLQUANT-001`. The ordered finite Weyl maps
+now bundle as complex-linear endomorphisms; a linear phase-space synthesis
+map recovers each labeled Weyl operator from its delta coefficient and sends
+the defined cocycle-twisted convolution to operator composition. This does
+not prove a Weyl basis, independence or spanning, injectivity, surjectivity,
+an algebra/quantization equivalence, CMCM state assignment, geometric
+excision, physical semantics, arithmetic provenance, or a Hilbert--Pólya
+identification. No rung decision changes.
+
 ## Ledger
 
 | Stable ID | Exact claim | Status | Current evidence artifact | Dependencies | Falsification or upgrade gate |
@@ -147,6 +156,7 @@ Hilbert--Pólya operator, or locates an \(L\)-function zero. Rung 1 remains
 | `QFMT-FINTRACE-001` | For every nonzero modulus, cyclic kernel \(\kappa\), scalar \(z\), and natural \(m\), the convolution characteristic polynomial and \(\det(zI-C_\kappa)\) factor over the explicit Fourier symbols, while \(\operatorname{Tr}(C_\kappa^m)=n\kappa^{*m}(0)=\sum_k\widehat\kappa(k)^m\). | **Lean-verified** | `QFMT.cyclicConvolution_charpoly_factorization`, `cyclicConvolution_spectralDeterminant`, `cyclicConvolution_trace_power_return`, `cyclicConvolution_trace_power_spectral`, and `cyclicConvolution_trace_formula` in `formal/QFMT/FiniteConvolutionSpectrum.lean`; focused pinned build and standard-axiom audit | `QFMT-FINSPEC-001` and the project-local cyclic convolution definitions | **Falsify/downgrade:** the factorization, return-amplitude identity, spectral sum, focused build, or axiom audit fails. This ordinary finite determinant/trace identity is not a Fredholm or zeta-regularized determinant, Weil's explicit formula, an Euler factor, or a zero theorem. |
 | `QFMT-FINSEW-001` | For every nonzero modulus, cyclic convolution is associative with the delta kernel as a two-sided unit; its translation-invariant matrix and continuous operator send convolution to multiplication and composition, its Fourier symbol sends convolution to pointwise multiplication, and closing a two-kernel composite equals both the sewn return amplitude and the Fourier-symbol pairing. | **Lean-verified** | `QFMT.cyclicConvolution_assoc`, `cyclicDeltaKernel_convolution`, `cyclicConvolution_deltaKernel`, `cyclicConvolutionOperator_convolution`, `cyclicConvolutionOperator_delta`, `cyclicFourierSymbol_convolution`, `cyclicConvolution_trace_composition_return`, and `cyclicConvolution_trace_composition_spectral` in `formal/QFMT/FiniteConvolutionSewing.lean`; focused pinned build and standard-axiom audit | `QFMT-FINSPEC-001`, `QFMT-FINTRACE-001`, and the project-local cyclic convolution definitions | **Falsify/downgrade:** associativity, a unit law, operator order, Fourier multiplication, a closure formula, focused build, or axiom audit fails. This is finite algebraic operator sewing on the `n`-dimensional cyclic state, not sewing of the `n^2`-element finite-charge label space, CMCM's topological seam pushout, a TQFT state assignment, factorization homology, or geometric excision. |
 | `QFMT-WEYLCOCYCLE-001` | For every nonzero modulus, the ordered Weyl maps on `FiniteHilbertState n` obey the projective composition law \(W_{a,b}W_{c,d}=\chi(-bc)W_{a+c,b+d}\) with the frozen sign convention. | **Lean-verified** | `QFMT.finiteHilbertWeyl_comp` in `formal/QFMT/FiniteWeylSewing.lean`; focused pinned build and standard-axiom audit | `QFMT-FINDFT-001` and `QFMT-FINQFT-001` | **Falsify/downgrade:** the order, exponent, phase sign, focused build, or axiom audit fails. This theorem only freezes the cocycle prerequisite; it does not construct a Weyl-operator basis, twisted convolution on `FiniteCharge n`, a quantization equivalence, a categorical state assignment, or geometric sewing. |
+| `QFMT-WEYLQUANT-001` | For every nonzero modulus, the ordered Weyl maps bundle as complex-linear endomorphisms with the exact cocycle composition law; the linear map `finiteWeylQuantization n : (FiniteCharge n → ℂ) →ₗ[ℂ] Module.End ℂ (FiniteHilbertState n)` sends a delta coefficient to its labeled Weyl endomorphism and sends the defined cocycle-twisted convolution to endomorphism composition. | **Lean-verified** | `QFMT.finiteHilbertWeylLinear_comp`, `finiteWeylQuantization_delta`, and `finiteWeylQuantization_twistedConvolution` in `formal/QFMT/FiniteWeylQuantization.lean`; focused pinned build and standard-axiom audit | `QFMT-FINQFT-001` and `QFMT-WEYLCOCYCLE-001` | **Falsify/downgrade:** linearity, operator order, cocycle phase, delta synthesis, twisted-convolution formula, multiplicativity, focused build, or axiom audit fails. This is not a Weyl basis or quantization equivalence: no independence/spanning, injectivity, surjectivity, algebra isomorphism, Hilbert-state encoding of `FiniteCharge n`, circuit/gate semantics, CMCM state assignment, geometric excision, Fourier--Mukai provenance, or arithmetic/Hilbert--Pólya interpretation is proved. |
 | `QFMT-CMCMFIN-001` | For every nonzero modulus \(n\), the finite charge rotation relabels the delta basis of CMCM's diagonal Frobenius datum, induces its interpreted algebraic symmetric-theory automorphism, and every connected genus word evaluates to \(n^2\) times the unit identity; the checked \(n=2\) and \(n=3\) values are \(4\) and \(9\). | **Lean-verified** | `QFMT.reduceLattice_quantumFourierRotate`, `finitePoincareFrobeniusIso`, `finitePoincareInterpretedIso`, `finitePoincare_relabel_basis`, `finiteFrobeniusShadow_Z_genus_eq_smul_id`, and the modulus-two/three theorems in `formal/QFMT/FiniteFrobeniusShadow.lean`; CMCM is imported through the QFMT Lake dependency, whose revision pin is authoritative in the integrated tree | `QFMT-FINCALC-001`, `QFMT-QTORUS-ALG-001`, and CMCM's finite diagonal Frobenius API | **Falsify/downgrade:** the cross-repository pinned build fails, basis relabeling differs from the modular charge action, or a genus evaluation differs. This ordinary algebraic TQFT shadow forgets the central quantum phase and does not prove a higher categorical, geometric-bordism, defect, or operational comparison. |
 | `QFMT-CMCMGLUE-001` | For every modulus \(n\), including \(n=0\), continuous maps from CMCM's topological seam pushout to the discrete charge space \((\mathbb Z/n\mathbb Z)^2\) are equivalent to seam-compatible maps on the two pieces; this equivalence commutes with the finite Poincaré quarter-turn, and the discrete integral-to-modular reduction square remains compatible after sewing. | **Lean-verified** | `QFMT.cmcmTopologicalGluingRegularity`, `finiteChargeFieldGluingEquiv`, `finiteChargeFieldGluingEquiv_poincare`, `numericalPoincareTopHom_reduceCharge`, and `finiteChargeFieldGluingEquiv_reduce_poincare` in `formal/QFMT/TopologicalChargeGluing.lean`; CMCM revision `7fd53c60217c271436168e42e56bfb594efc0064`; focused/full build and standard-axiom audit | `QFMT-SCAFFOLD-001`, `QFMT-FINCALC-001`, and the pinned CMCM topological gluing API | **Falsify/downgrade:** the pinned dependency, focused/full build, axiom audit, restriction/gluing equivalence, equivariance, or reduction square fails, or the result is advertised beyond its discrete-field scope. This claim cannot upgrade `QFMT-FM-001`, `QFMT-CATDEC-001`, `QFMT-CMCMDEF-001`, Rung 1, or Rung 2 and supplies no local-Euclidean, smooth, factorization-homology, defect, state-space, or geometric-transform theorem. |
 | `QFMT-QTORUS-001` | For a frozen quasitriangular Hopf algebra, elliptic double, punctured-torus mapping-class lift, and invariant extraction, the Brochier--Jordan quantum Fourier automorphism induces the selected QFMT matrix or a precisely stated deformation of it. | **Speculation** | Initial literature/type boundary in `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; the exact LG-0 audit, algebra, extraction, and comparison are not selected locally | future completed exact LG-0 source/type audit | **Falsify:** the induced action is ill-typed or differs from the stated matrix/deformation. Upgrade to `Conjecture`: fix the ground ring, Hopf/ribbon/factorizability hypotheses, exact automorphism, invariant, bases, \(q\)-specialization, and equality. A shared modular-\(S\) symbol and the phrase “quantum Fourier” are insufficient. |
@@ -254,7 +264,7 @@ The finite spectral branch is:
 QFMT-FINQFT-001
    |--> QFMT-FINEIG-001
    +--> QFMT-FINSPEC-001 --> QFMT-FINTRACE-001 --> QFMT-FINSEW-001
-   +--> QFMT-WEYLCOCYCLE-001 - -> phase-space Weyl quantization
+   +--> QFMT-WEYLCOCYCLE-001 --> QFMT-WEYLQUANT-001 - -> Weyl basis/equivalence
 
 independently arithmetic kernel - -> Euler factors - -> explicit formula
    - -> self-adjoint analytic limit - -> complete zero-spectrum theorem
@@ -265,8 +275,9 @@ is gated in `spec/FINITE_SPECTRAL_HILBERT_POLYA_BRANCH.md`. In particular,
 `QFMT-FINTRACE-001` and `QFMT-FINSEW-001` start from arbitrary finite kernels;
 they supply no
 arithmetic identification, no analytic limit, and no Hilbert--Pólya or
-\(L\)-function-zero claim. `QFMT-WEYLCOCYCLE-001` freezes only the projective
-phase; the dashed quantization edge is not constructed.
+\(L\)-function-zero claim. `QFMT-WEYLQUANT-001` proves finite linear synthesis
+and twisted multiplicativity, but the dashed Weyl-basis/equivalence edge is not
+constructed.
 
 `QFMT-CMCMGLUE-001` is an independent ordinary-topological branch. It has no
 edge to `QFMT-CATDEC-001`, `QFMT-CMCMDEF-001`, or `QFMT-FM-001`: sewing maps
@@ -308,6 +319,7 @@ claim.
 | 2026-08-01 | `QFMT-CMCMGLUE-001` | unregistered | **Lean-verified** | `formal/QFMT/TopologicalChargeGluing.lean` at CMCM revision `7fd53c60217c271436168e42e56bfb594efc0064`; discrete modular-charge restriction/gluing equivalence, finite-quarter-turn equivariance, and sewn integral-reduction square on the compact Hausdorff second-countable carrier; no smooth, higher, defect, state-space, geometric-transform, or rung promotion |
 | 2026-08-08 | `QFMT-FINEIG-001`, `QFMT-FINSPEC-001`, `QFMT-FINTRACE-001` | unregistered | **Lean-verified** | `formal/QFMT/FiniteFourierEigenstates.lean` and `formal/QFMT/FiniteConvolutionSpectrum.lean`; exact finite eigenstates, cyclic-convolution diagonalization/Hermitian reality, and characteristic-polynomial/determinant/trace identities; no arithmetic-kernel, explicit-formula, analytic-limit, Hilbert--Pólya, or rung-promotion claim |
 | 2026-08-09 | `QFMT-FINSEW-001`, `QFMT-WEYLCOCYCLE-001` | unregistered | **Lean-verified** | `formal/QFMT/FiniteConvolutionSewing.lean` and `formal/QFMT/FiniteWeylSewing.lean`; associative/unital cyclic operator sewing with exact closure traces and the projective Weyl cocycle; cyclic state and finite-charge label space remain distinct, and no geometric excision or quantization-equivalence claim is made |
+| 2026-08-09 | `QFMT-WEYLQUANT-001` | unregistered | **Lean-verified** | `formal/QFMT/FiniteWeylQuantization.lean`; bundled linear Weyl endomorphisms, delta synthesis, and exact cocycle-twisted-convolution multiplicativity; no Weyl basis/equivalence, geometric, physical, or arithmetic promotion |
 
 Future rows are append-only. If a claim changes materially, allocate a new
 stable ID or version the exact statement rather than silently rewriting its
