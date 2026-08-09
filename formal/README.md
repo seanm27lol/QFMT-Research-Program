@@ -50,6 +50,23 @@ The parallel **Abelian QFM Corridor** preview adds six modules:
   with discrete integral-to-modular reduction, including `ZMod 0`
   (`QFMT-CMCMGLUE-001`).
 
+A separate finite spectral branch builds on the same explicit cyclic Hilbert
+space without changing either rung decision:
+
+- `QFMT/FiniteFourierEigenstates.lean`: delta states, normalized Fourier
+  character states, and exact clock/translation eigenstate equations; and
+- `QFMT/FiniteConvolutionSpectrum.lean`: cyclic convolution as a continuous
+  finite-Hilbert-space operator, explicit nonzero Fourier eigenvectors,
+  unitary diagonalization, self-adjointness for conjugate-symmetric kernels,
+  real Fourier symbols, characteristic-polynomial and determinant products,
+  and the equality between spectral trace powers and closed convolution
+  returns.
+
+These are finite-dimensional spectral theorems. They do not define an
+arithmetic `L`-function, construct a Hilbert--Pólya operator, justify an
+infinite-dimensional limit, or identify their determinant with any completed
+zeta function.
+
 A separate, non-promoting quantum-double label prepass adds
 `QFMT/QuantumDoubleLabels.lean`.  It replaces the first modular coordinate
 with an actual positive-exponent additive character, proves the label

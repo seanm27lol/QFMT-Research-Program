@@ -15,10 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GATE = Path("reviews/rung-1-gate.md")
 TOPOLOGICAL_GATE = Path("reviews/topological-charge-gluing-gate.md")
+FINITE_SPECTRAL_GATE = Path("reviews/finite-spectral-branch-gate.md")
 RELEASE_GATE_RECORDS = {
     GATE,
     Path("reviews/quantum-double-label-prepass-gate.md"),
     TOPOLOGICAL_GATE,
+    FINITE_SPECTRAL_GATE,
 }
 FORBIDDEN_LEAN = re.compile(
     r"\b(?:sorry|admit|sorryAx|native_decide|unsafe)\b|^\s*axiom\b",
@@ -45,6 +47,8 @@ REQUIRED = [
     "formal/QFMT/QuantumTorus.lean",
     "formal/QFMT/FiniteFourier.lean",
     "formal/QFMT/FiniteFourierUnitary.lean",
+    "formal/QFMT/FiniteFourierEigenstates.lean",
+    "formal/QFMT/FiniteConvolutionSpectrum.lean",
     "formal/QFMT/QuantumDoubleLabels.lean",
     "formal/QFMT/FiniteFrobeniusShadow.lean",
     "formal/QFMT/TopologicalChargeGluing.lean",
@@ -62,11 +66,13 @@ REQUIRED = [
     "spec/STRING_T_DUALITY_BRANCH.md",
     "spec/STRING_T_DUALITY_TYPE_DIAGRAM.md",
     "spec/CATEGORIFIED_LANGLANDS_HORIZON.md",
+    "spec/FINITE_SPECTRAL_HILBERT_POLYA_BRANCH.md",
     "spec/CLAIM_LEDGER.md",
     "reviews/abelian-qfm-corridor-gate.md",
     "reviews/finite-unitary-qft-gate.md",
     "reviews/quantum-double-label-prepass-gate.md",
     "reviews/topological-charge-gluing-gate.md",
+    "reviews/finite-spectral-branch-gate.md",
     "reviews/rung-1-gate.md",
     "scripts/validate_quantum_double_prepass.py",
 ]
@@ -83,6 +89,15 @@ TOPOLOGICAL_GLUE_HEADLINES = [
     "finiteChargeFieldGluingEquiv_poincare",
     "numericalPoincareTopHom_reduceCharge",
     "finiteChargeFieldGluingEquiv_reduce_poincare",
+]
+
+FINITE_SPECTRAL_HEADLINES = [
+    "finiteFourierCharacterState_translation_eigenstate",
+    "unitaryFourier_diagonalizes_cyclicConvolution",
+    "cyclicConvolutionOperator_hasEigenvector",
+    "cyclicConvolutionOperator_isSelfAdjoint",
+    "cyclicConvolution_spectralDeterminant",
+    "cyclicConvolution_trace_formula",
 ]
 
 HEADLINE_DECLARATIONS = [
@@ -124,6 +139,7 @@ HEADLINE_DECLARATIONS = [
     "unitaryFiniteFourier_norm",
     "unitaryFiniteFourier_inner",
     "unitaryFiniteFourier_conj_weyl",
+    *FINITE_SPECTRAL_HEADLINES,
     "finiteChargeToQuantumDoubleLabel_poincare",
     "quantumDoubleQuarterTurn_sq",
     "quantumDoubleQuarterTurn_fourth",
@@ -409,6 +425,20 @@ for marker in (
     if marker not in topological_gate:
         fail(f"topological charge-gluing gate is missing boundary marker: {marker}")
 
+finite_spectral_gate = (ROOT / FINITE_SPECTRAL_GATE).read_text(encoding="utf-8")
+for marker in (
+    "Decision: **ACCEPTED AS A FINITE SPECTRAL PRECURSOR**",
+    "Rung-1 decision: **RECLASSIFY (UNCHANGED)**",
+    "Rung-2 status: **LOCKED**",
+    "QFMT-FINEIG-001",
+    "QFMT-FINSPEC-001",
+    "QFMT-FINTRACE-001",
+    "not a Hilbert--Pólya operator",
+    "No `sorryAx` or custom project axiom",
+):
+    if marker not in finite_spectral_gate:
+        fail(f"finite spectral gate is missing boundary marker: {marker}")
+
 digest = audited_content_digest()
 if args.allow_pending:
     print(f"PASS: Rung-1 pre-gate structure; reviewed content digest sha256:{digest}")
@@ -428,6 +458,14 @@ else:
         fail(
             "topological charge-gluing content changed after review: "
             f"expected {topological_match.group(1)}, found {digest}"
+        )
+    finite_spectral_match = GATE_DIGEST.search(finite_spectral_gate)
+    if not finite_spectral_match:
+        fail("finite spectral gate does not record a reviewed content digest")
+    if finite_spectral_match.group(1) != digest:
+        fail(
+            "finite spectral content changed after review: "
+            f"expected {finite_spectral_match.group(1)}, found {digest}"
         )
 
 print("PASS: QFMT Rung-1 algebraic-release structure and evidence boundaries")

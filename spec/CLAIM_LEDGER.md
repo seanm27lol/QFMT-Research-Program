@@ -1,6 +1,6 @@
 # QFMT Claim Ledger
 
-Version: 0.9
+Version: 1.0
 
 Specification: [`../QFMT-SPEC.md`](../QFMT-SPEC.md)
 
@@ -97,6 +97,17 @@ geometric Fourier--Mukai transform, or the program's topological certificate.
 No existing claim is promoted: Rung 1 remains `RECLASSIFY`, and Rung 2
 remains locked.
 
+Ledger version 1.0 adds a parallel finite spectral branch.
+`QFMT-FINEIG-001`, `QFMT-FINSPEC-001`, and `QFMT-FINTRACE-001` are
+**Lean-verified**, respectively, for exact finite translation eigenstates,
+Fourier diagonalization of cyclic convolution with Hermitian-kernel reality,
+and finite characteristic-polynomial/determinant/trace formulas. The kernel
+is an arbitrary function on the finite additive cyclic group; none of these
+claims gives it arithmetic provenance, identifies a Hecke or Frobenius
+operator, proves Weil's explicit formula, constructs an analytic
+Hilbert--Pólya operator, or locates an \(L\)-function zero. Rung 1 remains
+`RECLASSIFY`, and Rung 2 remains locked.
+
 ## Ledger
 
 | Stable ID | Exact claim | Status | Current evidence artifact | Dependencies | Falsification or upgrade gate |
@@ -131,6 +142,9 @@ remains locked.
 | `QFMT-QTORUS-ALG-001` | For a commutative ring \(R\) and a unit \(q\), the project-local finite-support twisted Laurent algebra on \(\mathbb Z^2\), with \(e_{(a,b)}e_{(c,d)}=q^{-bc}e_{(a+c,b+d)}\), has an \(R\)-algebra automorphism \(e_{(a,b)}\mapsto q^{ab}e_{(b,-a)}\); it sends \(U\) to \(e_{(0,-1)}\), sends \(V\) to \(U\), and its fourth power is the identity. | **Lean-verified** | `QFMT.QuantumTorus.U_mul_V`, `quantumFourier`, `quantumFourier_monomial`, `quantumFourier_U`, `quantumFourier_V`, and `quantumFourier_fourth` in `formal/QFMT/QuantumTorus.lean`; focused pinned build and standard-axiom audit | none; this is the explicitly defined project-local algebra | **Falsify/downgrade:** associativity, cocycle compatibility, invertibility, a generator image, or the fourth-power theorem fails under the pins. This claim does not identify the algebra with a Brochier--Jordan elliptic double, a factorization-homology value, a finite-dimensional Hilbert-space QFT, or a physical process. |
 | `QFMT-FINDFT-001` | For every nonzero modulus \(n\), Mathlib's algebraically normalized positive-exponent inverse DFT on complex functions over \(\mathbb Z/n\mathbb Z\) satisfies \(F(U_aV_b)F^{-1}=\chi(ab)U_bV_{-a}\); the generator laws hold at \(n=2,3\), and a coefficient \(c\) with \(2c=-1\) exists for odd \(n\) but not for even \(n\). | **Lean-verified** | `QFMT.finiteFourier_weyl_intertwining`, `finiteFourier_conj_weyl`, `finiteFourier_conj_U`, `finiteFourier_conj_V`, the modulus-two/three benchmarks, `oddPhaseCoefficient_spec`, and `even_no_phaseCoefficient` in `formal/QFMT/FiniteFourier.lean`; focused pinned build | `QFMT-FINCALC-001` for the shared coordinate action | **Falsify/downgrade:** the character phase, conjugated exponents, benchmark signs, or odd/even arithmetic fails under the pins. This is an exact finite linear-algebra result; no unitary normalization, physical encoding, circuit, defect, or hardware implementation is claimed. |
 | `QFMT-FINQFT-001` | For every nonzero modulus \(n\), the positive-exponent \(1/\sqrt n\) Fourier matrix on `EuclideanSpace ℂ (ZMod n)` is unitary; its bundled linear-isometry equivalence preserves norms and inner products and conjugates the transported ordered Weyl maps by \(F(U_aV_b)F^{-1}=\chi(ab)U_bV_{-a}\). | **Lean-verified** | `QFMT.normalizedFiniteFourierMatrix_conjTranspose_mul`, `normalizedFiniteFourierMatrix_mem_unitaryGroup`, `unitaryFiniteFourier_norm`, `unitaryFiniteFourier_inner`, and `unitaryFiniteFourier_conj_weyl` in `formal/QFMT/FiniteFourierUnitary.lean`; focused pinned build and standard-axiom audit | `QFMT-FINDFT-001` for the established algebraic Weyl law and `QFMT-FINCALC-001` for the charge action | **Falsify/downgrade:** the normalization, unitary identity, norm/inner-product law, central phase, or conjugated exponents fail under the pins. This is a narrow finite-cyclic-register operational certificate; it does not construct the selected \(D(\mathbb Z_2)\) label register, label-to-state encoding, comparison square, compiled circuit, hardware process, physical defect, topological protection, or geometric Fourier--Mukai provenance, and it does not upgrade `QFMT-REAL-001`. |
+| `QFMT-FINEIG-001` | For every nonzero modulus \(n\), the normalized Fourier image of the delta state at \(a\) is a nonzero state with value \(n^{-1/2}\chi(ak)\) at \(k\), and every pure translation `finiteHilbertWeyl b 0` acts on it by the eigenvalue \(\chi(ba)\). | **Lean-verified** | `QFMT.finiteFourierCharacterState_apply`, `finiteFourierCharacterState_ne_zero`, and `finiteFourierCharacterState_translation_eigenstate` in `formal/QFMT/FiniteFourierEigenstates.lean`; the proof transports the already verified Weyl intertwining law | `QFMT-FINQFT-001` | **Falsify/downgrade:** the state is zero, the positive-exponent eigenvalue or translation convention changes, a focused build or axiom audit fails, or the result is advertised as a Hecke/Frobenius/Fourier--Mukai eigenobject or Hilbert--Pólya eigenstate. |
+| `QFMT-FINSPEC-001` | For every nonzero modulus and every complex kernel \(\kappa\) on `ZMod n`, the normalized Fourier matrix diagonalizes \(C_\kappa(x,y)=\kappa(x-y)\) with explicit symbol \(\widehat\kappa(k)=\sum_a\kappa(a)\chi(ak)\), and the associated continuous operator has the corresponding nonzero character eigenvectors; if \(\kappa(-a)=\overline{\kappa(a)}\), then the operator is self-adjoint and every symbol is real. | **Lean-verified** | `QFMT.unitaryFourier_diagonalizes_cyclicConvolution`, `cyclicConvolutionOperator_hasEigenvector`, `cyclicConvolutionOperator_isSelfAdjoint`, `cyclicFourierSymbol_star_eq`, and `cyclicFourierSymbol_im_eq_zero` in `formal/QFMT/FiniteConvolutionSpectrum.lean`; focused pinned build and standard-axiom audit | `QFMT-FINQFT-001` | **Falsify/downgrade:** the diagonalization sign, operator eigenvector, adjoint convention, self-adjointness condition, or reality theorem fails. This is a bounded finite-dimensional continuous operator from an arbitrary kernel, with no arithmetic provenance, unbounded-domain problem, compact-resolvent limit, or analytic Hilbert--Pólya identification. |
+| `QFMT-FINTRACE-001` | For every nonzero modulus, cyclic kernel \(\kappa\), scalar \(z\), and natural \(m\), the convolution characteristic polynomial and \(\det(zI-C_\kappa)\) factor over the explicit Fourier symbols, while \(\operatorname{Tr}(C_\kappa^m)=n\kappa^{*m}(0)=\sum_k\widehat\kappa(k)^m\). | **Lean-verified** | `QFMT.cyclicConvolution_charpoly_factorization`, `cyclicConvolution_spectralDeterminant`, `cyclicConvolution_trace_power_return`, `cyclicConvolution_trace_power_spectral`, and `cyclicConvolution_trace_formula` in `formal/QFMT/FiniteConvolutionSpectrum.lean`; focused pinned build and standard-axiom audit | `QFMT-FINSPEC-001` and the project-local cyclic convolution definitions | **Falsify/downgrade:** the factorization, return-amplitude identity, spectral sum, focused build, or axiom audit fails. This ordinary finite determinant/trace identity is not a Fredholm or zeta-regularized determinant, Weil's explicit formula, an Euler factor, or a zero theorem. |
 | `QFMT-CMCMFIN-001` | For every nonzero modulus \(n\), the finite charge rotation relabels the delta basis of CMCM's diagonal Frobenius datum, induces its interpreted algebraic symmetric-theory automorphism, and every connected genus word evaluates to \(n^2\) times the unit identity; the checked \(n=2\) and \(n=3\) values are \(4\) and \(9\). | **Lean-verified** | `QFMT.reduceLattice_quantumFourierRotate`, `finitePoincareFrobeniusIso`, `finitePoincareInterpretedIso`, `finitePoincare_relabel_basis`, `finiteFrobeniusShadow_Z_genus_eq_smul_id`, and the modulus-two/three theorems in `formal/QFMT/FiniteFrobeniusShadow.lean`; CMCM is imported through the QFMT Lake dependency, whose revision pin is authoritative in the integrated tree | `QFMT-FINCALC-001`, `QFMT-QTORUS-ALG-001`, and CMCM's finite diagonal Frobenius API | **Falsify/downgrade:** the cross-repository pinned build fails, basis relabeling differs from the modular charge action, or a genus evaluation differs. This ordinary algebraic TQFT shadow forgets the central quantum phase and does not prove a higher categorical, geometric-bordism, defect, or operational comparison. |
 | `QFMT-CMCMGLUE-001` | For every modulus \(n\), including \(n=0\), continuous maps from CMCM's topological seam pushout to the discrete charge space \((\mathbb Z/n\mathbb Z)^2\) are equivalent to seam-compatible maps on the two pieces; this equivalence commutes with the finite Poincaré quarter-turn, and the discrete integral-to-modular reduction square remains compatible after sewing. | **Lean-verified** | `QFMT.cmcmTopologicalGluingRegularity`, `finiteChargeFieldGluingEquiv`, `finiteChargeFieldGluingEquiv_poincare`, `numericalPoincareTopHom_reduceCharge`, and `finiteChargeFieldGluingEquiv_reduce_poincare` in `formal/QFMT/TopologicalChargeGluing.lean`; CMCM revision `7fd53c60217c271436168e42e56bfb594efc0064`; focused/full build and standard-axiom audit | `QFMT-SCAFFOLD-001`, `QFMT-FINCALC-001`, and the pinned CMCM topological gluing API | **Falsify/downgrade:** the pinned dependency, focused/full build, axiom audit, restriction/gluing equivalence, equivariance, or reduction square fails, or the result is advertised beyond its discrete-field scope. This claim cannot upgrade `QFMT-FM-001`, `QFMT-CATDEC-001`, `QFMT-CMCMDEF-001`, Rung 1, or Rung 2 and supplies no local-Euclidean, smooth, factorization-homology, defect, state-space, or geometric-transform theorem. |
 | `QFMT-QTORUS-001` | For a frozen quasitriangular Hopf algebra, elliptic double, punctured-torus mapping-class lift, and invariant extraction, the Brochier--Jordan quantum Fourier automorphism induces the selected QFMT matrix or a precisely stated deformation of it. | **Speculation** | Initial literature/type boundary in `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; the exact LG-0 audit, algebra, extraction, and comparison are not selected locally | future completed exact LG-0 source/type audit | **Falsify:** the induced action is ill-typed or differs from the stated matrix/deformation. Upgrade to `Conjecture`: fix the ground ring, Hopf/ribbon/factorizability hypotheses, exact automorphism, invariant, bases, \(q\)-specialization, and equality. A shared modular-\(S\) symbol and the phrase “quantum Fourier” are insufficient. |
@@ -232,6 +246,23 @@ automorphism nor a 2-Fourier--Mukai equivalence becomes a finite
 quantum-computing QFT without its own explicit encoding and
 unitarity/isometry/CPTP theorem.
 
+The finite spectral branch is:
+
+```text
+QFMT-FINQFT-001
+   |--> QFMT-FINEIG-001
+   +--> QFMT-FINSPEC-001 --> QFMT-FINTRACE-001
+
+independently arithmetic kernel - -> Euler factors - -> explicit formula
+   - -> self-adjoint analytic limit - -> complete zero-spectrum theorem
+```
+
+Only the solid finite arrows are established. The dashed research direction
+is gated in `spec/FINITE_SPECTRAL_HILBERT_POLYA_BRANCH.md`. In particular,
+`QFMT-FINTRACE-001` starts from an arbitrary finite kernel; it supplies no
+arithmetic identification, no analytic limit, and no Hilbert--Pólya or
+\(L\)-function-zero claim.
+
 `QFMT-CMCMGLUE-001` is an independent ordinary-topological branch. It has no
 edge to `QFMT-CATDEC-001`, `QFMT-CMCMDEF-001`, or `QFMT-FM-001`: sewing maps
 to a discrete charge space does not construct a higher theory, defect
@@ -270,6 +301,7 @@ claim.
 | 2026-07-29 | `QFMT-ANY-001` | **Conjecture** | **Lean-verified** | modulus-two involution, electric--magnetic swap, fusion/dual, twist, and mutual-monodromy theorems plus exact four-label table; categorical braiding and wall claims excluded |
 | 2026-07-29 | `QFMT-NUMBRIDGE-001` | unregistered | **Lean-verified** | `formal/QFMT/ConditionalNumericalBridge.lean`; supplied coordinates/transform plus two generator images determine the full integral and finite triangles; no geometric-input construction or Rung-1 promotion |
 | 2026-08-01 | `QFMT-CMCMGLUE-001` | unregistered | **Lean-verified** | `formal/QFMT/TopologicalChargeGluing.lean` at CMCM revision `7fd53c60217c271436168e42e56bfb594efc0064`; discrete modular-charge restriction/gluing equivalence, finite-quarter-turn equivariance, and sewn integral-reduction square on the compact Hausdorff second-countable carrier; no smooth, higher, defect, state-space, geometric-transform, or rung promotion |
+| 2026-08-08 | `QFMT-FINEIG-001`, `QFMT-FINSPEC-001`, `QFMT-FINTRACE-001` | unregistered | **Lean-verified** | `formal/QFMT/FiniteFourierEigenstates.lean` and `formal/QFMT/FiniteConvolutionSpectrum.lean`; exact finite eigenstates, cyclic-convolution diagonalization/Hermitian reality, and characteristic-polynomial/determinant/trace identities; no arithmetic-kernel, explicit-formula, analytic-limit, Hilbert--Pólya, or rung-promotion claim |
 
 Future rows are append-only. If a claim changes materially, allocate a new
 stable ID or version the exact statement rather than silently rewriting its

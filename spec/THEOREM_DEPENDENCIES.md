@@ -300,6 +300,51 @@ CMCM's ordinary commutative-Frobenius universal property can classify the
 right-hand side once the inputs exist. It neither constructs those inputs nor
 proves the missing geometric-bordism equivalence.
 
+## Parallel finite spectral and Hilbert--Pólya branch
+
+This branch is specified in
+[`FINITE_SPECTRAL_HILBERT_POLYA_BRANCH.md`](FINITE_SPECTRAL_HILBERT_POLYA_BRANCH.md).
+Its solid arrows are theorem dependencies; the dashed arrows are gated
+research directions and confer no rung promotion.
+
+```mermaid
+flowchart TD
+  FU["QFMT-FINQFT-001: normalized finite Fourier unitary"]
+  FE["QFMT-FINEIG-001: finite translation eigenstates"]
+  FS["QFMT-FINSPEC-001: convolution spectrum and Hermitian reality"]
+  FT["QFMT-FINTRACE-001: finite determinant and trace formula"]
+  AK["independently arithmetic kernel"]
+  EF["local Euler-factor theorem"]
+  EX["genuine explicit formula"]
+  SA["self-adjoint analytic limit"]
+  HP["complete Hilbert--Pólya identification"]
+
+  FU --> FE
+  FU --> FS
+  FS --> FT
+  FT -. "algebraic template only" .-> AK
+  AK -.-> EF
+  EF -.-> EX
+  EX -.-> SA
+  SA -.-> HP
+```
+
+`QFMT-FINEIG-001` isolates the exact character eigenstates already implicit
+in the verified unitary/Weyl law. `QFMT-FINSPEC-001` diagonalizes the matrix
+\(C_\kappa(x,y)=\kappa(x-y)\), packages the characters as genuine nonzero
+eigenvectors of the associated finite continuous operator, and proves that
+operator self-adjoint with real symbols under
+\(\kappa(-a)=\overline{\kappa(a)}\). `QFMT-FINTRACE-001` factors its
+characteristic polynomial and finite determinant and equates power traces
+with both convolution returns and spectral power sums.
+
+The current kernel is arbitrary. There is no theorem deriving it from prime,
+Hecke, or Frobenius data, no Euler-product or explicit-formula theorem, no
+operator convergence, and no complete zero-spectrum identification.
+Fourier--Mukai or Hecke eigenobjects also remain categorically distinct from
+eigenvectors of a self-adjoint Hilbert-space operator. The dashed path cannot
+be made solid by fitting a finite spectrum to a zero table.
+
 ## Planned formal and evidence modules
 
 These are ownership boundaries, not claims that the files or theorems already
@@ -318,6 +363,9 @@ exist. Names may change only together with this graph and the claim ledger.
 | `QFMT-QTORUS-ALG-001` | `formal/QFMT/QuantumTorus.lean` | Completed project-local twisted Laurent algebra, phase-corrected quarter-turn automorphism, and power law; no elliptic-double identification |
 | `QFMT-FINDFT-001` | `formal/QFMT/FiniteFourier.lean` | Completed algebraically normalized inverse-DFT/Weyl conjugation, \(n=2,3\) benchmarks, and odd/even phase boundary; no unitary or operational claim |
 | `QFMT-FINQFT-001` | `formal/QFMT/FiniteFourierUnitary.lean` | Completed \(1/\sqrt n\)-normalized unitary on `EuclideanSpace ℂ (ZMod n)`, norm/inner-product preservation, and exact phased Weyl conjugation; finite cyclic-register certificate only, with no selected label/geometric/circuit/physical comparison |
+| `QFMT-FINEIG-001` | `formal/QFMT/FiniteFourierEigenstates.lean` | Completed nonzero normalized Fourier character states and exact pure-translation eigenvalue law; finite additive cyclic register only, with no Hecke, Frobenius, Fourier--Mukai, or Hilbert--Pólya semantics |
+| `QFMT-FINSPEC-001` | `formal/QFMT/FiniteConvolutionSpectrum.lean` | Completed normalized-Fourier diagonalization, nonzero character eigenvectors for the induced continuous operator, and finite self-adjointness/real-symbol theorems under kernel symmetry; no arithmetic provenance, unbounded-domain construction, or analytic operator limit |
+| `QFMT-FINTRACE-001` | `formal/QFMT/FiniteConvolutionSpectrum.lean` | Completed characteristic-polynomial and finite-determinant factorizations and return/spectral power-trace formula; no Euler factor, Weil explicit formula, regularized determinant, or zero theorem |
 | `QFMT-CMCMFIN-001` | `formal/QFMT/FiniteFrobeniusShadow.lean` plus the Lake-pinned CMCM dependency | Completed finite delta-basis relabeling and connected genus value \(n^2\); ordinary phase-forgetting TQFT shadow only |
 | `QFMT-CMCMGLUE-001` | `formal/QFMT/TopologicalChargeGluing.lean` plus CMCM revision `7fd53c60217c271436168e42e56bfb594efc0064` | Completed restriction/gluing equivalence for continuous discrete modular-charge fields, finite-quarter-turn equivariance, and sewn integral-reduction square on the compact Hausdorff second-countable pushout; no local-Euclidean, smooth, factorization-homology, defect, state-space, or geometric-transform claim |
 | `LG2`, `QFMT-QTORUS-001` | planned exact elliptic-double/invariant comparison | Brochier--Jordan source object, hypotheses, invariant extraction, and comparison with the project-local algebra; no finite Hilbert-space or circuit semantics |
