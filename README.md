@@ -147,6 +147,23 @@ geometric Fourier--Mukai provenance or `QFMT-CMP-001`, a compiled circuit, a
 physical realization, or topological protection. The exact CMCM revision is
 recorded by the QFMT Lake dependency.
 
+A parallel [finite spectral and Hilbert--Pólya
+branch](spec/FINITE_SPECTRAL_HILBERT_POLYA_BRANCH.md) now proves three further
+finite statements in Lean: normalized Fourier character states are exact
+translation eigenstates; the normalized Fourier unitary diagonalizes cyclic
+convolution, with explicit continuous-operator eigenvectors and
+conjugate-symmetric kernels giving a self-adjoint finite operator and real
+symbols; and the resulting
+characteristic polynomial, determinant, and trace powers have exact spectral
+factorizations and return-amplitude formulas. These are
+`QFMT-FINEIG-001`, `QFMT-FINSPEC-001`, and `QFMT-FINTRACE-001`. The kernels
+are arbitrary finite cyclic kernels, not independently derived arithmetic
+kernels, so these results neither locate zeta zeros nor construct a
+Hilbert--Pólya operator. The branch records a gated direction through
+arithmetic provenance, local Euler factors, an actual explicit formula,
+self-adjoint operator convergence, and a global trace/determinant theorem.
+Rung 1 remains `RECLASSIFY`, and Rung 2 remains locked.
+
 The phrase **Fully Realized Selected-Case QFMT** is reserved until one
 selected case has all five certificates: mathematical/geometric, quantum
 algebraic, operational, topological, and comparison. The corridor presently
@@ -179,6 +196,11 @@ and Rung 2 remains locked.
   horizon](spec/CATEGORIFIED_LANGLANDS_HORIZON.md) -- literature-audited
   higher-categorical targets, the Abelian QFM Corridor preview, and the exact
   decategorification boundary with CMCM.
+- [Finite spectral and Hilbert--Pólya
+  branch](spec/FINITE_SPECTRAL_HILBERT_POLYA_BRANCH.md) -- the exact finite
+  eigenstate, convolution-spectrum, determinant, and trace results together
+  with the arithmetic-provenance and analytic-limit gates required before any
+  Hilbert--Pólya claim.
 - [Rung-1 gate](reviews/rung-1-gate.md) -- algebraic-release evidence and the
   `RECLASSIFY` decision.
 - [Finite cyclic-register unitary

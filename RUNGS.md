@@ -32,6 +32,15 @@ without changing the locked status of the finite rung ladder. A separate
 categorified-Langlands and quantum-Fourier horizon is registered in
 `spec/CATEGORIFIED_LANGLANDS_HORIZON.md`; it likewise creates no bypass around
 the geometric Rung-1 gate.
+A parallel finite spectral branch is registered in
+`spec/FINITE_SPECTRAL_HILBERT_POLYA_BRANCH.md`. It proves exact finite Fourier
+eigenstates, cyclic-convolution diagonalization, explicit operator
+eigenvectors, finite self-adjointness/Hermitian reality, and finite
+determinant/trace formulas as `QFMT-FINEIG-001`,
+`QFMT-FINSPEC-001`, and `QFMT-FINTRACE-001`. Its kernels are currently
+arbitrary, not independently arithmetic; it therefore supplies neither a
+zeta-zero result nor a Hilbert--Pólya operator and creates no promotion edge
+around Rung 1 or Rung 2.
 
 An **Abelian QFM Corridor** preview now joins seven Lean-verified results
 across those parallel branches: the integral cohomological
@@ -253,6 +262,25 @@ reconstruction and a cohomological precursor are useful independent results.
 It has no promotion edge to Rungs 2 or 3. In particular, a worldsheet
 T-duality defect is not automatically a \(2+1\)-dimensional anyon wall, and
 neither is automatically a finite unitary, isometry, or CPTP process.
+
+The parallel finite spectral branch has a separate, non-promoting dependency
+spine:
+
+```text
+QFMT-FINQFT-001
+   ├──> QFMT-FINEIG-001: exact finite translation eigenstates
+   └──> QFMT-FINSPEC-001: cyclic convolution spectrum/Hermitian reality
+              └──> QFMT-FINTRACE-001: finite determinant and trace formula
+                         - -> independently arithmetic kernel
+                         - -> Euler-factor and explicit-formula theorems
+                         - -> controlled self-adjoint analytic limit
+```
+
+The dashed steps are research gates, not established arrows. In particular,
+the power-trace identity for an arbitrary finite kernel is not Weil's
+explicit formula, a finite Hermitian matrix is not an analytic
+Hilbert--Pólya operator, and Fourier--Mukai or Hecke eigenobjects do not by
+themselves identify zeta zeros.
 
 Rungs 5 and 6 test a finite operational instance; they cannot prove the
 general realization functor sought in Rungs 9–10.

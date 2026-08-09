@@ -5,6 +5,8 @@ import QFMT.PoincareCohomology
 import QFMT.QuantumTorus
 import QFMT.FiniteFourier
 import QFMT.FiniteFourierUnitary
+import QFMT.FiniteFourierEigenstates
+import QFMT.FiniteConvolutionSpectrum
 import QFMT.QuantumDoubleLabels
 import QFMT.FiniteFrobeniusShadow
 import QFMT.TopologicalChargeGluing
@@ -15,7 +17,8 @@ import QFMT.TopologicalChargeGluing
 This file keeps the kernel dependencies of the Rung-0 scaffold and the
 Rung-1 algebraic release, together with the conditional rank--degree,
 cohomological, quantum-torus, finite-Fourier, and finite-CMCM-shadow corridor
-headlines, visible in the ordinary package build and in CI.
+headlines, together with the finite spectral branch, visible in the ordinary
+package build and in CI.
 -/
 
 #print axioms QFMT.reduceCharge_numericalPoincareAction
@@ -62,6 +65,19 @@ headlines, visible in the ordinary package build and in CI.
 #print axioms QFMT.unitaryFiniteFourier_norm
 #print axioms QFMT.unitaryFiniteFourier_inner
 #print axioms QFMT.unitaryFiniteFourier_conj_weyl
+#print axioms QFMT.finiteDeltaState_clock_eigenstate
+#print axioms QFMT.finiteFourierCharacterState_translation_eigenstate
+#print axioms QFMT.cyclicConvolutionMatrix_convolution
+#print axioms QFMT.unitaryFourier_diagonalizes_cyclicConvolution
+#print axioms QFMT.cyclicConvolutionOperator_hasEigenvector
+#print axioms QFMT.cyclicConvolution_charpoly_factorization
+#print axioms QFMT.cyclicConvolution_spectralDeterminant
+#print axioms QFMT.cyclicConvolution_trace_power_return
+#print axioms QFMT.cyclicConvolution_trace_power_spectral
+#print axioms QFMT.cyclicConvolution_trace_formula
+#print axioms QFMT.cyclicConvolutionMatrix_isHermitian
+#print axioms QFMT.cyclicConvolutionOperator_isSelfAdjoint
+#print axioms QFMT.cyclicFourierSymbol_im_eq_zero
 #print axioms QFMT.finiteChargeToQuantumDoubleLabel_poincare
 #print axioms QFMT.quantumDoubleQuarterTurn_sq
 #print axioms QFMT.quantumDoubleQuarterTurn_fourth
