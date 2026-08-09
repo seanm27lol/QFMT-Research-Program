@@ -2,12 +2,14 @@
 
 Date: 2026-08-08
 
-Reviewed content digest: `sha256:43ad420a7e8aa0550257c41ce514007cfbfbd8a617cefe0012585edb237e3817`
+Reviewed content digest: `sha256:3204804cbcc88471f43612be70de8c3b94f0152d3dd00d45e10ff45d52e63b47`
 
 The original finite-spectral release was frozen at
 `sha256:34faf5245960361748dc01ad1b22cf29c3964f6e79cb8e0c26a07aab8f6b6053`.
-The digest above freezes its finite-sewing extension, reviewed on 2026-08-09
-under the unchanged CMCM pin
+The finite-sewing extension was frozen at
+`sha256:52ddb137fe68046ade991abf2fccfda04ce4ca1ea29eee2eb754695eb59b3e83`.
+The digest above freezes the subsequent Weyl-quantization extension, reviewed
+on 2026-08-09 under the unchanged CMCM pin
 `7fd53c60217c271436168e42e56bfb594efc0064`.
 
 Decision: **ACCEPTED AS A FINITE SPECTRAL PRECURSOR**

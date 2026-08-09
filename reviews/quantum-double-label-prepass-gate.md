@@ -6,7 +6,7 @@ Automated structural result: **PASS**
 
 Review date: 2026-07-29
 
-Reviewed content digest: `sha256:43ad420a7e8aa0550257c41ce514007cfbfbd8a617cefe0012585edb237e3817`
+Reviewed content digest: `sha256:3204804cbcc88471f43612be70de8c3b94f0152d3dd00d45e10ff45d52e63b47`
 
 Primary exact-table SHA-256:
 `a152f9c082515886a5c684ed7905d4c0b154f075f2f55a6bca933bf87a684372`
@@ -113,7 +113,8 @@ parallel release tranche have stopped changing. Updating this gate's digest
 does not alter the decision: Rung 1 remains `RECLASSIFY`, and Rung 2 remains
 locked.
 
-The digest excludes only this record and `reviews/rung-1-gate.md`; excluding
-both mutable digest-record files prevents circular self-reference. Every
-source, specification, checker, paper, lockfile, and other evidence artifact
-is included.
+The digest excludes exactly the four mutable digest records: this record,
+`reviews/rung-1-gate.md`, `reviews/topological-charge-gluing-gate.md`, and
+`reviews/finite-spectral-branch-gate.md`. Excluding those records prevents
+circular self-reference. Every source, specification, checker, paper,
+lockfile, and other evidence artifact is included.

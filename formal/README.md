@@ -64,6 +64,8 @@ space without changing either rung decision:
 - `QFMT/FiniteConvolutionSewing.lean`: associative/unital cyclic convolution,
   operator composition, Fourier-symbol multiplication, and two-kernel closure
   traces; and
+- `QFMT/FiniteWeylSewing.lean`: the exact projective composition phase for
+  ordered finite Weyl maps; and
 - `QFMT/FiniteWeylQuantization.lean`: bundled linear Weyl endomorphisms,
   phase-space synthesis, delta synthesis, and the exact theorem sending the
   cocycle-twisted convolution to endomorphism composition.

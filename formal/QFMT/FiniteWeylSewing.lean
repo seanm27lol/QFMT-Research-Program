@@ -5,10 +5,11 @@ import QFMT.FiniteFourierUnitary
 
 The ordered clock/translation operators on the finite cyclic Hilbert space
 form a projective representation of the phase-space label group. This file
-freezes the exact cocycle sign needed by a future Weyl-quantization map from
-`FiniteCharge n` kernels to endomorphisms of `FiniteHilbertState n`.
+freezes the exact cocycle sign used by `FiniteWeylQuantization` to construct
+the Weyl-synthesis map from `FiniteCharge n` coefficients to endomorphisms of
+`FiniteHilbertState n` and prove twisted-convolution multiplicativity.
 
-No phase-space operator basis, twisted-convolution equivalence, CMCM state
+No phase-space operator basis, quantization equivalence, CMCM state
 assignment, or geometric sewing theorem is claimed here.
 -/
 

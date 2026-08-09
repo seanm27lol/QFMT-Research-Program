@@ -108,6 +108,15 @@ operator, proves Weil's explicit formula, constructs an analytic
 Hilbert--Pólya operator, or locates an \(L\)-function zero. Rung 1 remains
 `RECLASSIFY`, and Rung 2 remains locked.
 
+Ledger version 1.1 adds `QFMT-WEYLQUANT-001`. The ordered finite Weyl maps
+now bundle as complex-linear endomorphisms; a linear phase-space synthesis
+map recovers each labeled Weyl operator from its delta coefficient and sends
+the defined cocycle-twisted convolution to operator composition. This does
+not prove a Weyl basis, independence or spanning, injectivity, surjectivity,
+an algebra/quantization equivalence, CMCM state assignment, geometric
+excision, physical semantics, arithmetic provenance, or a Hilbert--Pólya
+identification. No rung decision changes.
+
 ## Ledger
 
 | Stable ID | Exact claim | Status | Current evidence artifact | Dependencies | Falsification or upgrade gate |
