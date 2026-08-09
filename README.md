@@ -170,10 +170,13 @@ send sewing to multiplication and composition, Fourier symbols send it to
 pointwise multiplication, and closing a two-kernel composite gives the exact
 return and spectral trace formulas (`QFMT-FINSEW-001`). Separately, the
 ordered Weyl maps satisfy the projective composition law with cocycle
-`χ(-bc)` (`QFMT-WEYLCOCYCLE-001`). That phase is only a prerequisite for a
-future phase-space twisted-convolution/quantization theorem. The current
+`χ(-bc)` (`QFMT-WEYLCOCYCLE-001`). They now bundle as linear endomorphisms;
+the linear phase-space synthesis map sends a delta coefficient to its labeled
+Weyl operator and sends the cocycle-twisted convolution to operator composition
+(`QFMT-WEYLQUANT-001`). The current
 `n`-dimensional cyclic state is not the `n^2`-element `FiniteCharge n` label
-space, and neither theorem connects operator composition to CMCM's
+space, and no Weyl-basis, injectivity, surjectivity, or quantization-equivalence
+theorem is claimed. These results do not connect operator composition to CMCM's
 topological seam pushout. No geometric state assignment or excision theorem
 is claimed.
 

@@ -48,6 +48,7 @@ REQUIRED = [
     "formal/QFMT/FiniteFourier.lean",
     "formal/QFMT/FiniteFourierUnitary.lean",
     "formal/QFMT/FiniteWeylSewing.lean",
+    "formal/QFMT/FiniteWeylQuantization.lean",
     "formal/QFMT/FiniteFourierEigenstates.lean",
     "formal/QFMT/FiniteConvolutionSpectrum.lean",
     "formal/QFMT/FiniteConvolutionSewing.lean",
@@ -114,6 +115,12 @@ FINITE_SEWING_HEADLINES = [
     "cyclicConvolution_trace_composition_spectral",
 ]
 
+FINITE_WEYL_QUANTIZATION_HEADLINES = [
+    "finiteHilbertWeylLinear_comp",
+    "finiteWeylQuantization_delta",
+    "finiteWeylQuantization_twistedConvolution",
+]
+
 HEADLINE_DECLARATIONS = [
     "selectedEllipticCurve_discriminant",
     "selectedEllipticCurve_discriminant_ne_zero",
@@ -155,6 +162,7 @@ HEADLINE_DECLARATIONS = [
     "unitaryFiniteFourier_conj_weyl",
     *FINITE_SPECTRAL_HEADLINES,
     *FINITE_SEWING_HEADLINES,
+    *FINITE_WEYL_QUANTIZATION_HEADLINES,
     "finiteChargeToQuantumDoubleLabel_poincare",
     "quantumDoubleQuarterTurn_sq",
     "quantumDoubleQuarterTurn_fourth",
@@ -292,6 +300,7 @@ for declaration in (
     + TOPOLOGICAL_GLUE_HEADLINES
     + FINITE_SPECTRAL_HEADLINES
     + FINITE_SEWING_HEADLINES
+    + FINITE_WEYL_QUANTIZATION_HEADLINES
 ):
     marker = f"'QFMT.{declaration}' depends on axioms:"
     if marker not in recorded_axiom_audit:
@@ -329,6 +338,7 @@ required_statuses = {
     "QFMT-FINQFT-001": "Lean-verified",
     "QFMT-FINSEW-001": "Lean-verified",
     "QFMT-WEYLCOCYCLE-001": "Lean-verified",
+    "QFMT-WEYLQUANT-001": "Lean-verified",
     "QFMT-CMCMFIN-001": "Lean-verified",
     "QFMT-NUMBRIDGE-001": "Lean-verified",
     "QFMT-CMCMGLUE-001": "Lean-verified",
@@ -457,6 +467,8 @@ for marker in (
     "QFMT-FINTRACE-001",
     "QFMT-FINSEW-001",
     "QFMT-WEYLCOCYCLE-001",
+    "QFMT-WEYLQUANT-001",
+    "not a Weyl basis or quantization equivalence",
     "n-dimensional cyclic state",
     "n^2-element finite-charge label space",
     "not a geometric excision theorem",

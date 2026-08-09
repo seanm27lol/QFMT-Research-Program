@@ -60,12 +60,20 @@ space without changing either rung decision:
   unitary diagonalization, self-adjointness for conjugate-symmetric kernels,
   real Fourier symbols, characteristic-polynomial and determinant products,
   and the equality between spectral trace powers and closed convolution
-  returns.
+  returns;
+- `QFMT/FiniteConvolutionSewing.lean`: associative/unital cyclic convolution,
+  operator composition, Fourier-symbol multiplication, and two-kernel closure
+  traces; and
+- `QFMT/FiniteWeylQuantization.lean`: bundled linear Weyl endomorphisms,
+  phase-space synthesis, delta synthesis, and the exact theorem sending the
+  cocycle-twisted convolution to endomorphism composition.
 
 These are finite-dimensional spectral theorems. They do not define an
 arithmetic `L`-function, construct a Hilbert--Pólya operator, justify an
 infinite-dimensional limit, or identify their determinant with any completed
 zeta function.
+The Weyl synthesis theorem does not prove a Weyl basis, injectivity,
+surjectivity, a quantization equivalence, or geometric/physical semantics.
 
 A separate, non-promoting quantum-double label prepass adds
 `QFMT/QuantumDoubleLabels.lean`.  It replaces the first modular coordinate

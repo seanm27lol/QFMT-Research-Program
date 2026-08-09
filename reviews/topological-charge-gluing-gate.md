@@ -5,7 +5,7 @@ Decision: **ACCEPTED AS A NARROW TOPOLOGICAL SEWING PRECURSOR**
 Rung-1 decision: **RECLASSIFY (UNCHANGED)**
 Rung-2 status: **LOCKED**
 
-Reviewed content digest: `sha256:52ddb137fe68046ade991abf2fccfda04ce4ca1ea29eee2eb754695eb59b3e83`
+Reviewed content digest: `sha256:43ad420a7e8aa0550257c41ce514007cfbfbd8a617cefe0012585edb237e3817`
 
 ## Audited scope
 

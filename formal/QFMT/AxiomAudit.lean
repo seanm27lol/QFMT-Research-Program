@@ -6,6 +6,7 @@ import QFMT.QuantumTorus
 import QFMT.FiniteFourier
 import QFMT.FiniteFourierUnitary
 import QFMT.FiniteWeylSewing
+import QFMT.FiniteWeylQuantization
 import QFMT.FiniteFourierEigenstates
 import QFMT.FiniteConvolutionSpectrum
 import QFMT.FiniteConvolutionSewing
@@ -68,6 +69,9 @@ package build and in CI.
 #print axioms QFMT.unitaryFiniteFourier_inner
 #print axioms QFMT.unitaryFiniteFourier_conj_weyl
 #print axioms QFMT.finiteHilbertWeyl_comp
+#print axioms QFMT.finiteHilbertWeylLinear_comp
+#print axioms QFMT.finiteWeylQuantization_delta
+#print axioms QFMT.finiteWeylQuantization_twistedConvolution
 #print axioms QFMT.finiteDeltaState_clock_eigenstate
 #print axioms QFMT.finiteFourierCharacterState_translation_eigenstate
 #print axioms QFMT.cyclicConvolutionMatrix_convolution
