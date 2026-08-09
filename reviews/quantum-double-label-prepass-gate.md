@@ -6,7 +6,7 @@ Automated structural result: **PASS**
 
 Review date: 2026-07-29
 
-Reviewed content digest: `sha256:34faf5245960361748dc01ad1b22cf29c3964f6e79cb8e0c26a07aab8f6b6053`
+Reviewed content digest: `sha256:52ddb137fe68046ade991abf2fccfda04ce4ca1ea29eee2eb754695eb59b3e83`
 
 Primary exact-table SHA-256:
 `a152f9c082515886a5c684ed7905d4c0b154f075f2f55a6bca933bf87a684372`

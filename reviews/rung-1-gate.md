@@ -13,7 +13,7 @@ Review date: 2026-07-25
 Rung-0 release base:
 `989592f6cf8e521492d7ebf5467f056a0e323510`
 
-Reviewed content digest: `sha256:34faf5245960361748dc01ad1b22cf29c3964f6e79cb8e0c26a07aab8f6b6053`
+Reviewed content digest: `sha256:52ddb137fe68046ade991abf2fccfda04ce4ca1ea29eee2eb754695eb59b3e83`
 
 The digest covers every tracked or nonignored release file except this record
 and the parallel quantum-double gate record. Excluding both mutable

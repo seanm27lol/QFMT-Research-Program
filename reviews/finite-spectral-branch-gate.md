@@ -2,7 +2,13 @@
 
 Date: 2026-08-08
 
-Reviewed content digest: `sha256:34faf5245960361748dc01ad1b22cf29c3964f6e79cb8e0c26a07aab8f6b6053`
+Reviewed content digest: `sha256:52ddb137fe68046ade991abf2fccfda04ce4ca1ea29eee2eb754695eb59b3e83`
+
+The original finite-spectral release was frozen at
+`sha256:34faf5245960361748dc01ad1b22cf29c3964f6e79cb8e0c26a07aab8f6b6053`.
+The digest above freezes its finite-sewing extension, reviewed on 2026-08-09
+under the unchanged CMCM pin
+`7fd53c60217c271436168e42e56bfb594efc0064`.
 
 Decision: **ACCEPTED AS A FINITE SPECTRAL PRECURSOR**
 
@@ -22,6 +28,12 @@ Rung-2 status: **LOCKED**
 - `QFMT-FINTRACE-001` (**Lean-verified**): the characteristic polynomial and
   finite spectral determinant factor over the Fourier symbols, and spectral
   trace powers equal closed convolution returns.
+- `QFMT-FINSEW-001` (**Lean-verified**): cyclic convolution is associative and
+  unital; its matrix and continuous-operator realizations compose, Fourier
+  symbols multiply, and closing a two-kernel composite gives the exact return
+  and spectral trace expressions.
+- `QFMT-WEYLCOCYCLE-001` (**Lean-verified**): ordered Weyl maps obey the exact
+  projective composition law with cocycle `χ(-bc)`.
 
 The sign convention was reviewed explicitly: columns of the adjoint of the
 positive-exponent Fourier matrix are negative characters, and their
@@ -34,8 +46,12 @@ The release audit ran:
 ```text
 lake env lean QFMT/FiniteFourierEigenstates.lean
 lake env lean QFMT/FiniteConvolutionSpectrum.lean
+lake env lean QFMT/FiniteConvolutionSewing.lean
+lake env lean QFMT/FiniteWeylSewing.lean
 lake build QFMT.FiniteFourierEigenstates
 lake build QFMT.FiniteConvolutionSpectrum
+lake build QFMT.FiniteConvolutionSewing
+lake build QFMT.FiniteWeylSewing
 lake build
 lake env lean QFMT/AxiomAudit.lean
 uv run --frozen python scripts/validate_rung1.py --allow-pending
@@ -46,6 +62,12 @@ git diff --check
 Every command passed. The project-owned Lean-source scan found no forbidden
 release placeholder or escape-hatch declaration. The headline axiom audit
 reported only `propext`, `Classical.choice`, and `Quot.sound`. No `sorryAx` or custom project axiom is present.
+
+For the 2026-08-09 extension, `make finite-sewing-prepass` reran both focused
+Lean elaborations, both named builds, the complete project axiom audit, and
+the pending-digest structural validator. Every step passed. The final full
+build and digest freeze are deliberately deferred to the integrated release
+review.
 
 ## Scientific boundary
 
@@ -59,3 +81,10 @@ and an independently proved explicit-formula or completed-`L` identity.
 Fourier--Mukai and Hecke eigensheaf constructions may organize local or
 categorical eigendata; they do not directly identify global `L`-function
 zeros with this finite spectrum.
+
+The sewing extension is strictly algebraic. The `n-dimensional cyclic state`
+used by convolution is not the `n^2-element finite-charge label space`
+`FiniteCharge n`. The Weyl cocycle is a prerequisite for a future
+phase-space twisted-convolution/quantization theorem, not that theorem. The
+extension neither connects to the `TopologicalChargeGluing` seam pushout nor
+constructs a TQFT state assignment; it is not a geometric excision theorem.

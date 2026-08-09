@@ -9,8 +9,10 @@ import QFMT.PoincareCohomology
 import QFMT.QuantumTorus
 import QFMT.FiniteFourier
 import QFMT.FiniteFourierUnitary
+import QFMT.FiniteWeylSewing
 import QFMT.FiniteFourierEigenstates
 import QFMT.FiniteConvolutionSpectrum
+import QFMT.FiniteConvolutionSewing
 import QFMT.QuantumDoubleLabels
 import QFMT.FiniteFrobeniusShadow
 import QFMT.TopologicalChargeGluing

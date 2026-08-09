@@ -6,7 +6,7 @@ This is a parallel research branch. It does not change the finite
 Fourier--Mukai rung decision: Rung 1 remains `RECLASSIFY`, Rung 2 remains
 locked, and no later rung is opened.
 
-The branch now has three narrow **Lean-verified** claims:
+The branch now has five narrow **Lean-verified** claims:
 
 1. `QFMT-FINEIG-001`: normalized finite Fourier character states are
    nonzero translation eigenstates with the exact positive-exponent
@@ -17,7 +17,13 @@ The branch now has three narrow **Lean-verified** claims:
    that operator self-adjoint and gives real Fourier symbols; and
 3. `QFMT-FINTRACE-001`: the characteristic polynomial, finite spectral
    determinant, and trace powers factor through those symbols, and the trace
-   powers equal cyclic return amplitudes.
+   powers equal cyclic return amplitudes;
+4. `QFMT-FINSEW-001`: cyclic convolution is associative and unital, its
+   matrix and continuous-operator realizations preserve composition, Fourier
+   symbols preserve multiplication, and closing a two-kernel composite has
+   exact return and spectral expressions; and
+5. `QFMT-WEYLCOCYCLE-001`: the ordered finite Weyl maps satisfy the exact
+   projective composition law with cocycle `χ(-bc)`.
 
 These theorems establish a finite, exact model of
 
@@ -25,7 +31,8 @@ These theorems establish a finite, exact model of
 arithmetic-independent kernel
         -> convolution operator
         -> Fourier eigenstates/eigenvalues
-        -> determinant and trace identities.
+        -> determinant and trace identities
+        -> finite algebraic sewing and closure.
 ```
 
 They do **not** establish the arithmetic word in the first line. The kernels
@@ -57,10 +64,29 @@ The project proves the following exact statements.
 | The Fourier image of a delta state is a nonzero character state and is an eigenstate of every pure translation. | **Lean-verified** (`QFMT-FINEIG-001`) | Finite additive cyclic group only; no Hecke, Frobenius, Fourier--Mukai, or zeta interpretation. |
 | The existing normalized Fourier matrix satisfies \(FC_\kappa F^*=\operatorname{diag}(\widehat\kappa)\), and the induced continuous operator has the corresponding nonzero character eigenvectors. If \(\kappa(-a)=\overline{\kappa(a)}\), then that operator is self-adjoint and every \(\widehat\kappa(k)\) is real. | **Lean-verified** (`QFMT-FINSPEC-001`) | Bounded finite-dimensional operator only; no unbounded-domain construction, compatible compact-resolvent limit, or global analytic operator. |
 | \(\det(zI-C_\kappa)=\prod_k(z-\widehat\kappa(k))\) and, for every \(m\), \(\operatorname{Tr}(C_\kappa^m)=n\kappa^{*m}(0)=\sum_k\widehat\kappa(k)^m\). | **Lean-verified** (`QFMT-FINTRACE-001`) | An ordinary finite determinant and power-trace identity, not a Fredholm or zeta-regularized determinant and not Weil's explicit formula. |
+| Cyclic convolution has the delta kernel as a two-sided unit, is associative, maps to matrix multiplication and continuous-operator composition, and obeys \(\widehat{\kappa*\mu}=\widehat\kappa\,\widehat\mu\); closing the composite gives both \(n(\kappa*\mu)(0)\) and \(\sum_k\widehat\kappa(k)\widehat\mu(k)\). | **Lean-verified** (`QFMT-FINSEW-001`) | Finite algebraic operator sewing only; not CMCM's topological seam pushout, a TQFT state assignment, factorization homology, or geometric excision. |
+| Ordered Weyl maps obey \(W_{a,b}W_{c,d}=\chi(-bc)W_{a+c,b+d}\). | **Lean-verified** (`QFMT-WEYLCOCYCLE-001`) | The cocycle sign is frozen, but no Weyl-operator basis, phase-space twisted convolution, quantization equivalence, or CMCM state assignment is constructed. |
 
 This is the correct finite analogue of diagonalizing a translation-invariant
 operator. It is not yet a finite approximation to a particular global
 arithmetic operator.
+
+## Finite state and label-space boundary
+
+The convolution theorems act on the `n`-dimensional cyclic Hilbert state
+`FiniteHilbertState n`, whose coordinates are indexed by `ZMod n`.
+`FiniteCharge n = ZMod n × ZMod n` instead has `n^2` labels for nonzero `n`;
+those pairs index Weyl operators and CMCM's separate diagonal Frobenius
+shadow. Equality of cardinalities between `FiniteCharge n` and a future basis
+of `End(FiniteHilbertState n)` would not itself provide the required linear
+equivalence or multiplication law.
+
+The proved cocycle is the first prerequisite for the honest next statement:
+define twisted convolution on phase-space kernels, bundle the Weyl maps as
+linear/continuous endomorphisms, prove that Weyl quantization sends twisted
+convolution to composition, and only then compare an appropriate categorical
+trace. None of this supplies a state assignment on CMCM's topological gluing
+carrier. A geometric excision theorem remains a separate, later obligation.
 
 ## Where Fourier--Mukai eigenobjects do and do not connect
 
@@ -144,10 +170,11 @@ numerical check cannot repair a failed earlier provenance gate.
 
 ### HP-0 -- finite spectral algebra
 
-**Status: Lean-verified.** The three claims in this document supply exact
+**Status: Lean-verified.** The five claims in this document supply exact
 eigenstate, diagonalization, finite continuous-operator eigenvectors,
 self-adjointness under the kernel symmetry, Hermitian-reality, determinant,
-and trace-power identities for finite cyclic convolution.
+trace-power, algebraic sewing/closure, and projective Weyl-cocycle identities
+for the finite cyclic model.
 
 **Exit test:** focused/full builds, axiom audit, semantic review of the sign
 and adjoint conventions, and explicit boundary tests for small moduli.

@@ -41,6 +41,15 @@ determinant/trace formulas as `QFMT-FINEIG-001`,
 arbitrary, not independently arithmetic; it therefore supplies neither a
 zeta-zero result nor a Hilbert--Pólya operator and creates no promotion edge
 around Rung 1 or Rung 2.
+The branch additionally verifies `QFMT-FINSEW-001`: cyclic convolution is an
+associative, unital finite algebraic sewing law whose matrix/operator images
+compose and whose closure has the proved return/spectral trace. It also
+verifies the exact projective Weyl cocycle as `QFMT-WEYLCOCYCLE-001`. The
+latter is only an input to a future twisted-convolution quantization theorem.
+The `n`-dimensional cyclic Hilbert state remains distinct from the
+`n^2`-element `FiniteCharge n` operator-label space. Neither result supplies a
+state assignment on CMCM's geometric carriers, a geometric excision theorem,
+or an edge from topological charge-field gluing to operator composition.
 
 An **Abelian QFM Corridor** preview now joins seven Lean-verified results
 across those parallel branches: the integral cohomological

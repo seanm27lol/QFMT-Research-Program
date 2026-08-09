@@ -47,8 +47,10 @@ REQUIRED = [
     "formal/QFMT/QuantumTorus.lean",
     "formal/QFMT/FiniteFourier.lean",
     "formal/QFMT/FiniteFourierUnitary.lean",
+    "formal/QFMT/FiniteWeylSewing.lean",
     "formal/QFMT/FiniteFourierEigenstates.lean",
     "formal/QFMT/FiniteConvolutionSpectrum.lean",
+    "formal/QFMT/FiniteConvolutionSewing.lean",
     "formal/QFMT/QuantumDoubleLabels.lean",
     "formal/QFMT/FiniteFrobeniusShadow.lean",
     "formal/QFMT/TopologicalChargeGluing.lean",
@@ -100,6 +102,18 @@ FINITE_SPECTRAL_HEADLINES = [
     "cyclicConvolution_trace_formula",
 ]
 
+FINITE_SEWING_HEADLINES = [
+    "finiteHilbertWeyl_comp",
+    "cyclicConvolution_assoc",
+    "cyclicDeltaKernel_convolution",
+    "cyclicConvolution_deltaKernel",
+    "cyclicConvolutionOperator_convolution",
+    "cyclicConvolutionOperator_delta",
+    "cyclicFourierSymbol_convolution",
+    "cyclicConvolution_trace_composition_return",
+    "cyclicConvolution_trace_composition_spectral",
+]
+
 HEADLINE_DECLARATIONS = [
     "selectedEllipticCurve_discriminant",
     "selectedEllipticCurve_discriminant_ne_zero",
@@ -140,6 +154,7 @@ HEADLINE_DECLARATIONS = [
     "unitaryFiniteFourier_inner",
     "unitaryFiniteFourier_conj_weyl",
     *FINITE_SPECTRAL_HEADLINES,
+    *FINITE_SEWING_HEADLINES,
     "finiteChargeToQuantumDoubleLabel_poincare",
     "quantumDoubleQuarterTurn_sq",
     "quantumDoubleQuarterTurn_fourth",
@@ -272,7 +287,12 @@ for declaration in HEADLINE_DECLARATIONS:
 recorded_axiom_audit = (ROOT / "formal/AXIOM_AUDIT.md").read_text(
     encoding="utf-8"
 )
-for declaration in CONDITIONAL_BRIDGE_HEADLINES + TOPOLOGICAL_GLUE_HEADLINES:
+for declaration in (
+    CONDITIONAL_BRIDGE_HEADLINES
+    + TOPOLOGICAL_GLUE_HEADLINES
+    + FINITE_SPECTRAL_HEADLINES
+    + FINITE_SEWING_HEADLINES
+):
     marker = f"'QFMT.{declaration}' depends on axioms:"
     if marker not in recorded_axiom_audit:
         fail(f"conditional headline absent from recorded axiom audit: {declaration}")
@@ -307,6 +327,8 @@ required_statuses = {
     "QFMT-QTORUS-ALG-001": "Lean-verified",
     "QFMT-FINDFT-001": "Lean-verified",
     "QFMT-FINQFT-001": "Lean-verified",
+    "QFMT-FINSEW-001": "Lean-verified",
+    "QFMT-WEYLCOCYCLE-001": "Lean-verified",
     "QFMT-CMCMFIN-001": "Lean-verified",
     "QFMT-NUMBRIDGE-001": "Lean-verified",
     "QFMT-CMCMGLUE-001": "Lean-verified",
@@ -433,6 +455,11 @@ for marker in (
     "QFMT-FINEIG-001",
     "QFMT-FINSPEC-001",
     "QFMT-FINTRACE-001",
+    "QFMT-FINSEW-001",
+    "QFMT-WEYLCOCYCLE-001",
+    "n-dimensional cyclic state",
+    "n^2-element finite-charge label space",
+    "not a geometric excision theorem",
     "not a Hilbert--Pólya operator",
     "No `sorryAx` or custom project axiom",
 ):

@@ -164,6 +164,19 @@ arithmetic provenance, local Euler factors, an actual explicit formula,
 self-adjoint operator convergence, and a global trace/determinant theorem.
 Rung 1 remains `RECLASSIFY`, and Rung 2 remains locked.
 
+The same finite branch now also packages cyclic convolution as an associative,
+unital algebraic sewing law. Its matrix and continuous-operator realizations
+send sewing to multiplication and composition, Fourier symbols send it to
+pointwise multiplication, and closing a two-kernel composite gives the exact
+return and spectral trace formulas (`QFMT-FINSEW-001`). Separately, the
+ordered Weyl maps satisfy the projective composition law with cocycle
+`χ(-bc)` (`QFMT-WEYLCOCYCLE-001`). That phase is only a prerequisite for a
+future phase-space twisted-convolution/quantization theorem. The current
+`n`-dimensional cyclic state is not the `n^2`-element `FiniteCharge n` label
+space, and neither theorem connects operator composition to CMCM's
+topological seam pushout. No geometric state assignment or excision theorem
+is claimed.
+
 The phrase **Fully Realized Selected-Case QFMT** is reserved until one
 selected case has all five certificates: mathematical/geometric, quantum
 algebraic, operational, topological, and comparison. The corridor presently
