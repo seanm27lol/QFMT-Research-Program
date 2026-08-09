@@ -5,8 +5,10 @@ import QFMT.PoincareCohomology
 import QFMT.QuantumTorus
 import QFMT.FiniteFourier
 import QFMT.FiniteFourierUnitary
+import QFMT.FiniteWeylSewing
 import QFMT.FiniteFourierEigenstates
 import QFMT.FiniteConvolutionSpectrum
+import QFMT.FiniteConvolutionSewing
 import QFMT.QuantumDoubleLabels
 import QFMT.FiniteFrobeniusShadow
 import QFMT.TopologicalChargeGluing
@@ -65,6 +67,7 @@ package build and in CI.
 #print axioms QFMT.unitaryFiniteFourier_norm
 #print axioms QFMT.unitaryFiniteFourier_inner
 #print axioms QFMT.unitaryFiniteFourier_conj_weyl
+#print axioms QFMT.finiteHilbertWeyl_comp
 #print axioms QFMT.finiteDeltaState_clock_eigenstate
 #print axioms QFMT.finiteFourierCharacterState_translation_eigenstate
 #print axioms QFMT.cyclicConvolutionMatrix_convolution
@@ -78,6 +81,14 @@ package build and in CI.
 #print axioms QFMT.cyclicConvolutionMatrix_isHermitian
 #print axioms QFMT.cyclicConvolutionOperator_isSelfAdjoint
 #print axioms QFMT.cyclicFourierSymbol_im_eq_zero
+#print axioms QFMT.cyclicConvolution_assoc
+#print axioms QFMT.cyclicDeltaKernel_convolution
+#print axioms QFMT.cyclicConvolution_deltaKernel
+#print axioms QFMT.cyclicConvolutionOperator_convolution
+#print axioms QFMT.cyclicConvolutionOperator_delta
+#print axioms QFMT.cyclicFourierSymbol_convolution
+#print axioms QFMT.cyclicConvolution_trace_composition_return
+#print axioms QFMT.cyclicConvolution_trace_composition_spectral
 #print axioms QFMT.finiteChargeToQuantumDoubleLabel_poincare
 #print axioms QFMT.quantumDoubleQuarterTurn_sq
 #print axioms QFMT.quantumDoubleQuarterTurn_fourth
