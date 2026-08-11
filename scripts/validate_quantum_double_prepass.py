@@ -19,6 +19,7 @@ RELEASE_GATE_RECORDS = {
     Path("reviews/rung-1-gate.md"),
     Path("reviews/topological-charge-gluing-gate.md"),
     Path("reviews/finite-spectral-branch-gate.md"),
+    Path("reviews/selected-cm-arithmetic-gate.md"),
 }
 REFERENCE = Path(
     "models/quantum_double/reference_tables/quantum_double_n2.json"

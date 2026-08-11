@@ -156,13 +156,27 @@ conjugate-symmetric kernels giving a self-adjoint finite operator and real
 symbols; and the resulting
 characteristic polynomial, determinant, and trace powers have exact spectral
 factorizations and return-amplitude formulas. These are
-`QFMT-FINEIG-001`, `QFMT-FINSPEC-001`, and `QFMT-FINTRACE-001`. The kernels
-are arbitrary finite cyclic kernels, not independently derived arithmetic
-kernels, so these results neither locate zeta zeros nor construct a
-Hilbert--Pólya operator. The branch records a gated direction through
-arithmetic provenance, local Euler factors, an actual explicit formula,
+`QFMT-FINEIG-001`, `QFMT-FINSPEC-001`, and `QFMT-FINTRACE-001`. Those cyclic
+kernels remain arbitrary, so those results neither locate zeta zeros nor
+construct a Hilbert--Pólya operator. The branch records a gated direction
+through arithmetic provenance, local Euler factors, an actual explicit formula,
 self-adjoint operator convergence, and a global trace/determinant theorem.
 Rung 1 remains `RECLASSIFY`, and Rung 2 remains locked.
+
+The new `QFMT-CMARITH-001` supplies the first independently arithmetic finite
+local pilot on a separate operator: exact point counts for the frozen equation
+\(y^2=x^3-x\) define the good-prime trace, unit coordinate scalings preserve
+it, and the integral companion matrix has the expected characteristic and
+good local determinant polynomials. Its two-state complex action is exactly
+the synthesis of four explicit coefficients in the verified Weyl basis. Lean
+proves the generic invariance/operator identities and kernel-checks the primes
+\(3,5,13\); an offline exact checker independently recomputes 14 retained good
+primes and all unit-scaled presentations. This is not a cohomological
+Frobenius/Hecke construction, global Euler product, explicit formula,
+self-adjoint limit, Hilbert--Pólya operator, or zero theorem.
+The Weyl register is two-dimensional independently of the arithmetic prime;
+the local companion realization is not claimed normal, self-adjoint, unitary,
+or a \(p\)-dimensional Frobenius representation.
 
 The same finite branch now also packages cyclic convolution as an associative,
 unital algebraic sewing law. Its matrix and continuous-operator realizations
