@@ -13,7 +13,7 @@ Review date: 2026-07-25
 Rung-0 release base:
 `989592f6cf8e521492d7ebf5467f056a0e323510`
 
-Reviewed content digest: `sha256:3204804cbcc88471f43612be70de8c3b94f0152d3dd00d45e10ff45d52e63b47`
+Reviewed content digest: `sha256:a0fe674a74985c110afe517dcde55250bb481fb168a64f279406cf058585c91f`
 
 The digest covers every tracked or nonignored release file except the four
 mutable digest records: this record, the quantum-double label prepass gate,

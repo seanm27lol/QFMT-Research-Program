@@ -7,6 +7,7 @@ import QFMT.FiniteFourier
 import QFMT.FiniteFourierUnitary
 import QFMT.FiniteWeylSewing
 import QFMT.FiniteWeylQuantization
+import QFMT.FiniteWeylBasis
 import QFMT.FiniteFourierEigenstates
 import QFMT.FiniteConvolutionSpectrum
 import QFMT.FiniteConvolutionSewing
@@ -72,6 +73,18 @@ package build and in CI.
 #print axioms QFMT.finiteHilbertWeylLinear_comp
 #print axioms QFMT.finiteWeylQuantization_delta
 #print axioms QFMT.finiteWeylQuantization_twistedConvolution
+#print axioms QFMT.finiteWeylQuantization_matrixEntry
+#print axioms QFMT.finiteWeylQuantization_coefficientRecovery
+#print axioms QFMT.finiteWeylQuantization_injective
+#print axioms QFMT.finiteWeylQuantization_finrank_eq
+#print axioms QFMT.finiteWeylQuantization_surjective
+#print axioms QFMT.finiteWeylQuantizationEquiv
+#print axioms QFMT.finiteWeylBasis
+#print axioms QFMT.finiteWeylBasis_apply
+#print axioms QFMT.finiteWeylTwistedConvolution_assoc
+#print axioms QFMT.finiteHilbertWeylLinear_zero_zero
+#print axioms QFMT.finiteWeylTwistedConvolution_delta_zero_left
+#print axioms QFMT.finiteWeylTwistedConvolution_delta_zero_right
 #print axioms QFMT.finiteDeltaState_clock_eigenstate
 #print axioms QFMT.finiteFourierCharacterState_translation_eigenstate
 #print axioms QFMT.cyclicConvolutionMatrix_convolution

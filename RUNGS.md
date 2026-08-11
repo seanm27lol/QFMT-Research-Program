@@ -46,11 +46,14 @@ associative, unital finite algebraic sewing law whose matrix/operator images
 compose and whose closure has the proved return/spectral trace. It also
 verifies the exact projective Weyl cocycle as `QFMT-WEYLCOCYCLE-001`. The
 linear synthesis map and exact twisted-convolution-to-composition theorem are
-verified as `QFMT-WEYLQUANT-001`.
+verified as `QFMT-WEYLQUANT-001`. Matrix-entry coefficient recovery,
+injectivity, surjectivity, the resulting full Weyl basis and complex-linear
+synthesis equivalence, and associative/unital twisted convolution are verified
+as `QFMT-WEYLBASIS-001`.
 The `n`-dimensional cyclic Hilbert state remains distinct from the
-`n^2`-element `FiniteCharge n` coefficient-label space; no Weyl basis,
-injectivity, surjectivity, or quantization equivalence is proved. None of these
-results supplies a
+`n^2`-element `FiniteCharge n` coefficient-label space; the proved equivalence
+is linear, not a bundled algebra equivalence or a physical state encoding.
+None of these results supplies a
 state assignment on CMCM's geometric carriers, a geometric excision theorem,
 or an edge from topological charge-field gluing to operator composition.
 

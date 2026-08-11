@@ -316,7 +316,8 @@ flowchart TD
   SW["QFMT-FINSEW-001: finite convolution sewing and closure"]
   WC["QFMT-WEYLCOCYCLE-001: projective Weyl cocycle"]
   WQ["QFMT-WEYLQUANT-001: finite Weyl synthesis and twisted multiplicativity"]
-  WB["Weyl basis / quantization equivalence (not constructed)"]
+  WB["QFMT-WEYLBASIS-001: finite complex-linear Weyl basis/equivalence"]
+  BA["bundled twisted algebra equivalence (not constructed)"]
   AK["independently arithmetic kernel"]
   EF["local Euler-factor theorem"]
   EX["genuine explicit formula"]
@@ -329,7 +330,8 @@ flowchart TD
   FT --> SW
   FU --> WC
   WC --> WQ
-  WQ -. "basis/equivalence missing" .-> WB
+  WQ --> WB
+  WB -. "algebra structure not bundled" .-> BA
   SW -. "algebraic template only" .-> AK
   AK -.-> EF
   EF -.-> EX
@@ -350,9 +352,11 @@ sewing law and proves that matrix/operator realization and closure preserve
 composition and trace. `QFMT-WEYLCOCYCLE-001` separately freezes the exact
 projective phase. `QFMT-WEYLQUANT-001` bundles those maps as linear
 endomorphisms, synthesizes phase-space coefficients, and proves that the
-resulting cocycle-twisted convolution maps to operator composition. It does
-not prove linear independence, spanning, injectivity, surjectivity, or an
-algebra/quantization equivalence.
+resulting cocycle-twisted convolution maps to operator composition.
+`QFMT-WEYLBASIS-001` proves matrix-entry coefficient recovery, bijectivity,
+the resulting complex-linear equivalence and full endomorphism basis, and
+associative/unital twisted convolution. It does not bundle the coefficient
+space as an algebra or construct an algebra equivalence.
 
 The current kernel is arbitrary. There is no theorem deriving it from prime,
 Hecke, or Frobenius data, no Euler-product or explicit-formula theorem, no
@@ -365,8 +369,8 @@ There is also no solid edge from the cyclic sewing node to
 `QFMT-CMCMGLUE-001`. The former composes operators on the `n`-dimensional
 state indexed by `ZMod n`; the latter glues continuous fields valued in the
 `n^2`-element `FiniteCharge n` space on a topological pushout. A state
-assignment and excision comparison would be new theorems. The Weyl cocycle
-and finite Weyl synthesis do not supply them.
+assignment and excision comparison would be new theorems. The Weyl cocycle,
+synthesis, and finite complex-linear Weyl basis do not supply them.
 
 ## Planned formal and evidence modules
 
@@ -390,8 +394,9 @@ exist. Names may change only together with this graph and the claim ledger.
 | `QFMT-FINSPEC-001` | `formal/QFMT/FiniteConvolutionSpectrum.lean` | Completed normalized-Fourier diagonalization, nonzero character eigenvectors for the induced continuous operator, and finite self-adjointness/real-symbol theorems under kernel symmetry; no arithmetic provenance, unbounded-domain construction, or analytic operator limit |
 | `QFMT-FINTRACE-001` | `formal/QFMT/FiniteConvolutionSpectrum.lean` | Completed characteristic-polynomial and finite-determinant factorizations and return/spectral power-trace formula; no Euler factor, Weil explicit formula, regularized determinant, or zero theorem |
 | `QFMT-FINSEW-001` | `formal/QFMT/FiniteConvolutionSewing.lean` | Completed associative/unital cyclic kernel sewing, matrix/operator realization, Fourier-symbol multiplication, and two-kernel closure trace; `n`-dimensional cyclic state only, with no CMCM seam-pushout state assignment or geometric excision |
-| `QFMT-WEYLCOCYCLE-001` | `formal/QFMT/FiniteWeylSewing.lean` | Completed exact projective composition phase for ordered Weyl maps; prerequisite only, with no Weyl basis, phase-space twisted convolution, quantization equivalence, or `FiniteCharge n` state-space identification |
-| `QFMT-WEYLQUANT-001` | `formal/QFMT/FiniteWeylQuantization.lean` | Completed linear Weyl synthesis, delta recovery, and exact cocycle-twisted-convolution multiplicativity; no Weyl basis, injectivity, surjectivity, algebra/quantization equivalence, CMCM state assignment, or geometric excision |
+| `QFMT-WEYLCOCYCLE-001` | `formal/QFMT/FiniteWeylSewing.lean` | Completed exact projective composition phase for ordered Weyl maps; prerequisite only, with the later synthesis and basis upgrades tracked separately and no `FiniteCharge n` state-space identification |
+| `QFMT-WEYLQUANT-001` | `formal/QFMT/FiniteWeylQuantization.lean` | Completed linear Weyl synthesis, delta recovery, and exact cocycle-twisted-convolution multiplicativity; the separate basis upgrade is tracked as `QFMT-WEYLBASIS-001` |
+| `QFMT-WEYLBASIS-001` | `formal/QFMT/FiniteWeylBasis.lean` | Completed matrix-entry coefficient recovery, bijective complex-linear Weyl synthesis, full endomorphism basis, and associative/unital twisted convolution; no bundled algebra equivalence, CMCM state assignment, physical quantization, or geometric excision |
 | `QFMT-CMCMFIN-001` | `formal/QFMT/FiniteFrobeniusShadow.lean` plus the Lake-pinned CMCM dependency | Completed finite delta-basis relabeling and connected genus value \(n^2\); ordinary phase-forgetting TQFT shadow only |
 | `QFMT-CMCMGLUE-001` | `formal/QFMT/TopologicalChargeGluing.lean` plus CMCM revision `7fd53c60217c271436168e42e56bfb594efc0064` | Completed restriction/gluing equivalence for continuous discrete modular-charge fields, finite-quarter-turn equivariance, and sewn integral-reduction square on the compact Hausdorff second-countable pushout; no local-Euclidean, smooth, factorization-homology, defect, state-space, or geometric-transform claim |
 | `LG2`, `QFMT-QTORUS-001` | planned exact elliptic-double/invariant comparison | Brochier--Jordan source object, hypotheses, invariant extraction, and comparison with the project-local algebra; no finite Hilbert-space or circuit semantics |
