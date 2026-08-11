@@ -14,6 +14,7 @@ import QFMT.FiniteConvolutionSewing
 import QFMT.QuantumDoubleLabels
 import QFMT.FiniteFrobeniusShadow
 import QFMT.TopologicalChargeGluing
+import QFMT.SelectedCMArithmetic
 
 /-!
 # Abelian QFM Corridor axiom audit
@@ -22,7 +23,8 @@ This file keeps the kernel dependencies of the Rung-0 scaffold and the
 Rung-1 algebraic release, together with the conditional rank--degree,
 cohomological, quantum-torus, finite-Fourier, and finite-CMCM-shadow corridor
 headlines, together with the finite spectral branch, visible in the ordinary
-package build and in CI.
+package build and in CI. The selected-CM arithmetic pilot is audited as a
+separate local input/operator certificate, without a global spectral claim.
 -/
 
 #print axioms QFMT.reduceCharge_numericalPoincareAction
@@ -127,3 +129,20 @@ package build and in CI.
 #print axioms QFMT.finiteChargeFieldGluingEquiv_poincare
 #print axioms QFMT.numericalPoincareTopHom_reduceCharge
 #print axioms QFMT.finiteChargeFieldGluingEquiv_reduce_poincare
+#print axioms QFMT.selectedCMReduction_discriminant_ne_zero
+#print axioms QFMT.selectedCMScaledAffinePoints_card
+#print axioms QFMT.selectedCMScaledTrace_eq
+#print axioms QFMT.selectedCMLocalCompanionMatrix_trace
+#print axioms QFMT.selectedCMLocalCompanionMatrix_det
+#print axioms QFMT.selectedCMLocalCompanionMatrix_charpoly
+#print axioms QFMT.selectedCMLocalCompanionMatrix_eulerFactor
+#print axioms QFMT.selectedCMLocalCompanionOperator_trace
+#print axioms QFMT.selectedCMLocalCompanionOperator_eq_weylQuantization
+#print axioms QFMT.selectedCMScaledWeylKernel_eq
+#print axioms QFMT.selectedCMScaledLocalCompanionOperator_eq
+#print axioms QFMT.selectedCMPointCount_three
+#print axioms QFMT.selectedCMPointCount_five
+#print axioms QFMT.selectedCMPointCount_thirteen
+#print axioms QFMT.selectedCMTrace_three
+#print axioms QFMT.selectedCMTrace_five
+#print axioms QFMT.selectedCMTrace_thirteen

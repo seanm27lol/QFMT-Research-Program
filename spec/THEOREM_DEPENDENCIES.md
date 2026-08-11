@@ -317,9 +317,10 @@ flowchart TD
   WC["QFMT-WEYLCOCYCLE-001: projective Weyl cocycle"]
   WQ["QFMT-WEYLQUANT-001: finite Weyl synthesis and twisted multiplicativity"]
   WB["QFMT-WEYLBASIS-001: finite complex-linear Weyl basis/equivalence"]
+  CMAR["QFMT-CMARITH-001: equation-derived local companion/Weyl operator"]
   BA["bundled twisted algebra equivalence (not constructed)"]
-  AK["independently arithmetic kernel"]
-  EF["local Euler-factor theorem"]
+  AK["broader independently arithmetic kernel family"]
+  EF["all-place/global Euler-factor assembly"]
   EX["genuine explicit formula"]
   SA["self-adjoint analytic limit"]
   HP["complete Hilbert--Pólya identification"]
@@ -331,8 +332,10 @@ flowchart TD
   FU --> WC
   WC --> WQ
   WQ --> WB
+  WB --> CMAR
   WB -. "algebra structure not bundled" .-> BA
   SW -. "algebraic template only" .-> AK
+  CMAR -. "local pilot only" .-> EF
   AK -.-> EF
   EF -.-> EX
   EX -.-> SA
@@ -358,9 +361,21 @@ the resulting complex-linear equivalence and full endomorphism basis, and
 associative/unital twisted convolution. It does not bundle the coefficient
 space as an algebra or construct an algebra equivalence.
 
-The current kernel is arbitrary. There is no theorem deriving it from prime,
-Hecke, or Frobenius data, no Euler-product or explicit-formula theorem, no
-operator convergence, and no complete zero-spectrum identification.
+`QFMT-CMARITH-001` is the first solid arithmetic-provenance edge: exact point
+enumeration for the frozen equation \(y^2=x^3-x\) defines good-prime traces,
+unit coordinate scalings preserve them, and the resulting integral companion
+matrix has the expected good local determinant polynomial and an explicit
+two-state Weyl synthesis. Its \(p=3,5,13\) examples are kernel-checked in Lean;
+an offline exact checker recomputes 14 retained good-prime records and every
+unit-scaled presentation. This remains a finite local pilot, not the broader
+kernel family, all-place Euler assembly, or explicit formula shown by dashed
+arrows.
+
+The cyclic convolution kernel remains arbitrary. The separate selected-CM
+companion operator is equation-derived but is not a convolution kernel, a
+cohomological Frobenius or Hecke operator, or a self-adjoint approximant.
+There is no global Euler-product or explicit-formula theorem, no operator
+convergence, and no complete zero-spectrum identification.
 Fourier--Mukai or Hecke eigenobjects also remain categorically distinct from
 eigenvectors of a self-adjoint Hilbert-space operator. The dashed path cannot
 be made solid by fitting a finite spectrum to a zero table.
@@ -397,6 +412,7 @@ exist. Names may change only together with this graph and the claim ledger.
 | `QFMT-WEYLCOCYCLE-001` | `formal/QFMT/FiniteWeylSewing.lean` | Completed exact projective composition phase for ordered Weyl maps; prerequisite only, with the later synthesis and basis upgrades tracked separately and no `FiniteCharge n` state-space identification |
 | `QFMT-WEYLQUANT-001` | `formal/QFMT/FiniteWeylQuantization.lean` | Completed linear Weyl synthesis, delta recovery, and exact cocycle-twisted-convolution multiplicativity; the separate basis upgrade is tracked as `QFMT-WEYLBASIS-001` |
 | `QFMT-WEYLBASIS-001` | `formal/QFMT/FiniteWeylBasis.lean` | Completed matrix-entry coefficient recovery, bijective complex-linear Weyl synthesis, full endomorphism basis, and associative/unital twisted convolution; no bundled algebra equivalence, CMCM state assignment, physical quantization, or geometric excision |
+| `QFMT-CMARITH-001` | `formal/QFMT/SelectedCMArithmetic.lean` plus `models/selected_cm_arithmetic/` | Completed selected-CM good-prime point-count definition, unit-scaling presentation invariance, companion trace/determinant/characteristic-polynomial and local determinant identity, explicit two-state Weyl coefficients and synthesis, and p=3,5,13 Lean examples; the exact offline checker recomputes 14 retained good primes. No cohomological Frobenius/Hecke, global Euler product, explicit formula, self-adjoint limit, Hilbert--Pólya, or zero claim |
 | `QFMT-CMCMFIN-001` | `formal/QFMT/FiniteFrobeniusShadow.lean` plus the Lake-pinned CMCM dependency | Completed finite delta-basis relabeling and connected genus value \(n^2\); ordinary phase-forgetting TQFT shadow only |
 | `QFMT-CMCMGLUE-001` | `formal/QFMT/TopologicalChargeGluing.lean` plus CMCM revision `7fd53c60217c271436168e42e56bfb594efc0064` | Completed restriction/gluing equivalence for continuous discrete modular-charge fields, finite-quarter-turn equivariance, and sewn integral-reduction square on the compact Hausdorff second-countable pushout; no local-Euclidean, smooth, factorization-homology, defect, state-space, or geometric-transform claim |
 | `LG2`, `QFMT-QTORUS-001` | planned exact elliptic-double/invariant comparison | Brochier--Jordan source object, hypotheses, invariant extraction, and comparison with the project-local algebra; no finite Hilbert-space or circuit semantics |

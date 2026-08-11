@@ -13,11 +13,12 @@ Review date: 2026-07-25
 Rung-0 release base:
 `989592f6cf8e521492d7ebf5467f056a0e323510`
 
-Reviewed content digest: `sha256:a0fe674a74985c110afe517dcde55250bb481fb168a64f279406cf058585c91f`
+Reviewed content digest: `sha256:a41d18dd5ee3d57fbc2f67d8ef014134f863d7b50fffe33c09106602a36d730b`
 
-The digest covers every tracked or nonignored release file except the four
+The digest covers every tracked or nonignored release file except the five
 mutable digest records: this record, the quantum-double label prepass gate,
-the topological charge-gluing gate, and the finite-spectral branch gate.
+the topological charge-gluing gate, the finite-spectral branch gate, and the
+selected-CM arithmetic gate.
 Excluding those records prevents circular self-reference; it excludes no
 source, specification, checker, paper, lockfile, or other evidence artifact.
 

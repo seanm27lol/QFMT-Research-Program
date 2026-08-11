@@ -37,10 +37,10 @@ A parallel finite spectral branch is registered in
 eigenstates, cyclic-convolution diagonalization, explicit operator
 eigenvectors, finite self-adjointness/Hermitian reality, and finite
 determinant/trace formulas as `QFMT-FINEIG-001`,
-`QFMT-FINSPEC-001`, and `QFMT-FINTRACE-001`. Its kernels are currently
-arbitrary, not independently arithmetic; it therefore supplies neither a
-zeta-zero result nor a Hilbert--Pólya operator and creates no promotion edge
-around Rung 1 or Rung 2.
+`QFMT-FINSPEC-001`, and `QFMT-FINTRACE-001`. Its cyclic convolution kernels
+remain arbitrary; those results therefore supply neither a zeta-zero result
+nor a Hilbert--Pólya operator and create no promotion edge around Rung 1 or
+Rung 2.
 The branch additionally verifies `QFMT-FINSEW-001`: cyclic convolution is an
 associative, unital finite algebraic sewing law whose matrix/operator images
 compose and whose closure has the proved return/spectral trace. It also
@@ -50,6 +50,14 @@ verified as `QFMT-WEYLQUANT-001`. Matrix-entry coefficient recovery,
 injectivity, surjectivity, the resulting full Weyl basis and complex-linear
 synthesis equivalence, and associative/unital twisted convolution are verified
 as `QFMT-WEYLBASIS-001`.
+The separate `QFMT-CMARITH-001` now supplies an independently arithmetic
+finite local pilot: good-prime traces come from exact point counts of the
+frozen equation \(y^2=x^3-x\), unit-scaled presentations give the same trace,
+four Weyl coefficients, and synthesized two-state companion operator, and the
+companion determinant gives the expected good local Euler polynomial. This
+does not make the arbitrary cyclic convolution family arithmetic and does not
+construct cohomological Frobenius/Hecke data, a global Euler product, explicit
+formula, self-adjoint limit, Hilbert--Pólya operator, or zero identification.
 The `n`-dimensional cyclic Hilbert state remains distinct from the
 `n^2`-element `FiniteCharge n` coefficient-label space; the proved equivalence
 is linear, not a bundled algebra equivalence or a physical state encoding.
@@ -289,13 +297,19 @@ QFMT-FINQFT-001
                          - -> independently arithmetic kernel
                          - -> Euler-factor and explicit-formula theorems
                          - -> controlled self-adjoint analytic limit
+
+QFMT-WEYLBASIS-001
+   └──> QFMT-CMARITH-001: equation-derived local companion/Weyl operator
+              - -> all-place Euler assembly and explicit formula
+              - -> controlled self-adjoint analytic limit
 ```
 
 The dashed steps are research gates, not established arrows. In particular,
-the power-trace identity for an arbitrary finite kernel is not Weil's
-explicit formula, a finite Hermitian matrix is not an analytic
-Hilbert--Pólya operator, and Fourier--Mukai or Hecke eigenobjects do not by
-themselves identify zeta zeros.
+the power-trace identity for an arbitrary finite kernel is not Weil's explicit
+formula. The selected-CM companion is independently arithmetic but generally
+not Hermitian and is only a good-local two-state operator. A finite Hermitian
+matrix is not an analytic Hilbert--Pólya operator, and Fourier--Mukai or Hecke
+eigenobjects do not by themselves identify zeta zeros.
 
 Rungs 5 and 6 test a finite operational instance; they cannot prove the
 general realization functor sought in Rungs 9–10.

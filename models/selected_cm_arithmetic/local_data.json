@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "claim_id": "QFMT-CMARITH-001",
+  "curve": {
+    "base_field": "Q",
+    "equation": "y^2 = x^3 - x",
+    "a_invariants": [0, 0, 0, -1, 0],
+    "lmfdb_label": "32.a3",
+    "cremona_label": "32a2",
+    "conductor": 32,
+    "minimal_discriminant": 64,
+    "cm_discriminant": -4
+  },
+  "normalization": {
+    "good_trace": "a_p = p + 1 - #E(F_p)",
+    "good_euler_polynomial_coefficients_low_to_high": ["1", "-a_p", "p"],
+    "completed_l_function": "Lambda(E,s) = 32^(s/2) (2*pi)^(-s) Gamma(s) L(E,s)"
+  },
+  "bad_local_data": [
+    {
+      "p": 2,
+      "reduction": "additive",
+      "euler_polynomial_coefficients_low_to_high": [1]
+    }
+  ],
+  "good_local_data": [
+    {"p": 3, "affine_point_count": 3, "projective_point_count": 4, "trace": 0, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, 0, 3], "weyl_numerators_over_2": [0, 0, -2, 4]}},
+    {"p": 5, "affine_point_count": 7, "projective_point_count": 8, "trace": -2, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, 2, 5], "weyl_numerators_over_2": [-2, 2, -4, 6]}},
+    {"p": 7, "affine_point_count": 7, "projective_point_count": 8, "trace": 0, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, 0, 7], "weyl_numerators_over_2": [0, 0, -6, 8]}},
+    {"p": 11, "affine_point_count": 11, "projective_point_count": 12, "trace": 0, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, 0, 11], "weyl_numerators_over_2": [0, 0, -10, 12]}},
+    {"p": 13, "affine_point_count": 7, "projective_point_count": 8, "trace": 6, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, -6, 13], "weyl_numerators_over_2": [6, -6, -12, 14]}},
+    {"p": 17, "affine_point_count": 15, "projective_point_count": 16, "trace": 2, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, -2, 17], "weyl_numerators_over_2": [2, -2, -16, 18]}},
+    {"p": 19, "affine_point_count": 19, "projective_point_count": 20, "trace": 0, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, 0, 19], "weyl_numerators_over_2": [0, 0, -18, 20]}},
+    {"p": 23, "affine_point_count": 23, "projective_point_count": 24, "trace": 0, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, 0, 23], "weyl_numerators_over_2": [0, 0, -22, 24]}},
+    {"p": 29, "affine_point_count": 39, "projective_point_count": 40, "trace": -10, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, 10, 29], "weyl_numerators_over_2": [-10, 10, -28, 30]}},
+    {"p": 31, "affine_point_count": 31, "projective_point_count": 32, "trace": 0, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, 0, 31], "weyl_numerators_over_2": [0, 0, -30, 32]}},
+    {"p": 37, "affine_point_count": 39, "projective_point_count": 40, "trace": -2, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, 2, 37], "weyl_numerators_over_2": [-2, 2, -36, 38]}},
+    {"p": 41, "affine_point_count": 31, "projective_point_count": 32, "trace": 10, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, -10, 41], "weyl_numerators_over_2": [10, -10, -40, 42]}},
+    {"p": 43, "affine_point_count": 43, "projective_point_count": 44, "trace": 0, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, 0, 43], "weyl_numerators_over_2": [0, 0, -42, 44]}},
+    {"p": 47, "affine_point_count": 47, "projective_point_count": 48, "trace": 0, "derived_checks": {"euler_polynomial_coefficients_low_to_high": [1, 0, 47], "weyl_numerators_over_2": [0, 0, -46, 48]}}
+  ],
+  "anti_circularity": {
+    "definition_inputs": ["integral equation", "good prime", "finite-field point enumeration"],
+    "forbidden_keys": ["zero_ordinates", "zeta_zeros", "target_eigenvalues", "fitted_spectrum", "spectral_targets", "known_zeros"]
+  },
+  "provenance": {
+    "retrieved": "2026-08-11",
+    "lmfdb_curve_page": "https://www.lmfdb.org/EllipticCurve/Q/32/a/3/",
+    "lmfdb_curve_api": "https://www.lmfdb.org/api/ec_curvedata/?lmfdb_label=32.a3&_format=json",
+    "lmfdb_class_api": "https://www.lmfdb.org/api/ec_classdata/?conductor=32&_format=json",
+    "lmfdb_localdata_api": "https://www.lmfdb.org/api/ec_localdata/?lmfdb_label=32.a3&_format=json"
+  }
+}

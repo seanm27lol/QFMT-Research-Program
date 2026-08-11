@@ -114,6 +114,23 @@ Output under Lean 4.28.0 and Mathlib v4.28.0:
 'QFMT.finiteChargeFieldGluingEquiv_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QFMT.numericalPoincareTopHom_reduceCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QFMT.finiteChargeFieldGluingEquiv_reduce_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMReduction_discriminant_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMScaledAffinePoints_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMScaledTrace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMLocalCompanionMatrix_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMLocalCompanionMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMLocalCompanionMatrix_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMLocalCompanionMatrix_eulerFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMLocalCompanionOperator_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMLocalCompanionOperator_eq_weylQuantization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMScaledWeylKernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMScaledLocalCompanionOperator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMPointCount_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMPointCount_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMPointCount_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMTrace_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMTrace_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFMT.selectedCMTrace_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 `propext`, `Classical.choice`, and `Quot.sound` are standard Lean

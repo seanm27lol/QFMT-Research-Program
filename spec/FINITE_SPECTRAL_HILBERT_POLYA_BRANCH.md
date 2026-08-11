@@ -6,7 +6,7 @@ This is a parallel research branch. It does not change the finite
 Fourier--Mukai rung decision: Rung 1 remains `RECLASSIFY`, Rung 2 remains
 locked, and no later rung is opened.
 
-The branch now has seven narrow **Lean-verified** claims:
+The branch has seven narrow finite-spectral **Lean-verified** claims:
 
 1. `QFMT-FINEIG-001`: normalized finite Fourier character states are
    nonzero translation eigenstates with the exact positive-exponent
@@ -32,20 +32,31 @@ The branch now has seven narrow **Lean-verified** claims:
    gives a complex-linear equivalence and full endomorphism basis, and makes
    the twisted convolution associative and unital.
 
+It now also has a separate independently arithmetic local pilot:
+
+8. `QFMT-CMARITH-001`: for the frozen equation \(y^2=x^3-x\), exact
+   good-prime point counts define \(a_p\); unit-scaled presentations preserve
+   the count, trace, explicit two-state Weyl coefficients, and synthesized
+   companion operator; the companion matrix has characteristic polynomial
+   \(X^2-a_pX+p\) and determinant form \(1-a_pT+pT^2\).
+
 These theorems establish a finite, exact model of
 
 ```text
-arithmetic-independent kernel
+arbitrary cyclic kernel
         -> convolution operator
         -> Fourier eigenstates/eigenvalues
         -> determinant and trace identities
         -> finite algebraic sewing and closure.
 ```
 
-They do **not** establish the arithmetic word in the first line. The kernels
-in the current theorem are arbitrary functions on `ZMod n`. Consequently a
-kernel can be chosen after seeing any desired finite spectrum. That freedom is
-the principal circularity risk, not evidence for a zeta-zero operator.
+The seven cyclic convolution/Weyl results do **not** establish arithmetic
+provenance: their cyclic kernels remain arbitrary functions on `ZMod n`.
+Consequently such a kernel can be chosen after seeing any desired finite
+spectrum. `QFMT-CMARITH-001` closes that circularity gap only for a distinct
+two-state companion operator whose entries are fixed by equation-derived
+local point counts. It does not turn the arbitrary cyclic convolution family
+into an arithmetic one, and it is not evidence for a zeta-zero operator.
 
 **Speculation:** this finite chain is useful infrastructure for a serious
 Hilbert--Pólya search only if it is followed by an independently arithmetic
@@ -75,6 +86,7 @@ The project proves the following exact statements.
 | Ordered Weyl maps obey \(W_{a,b}W_{c,d}=\chi(-bc)W_{a+c,b+d}\). | **Lean-verified** (`QFMT-WEYLCOCYCLE-001`) | The cocycle sign is frozen; the stronger synthesis result is tracked separately. |
 | The Weyl maps bundle as complex-linear endomorphisms; the linear map from `FiniteCharge n → ℂ` coefficients sends a delta at \(q\) to \(W_q\), and sends the cocycle-twisted convolution to endomorphism composition. | **Lean-verified** (`QFMT-WEYLQUANT-001`) | A finite synthesis/multiplicativity theorem; its separate basis upgrade is `QFMT-WEYLBASIS-001`, while algebra equivalence, CMCM state assignment, circuit, and geometric excision remain unproved. |
 | Matrix-entry Fourier inversion recovers each phase-space coefficient; Weyl synthesis is bijective, its images form a basis of the full endomorphism space, and the twisted convolution is associative and unital. | **Lean-verified** (`QFMT-WEYLBASIS-001`) | A finite complex-linear equivalence only: no bundled algebra equivalence, star-algebra/positivity result, Hilbert-state encoding of the label set, CMCM state assignment, circuit, or geometric excision. |
+| For the selected integral CM equation, exact point counts define the good-prime trace; unit scalings preserve it; the companion matrix has the expected trace, determinant, characteristic polynomial and good local determinant; and its two-state action equals synthesis from four explicit Weyl coefficients. | **Lean-verified** (`QFMT-CMARITH-001`), with a separate **Verified computation** checker for 14 retained good primes | Independently arithmetic finite local pilot only. LMFDB metadata and global normalization are frozen source inputs; there is no cohomological Frobenius/Hecke construction, global Euler product, explicit formula, self-adjoint limit, or zero theorem. |
 
 This is the correct finite analogue of diagonalizing a translation-invariant
 operator. It is not yet a finite approximation to a particular global
@@ -153,16 +165,17 @@ Frobenius operator playing the role available over finite fields.
 ### Lane B: the selected elliptic equation as an arithmetic benchmark
 
 The repository selected \(y^2=x^3-x\) for a complex geometric benchmark.
-Before it can be used arithmetically, a separate source card must select its
-model over a number field, good and bad places, local factors, completed
-\(L\)-function, and normalization.
+The separate source card now freezes its integral model, good/bad-place and
+normalization conventions, and database-backed metadata before operator
+construction.
 
-**Speculation:** after that audit, point counts or certified Frobenius/Hecke
-data can supply independently computed local coefficients. This produces a
-nontrivial motivic \(L\)-function test of the same operator pipeline. It does
-not prove the Riemann hypothesis for the Riemann zeta function, but it can
-expose whether the proposed construction genuinely sees arithmetic rather
-than a fitted spectrum.
+The first local pilot is complete as `QFMT-CMARITH-001`: point counts supply
+independently computed \(a_p\), unit scalings give a presentation-invariance
+theorem, and the companion matrix and its two-state Weyl synthesis have exact
+good-local identities. This does not build the completed motivic
+\(L\)-function or place the operator in the self-adjoint/convolution pipeline.
+It proves no Riemann hypothesis, but it is a falsifiable test that local
+operator entries come from arithmetic rather than a fitted spectrum.
 
 The function-field model is the control case: Grothendieck--Lefschetz traces
 and Deligne's purity theorem show that cohomology and Frobenius really can
@@ -189,11 +202,14 @@ and adjoint conventions, and explicit boundary tests for small moduli.
 
 ### HP-1 -- independently arithmetic kernels
 
-**Status: Speculation.** Select one arithmetic source before defining the
-kernel: the zeta von Mangoldt coefficients, a ray-class/Dirichlet character
-family, or the separately frozen local data of the selected elliptic
-\(L\)-function. Generalize the finite Fourier API to the exact finite abelian
-group required by that source.
+**Status: selected-CM finite local pilot Lean-verified; general gate open.**
+`QFMT-CMARITH-001` selects and freezes its curve before defining the operator,
+derives every companion/Weyl coefficient from exact point counts, proves
+unit-scaling presentation invariance, and forbids zero-ordinate or fitted
+spectrum keys in its independent checker. The broader gate still requires an
+arithmetic convolution family, such as one from zeta von Mangoldt data or a
+ray-class/Dirichlet family, on the finite abelian group appropriate to that
+source.
 
 **Required artifact:** a deterministic certificate or Lean theorem showing
 that every matrix coefficient is computed from the frozen arithmetic input.
@@ -206,9 +222,13 @@ the recovered local coefficients disagree with an independent checker.
 
 ### HP-2 -- local Euler factors from operator data
 
-**Status: Speculation.** Prove that a determinant or trace generating series
-of the independently defined local operator equals each selected local Euler
-factor, including separately audited bad and archimedean places.
+**Status: good-prime selected-CM pilot Lean-verified; full gate open.** The
+ordinary determinant of the equation-derived companion matrix is proved to be
+\(1-a_pT+pT^2\) for every selected good prime. The bad prime and completed
+normalization are frozen and source-audited, but their analytic/global
+assembly is not a Lean theorem. The full gate requires determinant or trace
+data for every selected local factor, with bad and archimedean contributions
+separately justified.
 
 An ordinary finite determinant can serve here when the local factor is
 finite-dimensional. It still cannot be called a global spectral determinant.
@@ -390,13 +410,17 @@ bridge claimed by this branch.
 
 ## Near-term work order
 
-The next useful target is not “approximate the first zeta zeros.” It is:
+The next useful target is not “approximate the first zeta zeros.” After the
+completed selected-CM local pilot, it is:
 
 1. generalize the proved convolution/character theorem from additive
    `ZMod n` to a finite abelian group without duplicating the cyclic proof;
-2. freeze one ray-class, Dirichlet, or selected elliptic local-data source;
-3. construct its kernel solely from certified arithmetic coefficients;
-4. prove the local determinant/Euler-factor and trace-coefficient identities;
+2. extend the selected-CM companion construction across a frozen finite set
+   of good and bad places without calling it a self-adjoint operator;
+3. construct a genuinely arithmetic convolution/Hecke kernel solely from
+   certified coefficients and prove presentation invariance;
+4. prove an all-place Euler assembly and then a genuine explicit-formula
+   theorem with conductor, gamma, pole, and trivial-zero terms;
 5. only then compare an out-of-sample spectral statistic; and
 6. in parallel, use CMCM to prove finite categorical-trace versus matrix-trace
    comparison theorems, while keeping the later analytic trace gate separate.

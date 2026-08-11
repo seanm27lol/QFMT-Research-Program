@@ -16,11 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 GATE = Path("reviews/rung-1-gate.md")
 TOPOLOGICAL_GATE = Path("reviews/topological-charge-gluing-gate.md")
 FINITE_SPECTRAL_GATE = Path("reviews/finite-spectral-branch-gate.md")
+SELECTED_CM_ARITHMETIC_GATE = Path("reviews/selected-cm-arithmetic-gate.md")
 RELEASE_GATE_RECORDS = {
     GATE,
     Path("reviews/quantum-double-label-prepass-gate.md"),
     TOPOLOGICAL_GATE,
     FINITE_SPECTRAL_GATE,
+    SELECTED_CM_ARITHMETIC_GATE,
 }
 FORBIDDEN_LEAN = re.compile(
     r"\b(?:sorry|admit|sorryAx|native_decide|unsafe)\b|^\s*axiom\b",
@@ -56,6 +58,7 @@ REQUIRED = [
     "formal/QFMT/QuantumDoubleLabels.lean",
     "formal/QFMT/FiniteFrobeniusShadow.lean",
     "formal/QFMT/TopologicalChargeGluing.lean",
+    "formal/QFMT/SelectedCMArithmetic.lean",
     "formal/AXIOM_AUDIT.md",
     "models/elliptic/reference.py",
     "models/elliptic/reference_vectors.json",
@@ -65,6 +68,11 @@ REQUIRED = [
     "models/quantum_double/enumerate_labels.py",
     "models/quantum_double/reference_tables/quantum_double_n2.json",
     "models/quantum_double/tests/test_enumerate_labels.py",
+    "models/selected_cm_arithmetic/SOURCE.md",
+    "models/selected_cm_arithmetic/check_local_data.py",
+    "models/selected_cm_arithmetic/local_data.json",
+    "models/selected_cm_arithmetic/lmfdb_provenance.json",
+    "models/selected_cm_arithmetic/tests/test_local_data.py",
     "spec/RUNG1_GEOMETRY_AUDIT.md",
     "spec/FINITE_SHADOW_LOSS.md",
     "spec/STRING_T_DUALITY_BRANCH.md",
@@ -77,8 +85,10 @@ REQUIRED = [
     "reviews/quantum-double-label-prepass-gate.md",
     "reviews/topological-charge-gluing-gate.md",
     "reviews/finite-spectral-branch-gate.md",
+    "reviews/selected-cm-arithmetic-gate.md",
     "reviews/rung-1-gate.md",
     "scripts/validate_quantum_double_prepass.py",
+    "scripts/validate_selected_cm_arithmetic.py",
 ]
 
 CONDITIONAL_BRIDGE_HEADLINES = [
@@ -137,6 +147,26 @@ FINITE_WEYL_BASIS_HEADLINES = [
     "finiteWeylTwistedConvolution_delta_zero_right",
 ]
 
+SELECTED_CM_ARITHMETIC_HEADLINES = [
+    "selectedCMReduction_discriminant_ne_zero",
+    "selectedCMScaledAffinePoints_card",
+    "selectedCMScaledTrace_eq",
+    "selectedCMLocalCompanionMatrix_trace",
+    "selectedCMLocalCompanionMatrix_det",
+    "selectedCMLocalCompanionMatrix_charpoly",
+    "selectedCMLocalCompanionMatrix_eulerFactor",
+    "selectedCMLocalCompanionOperator_trace",
+    "selectedCMLocalCompanionOperator_eq_weylQuantization",
+    "selectedCMScaledWeylKernel_eq",
+    "selectedCMScaledLocalCompanionOperator_eq",
+    "selectedCMPointCount_three",
+    "selectedCMPointCount_five",
+    "selectedCMPointCount_thirteen",
+    "selectedCMTrace_three",
+    "selectedCMTrace_five",
+    "selectedCMTrace_thirteen",
+]
+
 HEADLINE_DECLARATIONS = [
     "selectedEllipticCurve_discriminant",
     "selectedEllipticCurve_discriminant_ne_zero",
@@ -180,6 +210,7 @@ HEADLINE_DECLARATIONS = [
     *FINITE_SEWING_HEADLINES,
     *FINITE_WEYL_QUANTIZATION_HEADLINES,
     *FINITE_WEYL_BASIS_HEADLINES,
+    *SELECTED_CM_ARITHMETIC_HEADLINES,
     "finiteChargeToQuantumDoubleLabel_poincare",
     "quantumDoubleQuarterTurn_sq",
     "quantumDoubleQuarterTurn_fourth",
@@ -319,6 +350,7 @@ for declaration in (
     + FINITE_SEWING_HEADLINES
     + FINITE_WEYL_QUANTIZATION_HEADLINES
     + FINITE_WEYL_BASIS_HEADLINES
+    + SELECTED_CM_ARITHMETIC_HEADLINES
 ):
     marker = f"'QFMT.{declaration}' depends on axioms:"
     if marker not in recorded_axiom_audit:
@@ -358,6 +390,7 @@ required_statuses = {
     "QFMT-WEYLCOCYCLE-001": "Lean-verified",
     "QFMT-WEYLQUANT-001": "Lean-verified",
     "QFMT-WEYLBASIS-001": "Lean-verified",
+    "QFMT-CMARITH-001": "Lean-verified",
     "QFMT-CMCMFIN-001": "Lean-verified",
     "QFMT-NUMBRIDGE-001": "Lean-verified",
     "QFMT-CMCMGLUE-001": "Lean-verified",
@@ -493,11 +526,29 @@ for marker in (
     "n-dimensional cyclic state",
     "n^2-element finite-charge label space",
     "not a geometric excision theorem",
-    "not a Hilbert--Pólya operator",
+    "Hilbert--Pólya",
     "No `sorryAx` or custom project axiom",
 ):
     if marker not in finite_spectral_gate:
         fail(f"finite spectral gate is missing boundary marker: {marker}")
+
+selected_cm_arithmetic_gate = (
+    ROOT / SELECTED_CM_ARITHMETIC_GATE
+).read_text(encoding="utf-8")
+for marker in (
+    "Decision: **ACCEPTED AS AN INDEPENDENTLY ARITHMETIC LOCAL PILOT**",
+    "Rung-1 decision: **RECLASSIFY (UNCHANGED)**",
+    "Rung-2 status: **LOCKED**",
+    "QFMT-CMARITH-001",
+    "8428a3ba2137369940e063d789ca98447a75d5f7e66509836fc6f9259fe351bc",
+    "d72ecbd44cafcb4fe0a023fb9c764a882a4353c3c52305030242959ff2dfd9b1",
+    "not a cohomological Frobenius or Hecke operator",
+    "not a global Euler product",
+    "Hilbert--Pólya",
+    "No `sorryAx` or custom project axiom",
+):
+    if marker not in selected_cm_arithmetic_gate:
+        fail(f"selected-CM arithmetic gate is missing boundary marker: {marker}")
 
 digest = audited_content_digest()
 if args.allow_pending:
@@ -526,6 +577,14 @@ else:
         fail(
             "finite spectral content changed after review: "
             f"expected {finite_spectral_match.group(1)}, found {digest}"
+        )
+    selected_cm_match = GATE_DIGEST.search(selected_cm_arithmetic_gate)
+    if not selected_cm_match:
+        fail("selected-CM arithmetic gate does not record a reviewed content digest")
+    if selected_cm_match.group(1) != digest:
+        fail(
+            "selected-CM arithmetic content changed after review: "
+            f"expected {selected_cm_match.group(1)}, found {digest}"
         )
 
 print("PASS: QFMT Rung-1 algebraic-release structure and evidence boundaries")

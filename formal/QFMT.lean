@@ -18,4 +18,5 @@ import QFMT.FiniteConvolutionSewing
 import QFMT.QuantumDoubleLabels
 import QFMT.FiniteFrobeniusShadow
 import QFMT.TopologicalChargeGluing
+import QFMT.SelectedCMArithmetic
 import QFMT.AxiomAudit

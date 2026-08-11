@@ -2,7 +2,7 @@
 
 Date: 2026-08-08
 
-Reviewed content digest: `sha256:a0fe674a74985c110afe517dcde55250bb481fb168a64f279406cf058585c91f`
+Reviewed content digest: `sha256:a41d18dd5ee3d57fbc2f67d8ef014134f863d7b50fffe33c09106602a36d730b`
 
 The original finite-spectral release was frozen at
 `sha256:34faf5245960361748dc01ad1b22cf29c3964f6e79cb8e0c26a07aab8f6b6053`.
@@ -10,9 +10,16 @@ The finite-sewing extension was frozen at
 `sha256:52ddb137fe68046ade991abf2fccfda04ce4ca1ea29eee2eb754695eb59b3e83`.
 The Weyl-quantization extension was frozen at
 `sha256:3204804cbcc88471f43612be70de8c3b94f0152d3dd00d45e10ff45d52e63b47`
-on 2026-08-09. The digest above freezes the 2026-08-10 Weyl-basis extension
-under the same unchanged CMCM pin
-`7fd53c60217c271436168e42e56bfb594efc0064`.
+on 2026-08-09. The 2026-08-10 Weyl-basis extension was frozen at
+`sha256:a0fe674a74985c110afe517dcde55250bb481fb168a64f279406cf058585c91f`.
+The current digest above is shared with the 2026-08-11 selected-CM release;
+this gate's finite-spectral decision and scope remain unchanged under the same
+CMCM pin `7fd53c60217c271436168e42e56bfb594efc0064`.
+
+The 2026-08-11 `QFMT-CMARITH-001` release is reviewed separately in
+`reviews/selected-cm-arithmetic-gate.md`. It provides an equation-derived
+local companion/Weyl operator; it does not change the arbitrary-kernel scope
+of the cyclic convolution theorems reviewed here.
 
 Decision: **ACCEPTED AS A FINITE SPECTRAL PRECURSOR**
 
@@ -99,10 +106,13 @@ basis-value, associativity, and unit headlines depend only on `propext`,
 
 ## Scientific boundary
 
-This branch proves a finite-dimensional spectral model. It is not a Hilbert--Pólya operator, does not define an arithmetic `L`-function, and does not
-prove that any finite determinant is a zeta or completed `L`-function. A
-future promotion requires a kernel derived independently from arithmetic
-data, a controlled infinite-dimensional limit, operator-domain and
+This branch proves a finite-dimensional spectral model. Its cyclic kernels
+remain arbitrary. It is not a Hilbert--Pólya operator, does not define an
+arithmetic `L`-function, and does not prove that any finite determinant is a
+zeta or completed `L`-function. A future promotion requires a genuinely
+arithmetic convolution/Hecke kernel; the separate selected-CM local companion
+pilot is not such a kernel. Promotion also requires a controlled
+infinite-dimensional limit, operator-domain and
 self-adjointness theorems, an appropriate trace or regularized determinant,
 and an independently proved explicit-formula or completed-`L` identity.
 

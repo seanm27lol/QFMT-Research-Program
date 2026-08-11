@@ -7,7 +7,7 @@ SOURCE_DATE_EPOCH ?= 1784937600
 SOURCE := QFMT_Project_Plan.tex
 PDF := QFMT_Project_Plan.pdf
 
-.PHONY: all toolchain pdf formal axioms python-lock pre-gate spec rung0 rung1-python rung1 topological-charge-gluing quantum-double-label-prepass finite-sewing-prepass weyl-quantization-prepass weyl-basis-prepass clean
+.PHONY: all toolchain pdf formal axioms python-lock pre-gate spec rung0 rung1-python rung1 topological-charge-gluing quantum-double-label-prepass finite-sewing-prepass weyl-quantization-prepass weyl-basis-prepass selected-cm-arithmetic-prepass clean
 
 all: rung1
 
@@ -43,6 +43,8 @@ rung0: toolchain pdf formal axioms python-lock
 rung1-python:
 	$(UV) run --frozen python models/elliptic/reference.py --check models/elliptic/reference_vectors.json
 	$(UV) run --frozen python -m pytest models/elliptic/tests
+	$(UV) run --frozen python models/selected_cm_arithmetic/check_local_data.py --check models/selected_cm_arithmetic/local_data.json
+	$(UV) run --frozen python -m pytest models/selected_cm_arithmetic/tests
 
 rung1: rung0 rung1-python spec
 
@@ -79,6 +81,14 @@ weyl-basis-prepass:
 	cd formal && lake build QFMT.FiniteWeylBasis
 	cd formal && lake env lean QFMT/AxiomAudit.lean
 	$(UV) run --frozen python scripts/validate_rung1.py --allow-pending
+
+selected-cm-arithmetic-prepass:
+	cd formal && lake env lean QFMT/SelectedCMArithmetic.lean
+	cd formal && lake build QFMT.SelectedCMArithmetic
+	cd formal && lake env lean QFMT/AxiomAudit.lean
+	$(UV) run --frozen python models/selected_cm_arithmetic/check_local_data.py --check models/selected_cm_arithmetic/local_data.json
+	$(UV) run --frozen python -m pytest models/selected_cm_arithmetic/tests
+	$(UV) run --frozen python scripts/validate_selected_cm_arithmetic.py --allow-pending
 
 clean:
 	$(TECTONIC) -X clean
