@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "retrieved_date": "2026-08-11",
+  "canonicalization": "UTF-8 JSON with sorted keys and separators (comma, colon)",
+  "retrieval_commands": [
+    "curl -LsS 'https://www.lmfdb.org/api/ec_curvedata/?lmfdb_label=32.a3&_format=json'",
+    "curl -LsS 'https://www.lmfdb.org/api/ec_classdata/?conductor=32&_format=json'",
+    "curl -LsS 'https://www.lmfdb.org/api/ec_localdata/?lmfdb_label=32.a3&_format=json'"
+  ],
+  "api_records": {
+    "curve_data": {
+      "url": "https://www.lmfdb.org/api/ec_curvedata/?lmfdb_label=32.a3&_format=json",
+      "table": "ec_curvedata",
+      "response_timestamp": "2026-08-11T07:41:19.094714",
+      "canonical_subset_sha256": "42532362e33e3d96e902a7f65ccd31d7b5a30364f0831c224e15942a36cfceb1",
+      "canonical_subset": {
+        "Clabel": "32a2",
+        "absD": 64,
+        "ainvs": [0, 0, 0, -1, 0],
+        "bad_primes": [2],
+        "cm": -4,
+        "conductor": 32,
+        "lmfdb_iso": "32.a",
+        "lmfdb_label": "32.a3",
+        "num_bad_primes": 1,
+        "signD": 1
+      }
+    },
+    "class_data": {
+      "url": "https://www.lmfdb.org/api/ec_classdata/?conductor=32&_format=json",
+      "table": "ec_classdata",
+      "response_timestamp": "2026-08-11T07:41:18.971040",
+      "canonical_subset_sha256": "d7e3de1b1697704f2d164732215a7e3daa68b2ef3e7d98515039e6669daf1b48",
+      "canonical_subset": {
+        "aplist": [0, 0, -2, 0, 0, 6, 2, 0, 0, -10, 0, -2, 10, 0, 0, 14, 0, -10, 0, 0, -6, 0, 0, 10, 18],
+        "class_deg": 4,
+        "class_size": 4,
+        "conductor": 32,
+        "lmfdb_iso": "32.a"
+      }
+    },
+    "local_data": {
+      "url": "https://www.lmfdb.org/api/ec_localdata/?lmfdb_label=32.a3&_format=json",
+      "table": "ec_localdata",
+      "response_timestamp": "2026-08-11T07:41:18.971364",
+      "canonical_subset_sha256": "e89d0cf42c3d862c064603ce04ba92650f3c617a81258e84605f72781eaa004f",
+      "canonical_subset": {
+        "conductor": 32,
+        "conductor_valuation": 5,
+        "discriminant_valuation": 6,
+        "kodaira_symbol": 3,
+        "lmfdb_label": "32.a3",
+        "prime": 2,
+        "reduction_type": 0,
+        "root_number": -1,
+        "tamagawa_number": 2
+      }
+    }
+  },
+  "human_page_observations": {
+    "curve_page": {
+      "url": "https://www.lmfdb.org/EllipticCurve/Q/32/a/3/",
+      "observation": "The local-data row at p=2 labels the reduction type additive."
+    },
+    "isogeny_class_page": {
+      "url": "https://www.lmfdb.org/EllipticCurve/Q/32/a/",
+      "bad_l_factor_observation": "prime 2 -> 1",
+      "displayed_good_factors": {
+        "3": "1 + 3T^2",
+        "5": "1 + 2T + 5T^2",
+        "7": "1 + 7T^2",
+        "11": "1 + 11T^2",
+        "13": "1 - 6T + 13T^2"
+      }
+    },
+    "l_function_identity_page": {
+      "url": "https://www.lmfdb.org/L/2/2e5/1.1/c1/0/0",
+      "label": "2-2e5-1.1-c1-0-0",
+      "origin": "Elliptic curve 32.a",
+      "conductor": 32
+    }
+  },
+  "interpretation_boundary": {
+    "reduction_type_code": "The API value reduction_type=0 is retained verbatim; the human curve page independently displays the word additive at p=2.",
+    "bad_local_factor": "The value 1 is displayed on the human isogeny-class page and frozen as the additive-prime local-factor convention; it is not returned by the archived API subsets.",
+    "completed_normalization": "The displayed completed-Lambda formula in SOURCE.md remains a project-frozen convention, not an API-returned formula.",
+    "derived_fixture_fields": "Euler-polynomial coefficients and Weyl numerators in local_data.json are checker-derived outputs, not LMFDB inputs."
+  }
+}
