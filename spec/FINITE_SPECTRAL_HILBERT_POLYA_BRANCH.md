@@ -6,7 +6,7 @@ This is a parallel research branch. It does not change the finite
 Fourier--Mukai rung decision: Rung 1 remains `RECLASSIFY`, Rung 2 remains
 locked, and no later rung is opened.
 
-The branch now has six narrow **Lean-verified** claims:
+The branch now has seven narrow **Lean-verified** claims:
 
 1. `QFMT-FINEIG-001`: normalized finite Fourier character states are
    nonzero translation eigenstates with the exact positive-exponent
@@ -26,7 +26,11 @@ The branch now has six narrow **Lean-verified** claims:
    projective composition law with cocycle `χ(-bc)`; and
 6. `QFMT-WEYLQUANT-001`: the Weyl maps bundle as linear endomorphisms, delta
    phase-space coefficients synthesize their labeled operators, and the
-   cocycle-twisted convolution synthesizes to operator composition.
+   cocycle-twisted convolution synthesizes to operator composition; and
+7. `QFMT-WEYLBASIS-001`: matrix-entry Fourier inversion recovers every
+   phase-space coefficient, so Weyl synthesis is injective and surjective,
+   gives a complex-linear equivalence and full endomorphism basis, and makes
+   the twisted convolution associative and unital.
 
 These theorems establish a finite, exact model of
 
@@ -69,7 +73,8 @@ The project proves the following exact statements.
 | \(\det(zI-C_\kappa)=\prod_k(z-\widehat\kappa(k))\) and, for every \(m\), \(\operatorname{Tr}(C_\kappa^m)=n\kappa^{*m}(0)=\sum_k\widehat\kappa(k)^m\). | **Lean-verified** (`QFMT-FINTRACE-001`) | An ordinary finite determinant and power-trace identity, not a Fredholm or zeta-regularized determinant and not Weil's explicit formula. |
 | Cyclic convolution has the delta kernel as a two-sided unit, is associative, maps to matrix multiplication and continuous-operator composition, and obeys \(\widehat{\kappa*\mu}=\widehat\kappa\,\widehat\mu\); closing the composite gives both \(n(\kappa*\mu)(0)\) and \(\sum_k\widehat\kappa(k)\widehat\mu(k)\). | **Lean-verified** (`QFMT-FINSEW-001`) | Finite algebraic operator sewing only; not CMCM's topological seam pushout, a TQFT state assignment, factorization homology, or geometric excision. |
 | Ordered Weyl maps obey \(W_{a,b}W_{c,d}=\chi(-bc)W_{a+c,b+d}\). | **Lean-verified** (`QFMT-WEYLCOCYCLE-001`) | The cocycle sign is frozen; the stronger synthesis result is tracked separately. |
-| The Weyl maps bundle as complex-linear endomorphisms; the linear map from `FiniteCharge n → ℂ` coefficients sends a delta at \(q\) to \(W_q\), and sends the cocycle-twisted convolution to endomorphism composition. | **Lean-verified** (`QFMT-WEYLQUANT-001`) | A finite synthesis/multiplicativity theorem only: no Weyl basis, independence/spanning, injectivity, surjectivity, algebra equivalence, CMCM state assignment, circuit, or geometric excision. |
+| The Weyl maps bundle as complex-linear endomorphisms; the linear map from `FiniteCharge n → ℂ` coefficients sends a delta at \(q\) to \(W_q\), and sends the cocycle-twisted convolution to endomorphism composition. | **Lean-verified** (`QFMT-WEYLQUANT-001`) | A finite synthesis/multiplicativity theorem; its separate basis upgrade is `QFMT-WEYLBASIS-001`, while algebra equivalence, CMCM state assignment, circuit, and geometric excision remain unproved. |
+| Matrix-entry Fourier inversion recovers each phase-space coefficient; Weyl synthesis is bijective, its images form a basis of the full endomorphism space, and the twisted convolution is associative and unital. | **Lean-verified** (`QFMT-WEYLBASIS-001`) | A finite complex-linear equivalence only: no bundled algebra equivalence, star-algebra/positivity result, Hilbert-state encoding of the label set, CMCM state assignment, circuit, or geometric excision. |
 
 This is the correct finite analogue of diagonalizing a translation-invariant
 operator. It is not yet a finite approximation to a particular global
@@ -81,15 +86,12 @@ The convolution theorems act on the `n`-dimensional cyclic Hilbert state
 `FiniteHilbertState n`, whose coordinates are indexed by `ZMod n`.
 `FiniteCharge n = ZMod n × ZMod n` instead has `n^2` labels for nonzero `n`;
 those pairs index Weyl operators and CMCM's separate diagonal Frobenius
-shadow. Equality of cardinalities between `FiniteCharge n` and a future basis
-of `End(FiniteHilbertState n)` would not itself provide the required linear
-equivalence or multiplication law.
-
-The project now defines the cocycle-twisted convolution, bundles the Weyl maps
-as linear endomorphisms, and proves that finite Weyl synthesis sends twisted
-convolution to composition. The next algebraic gate is a genuine Weyl-basis
-or injectivity/surjectivity theorem; equality of the two finite dimensions is
-not such a proof. None of this supplies a state assignment on CMCM's
+shadow. The project now goes beyond cardinality: matrix-entry coefficient
+recovery proves that the Weyl operators are a basis of
+`End(FiniteHilbertState n)`, and Weyl synthesis is a complex-linear
+equivalence sending twisted convolution to composition. This is not a bundled
+algebra equivalence, and it does not identify `FiniteCharge n` with the
+Hilbert-state coordinate type. None of this supplies a state assignment on CMCM's
 topological gluing carrier. A geometric excision theorem remains a separate,
 later obligation.
 
@@ -175,11 +177,12 @@ numerical check cannot repair a failed earlier provenance gate.
 
 ### HP-0 -- finite spectral algebra
 
-**Status: Lean-verified.** The six claims in this document supply exact
+**Status: Lean-verified.** The seven claims in this document supply exact
 eigenstate, diagonalization, finite continuous-operator eigenvectors,
 self-adjointness under the kernel symmetry, Hermitian-reality, determinant,
-trace-power, algebraic sewing/closure, projective Weyl-cocycle, and finite
-twisted-convolution synthesis identities for the finite cyclic model.
+trace-power, algebraic sewing/closure, projective Weyl-cocycle, finite
+twisted-convolution synthesis, coefficient-recovery, and Weyl-basis
+identities for the finite cyclic model.
 
 **Exit test:** focused/full builds, axiom audit, semantic review of the sign
 and adjoint conventions, and explicit boundary tests for small moduli.

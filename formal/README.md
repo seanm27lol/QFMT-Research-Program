@@ -68,14 +68,18 @@ space without changing either rung decision:
   ordered finite Weyl maps; and
 - `QFMT/FiniteWeylQuantization.lean`: bundled linear Weyl endomorphisms,
   phase-space synthesis, delta synthesis, and the exact theorem sending the
-  cocycle-twisted convolution to endomorphism composition.
+  cocycle-twisted convolution to endomorphism composition; and
+- `QFMT/FiniteWeylBasis.lean`: matrix-entry coefficient recovery, injective
+  and surjective Weyl synthesis, the resulting complex-linear equivalence and
+  full endomorphism basis, and associative/unital twisted convolution.
 
 These are finite-dimensional spectral theorems. They do not define an
 arithmetic `L`-function, construct a Hilbert--Pólya operator, justify an
 infinite-dimensional limit, or identify their determinant with any completed
 zeta function.
-The Weyl synthesis theorem does not prove a Weyl basis, injectivity,
-surjectivity, a quantization equivalence, or geometric/physical semantics.
+The Weyl basis theorem is a finite complex-linear equivalence. It does not
+bundle an algebra equivalence and supplies no geometric or physical
+quantization semantics.
 
 A separate, non-promoting quantum-double label prepass adds
 `QFMT/QuantumDoubleLabels.lean`.  It replaces the first modular coordinate

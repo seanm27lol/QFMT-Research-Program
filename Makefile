@@ -7,7 +7,7 @@ SOURCE_DATE_EPOCH ?= 1784937600
 SOURCE := QFMT_Project_Plan.tex
 PDF := QFMT_Project_Plan.pdf
 
-.PHONY: all toolchain pdf formal axioms python-lock pre-gate spec rung0 rung1-python rung1 topological-charge-gluing quantum-double-label-prepass finite-sewing-prepass weyl-quantization-prepass clean
+.PHONY: all toolchain pdf formal axioms python-lock pre-gate spec rung0 rung1-python rung1 topological-charge-gluing quantum-double-label-prepass finite-sewing-prepass weyl-quantization-prepass weyl-basis-prepass clean
 
 all: rung1
 
@@ -71,6 +71,12 @@ finite-sewing-prepass:
 weyl-quantization-prepass:
 	cd formal && lake env lean QFMT/FiniteWeylQuantization.lean
 	cd formal && lake build QFMT.FiniteWeylQuantization
+	cd formal && lake env lean QFMT/AxiomAudit.lean
+	$(UV) run --frozen python scripts/validate_rung1.py --allow-pending
+
+weyl-basis-prepass:
+	cd formal && lake env lean QFMT/FiniteWeylBasis.lean
+	cd formal && lake build QFMT.FiniteWeylBasis
 	cd formal && lake env lean QFMT/AxiomAudit.lean
 	$(UV) run --frozen python scripts/validate_rung1.py --allow-pending
 

@@ -49,6 +49,7 @@ REQUIRED = [
     "formal/QFMT/FiniteFourierUnitary.lean",
     "formal/QFMT/FiniteWeylSewing.lean",
     "formal/QFMT/FiniteWeylQuantization.lean",
+    "formal/QFMT/FiniteWeylBasis.lean",
     "formal/QFMT/FiniteFourierEigenstates.lean",
     "formal/QFMT/FiniteConvolutionSpectrum.lean",
     "formal/QFMT/FiniteConvolutionSewing.lean",
@@ -121,6 +122,21 @@ FINITE_WEYL_QUANTIZATION_HEADLINES = [
     "finiteWeylQuantization_twistedConvolution",
 ]
 
+FINITE_WEYL_BASIS_HEADLINES = [
+    "finiteWeylQuantization_matrixEntry",
+    "finiteWeylQuantization_coefficientRecovery",
+    "finiteWeylQuantization_injective",
+    "finiteWeylQuantization_finrank_eq",
+    "finiteWeylQuantization_surjective",
+    "finiteWeylQuantizationEquiv",
+    "finiteWeylBasis",
+    "finiteWeylBasis_apply",
+    "finiteWeylTwistedConvolution_assoc",
+    "finiteHilbertWeylLinear_zero_zero",
+    "finiteWeylTwistedConvolution_delta_zero_left",
+    "finiteWeylTwistedConvolution_delta_zero_right",
+]
+
 HEADLINE_DECLARATIONS = [
     "selectedEllipticCurve_discriminant",
     "selectedEllipticCurve_discriminant_ne_zero",
@@ -163,6 +179,7 @@ HEADLINE_DECLARATIONS = [
     *FINITE_SPECTRAL_HEADLINES,
     *FINITE_SEWING_HEADLINES,
     *FINITE_WEYL_QUANTIZATION_HEADLINES,
+    *FINITE_WEYL_BASIS_HEADLINES,
     "finiteChargeToQuantumDoubleLabel_poincare",
     "quantumDoubleQuarterTurn_sq",
     "quantumDoubleQuarterTurn_fourth",
@@ -301,6 +318,7 @@ for declaration in (
     + FINITE_SPECTRAL_HEADLINES
     + FINITE_SEWING_HEADLINES
     + FINITE_WEYL_QUANTIZATION_HEADLINES
+    + FINITE_WEYL_BASIS_HEADLINES
 ):
     marker = f"'QFMT.{declaration}' depends on axioms:"
     if marker not in recorded_axiom_audit:
@@ -339,6 +357,7 @@ required_statuses = {
     "QFMT-FINSEW-001": "Lean-verified",
     "QFMT-WEYLCOCYCLE-001": "Lean-verified",
     "QFMT-WEYLQUANT-001": "Lean-verified",
+    "QFMT-WEYLBASIS-001": "Lean-verified",
     "QFMT-CMCMFIN-001": "Lean-verified",
     "QFMT-NUMBRIDGE-001": "Lean-verified",
     "QFMT-CMCMGLUE-001": "Lean-verified",
@@ -468,7 +487,9 @@ for marker in (
     "QFMT-FINSEW-001",
     "QFMT-WEYLCOCYCLE-001",
     "QFMT-WEYLQUANT-001",
-    "not a Weyl basis or quantization equivalence",
+    "QFMT-WEYLBASIS-001",
+    "finite complex-linear Weyl basis",
+    "not a bundled algebra equivalence",
     "n-dimensional cyclic state",
     "n^2-element finite-charge label space",
     "not a geometric excision theorem",

@@ -173,12 +173,16 @@ ordered Weyl maps satisfy the projective composition law with cocycle
 `χ(-bc)` (`QFMT-WEYLCOCYCLE-001`). They now bundle as linear endomorphisms;
 the linear phase-space synthesis map sends a delta coefficient to its labeled
 Weyl operator and sends the cocycle-twisted convolution to operator composition
-(`QFMT-WEYLQUANT-001`). The current
-`n`-dimensional cyclic state is not the `n^2`-element `FiniteCharge n` label
-space, and no Weyl-basis, injectivity, surjectivity, or quantization-equivalence
-theorem is claimed. These results do not connect operator composition to CMCM's
-topological seam pushout. No geometric state assignment or excision theorem
-is claimed.
+(`QFMT-WEYLQUANT-001`). Matrix-entry coefficient recovery now proves that
+this synthesis map is injective and, by its verified dimension equality,
+surjective. Thus the ordered Weyl maps form a basis of the full endomorphism
+space and synthesis is a complex-linear equivalence
+(`QFMT-WEYLBASIS-001`); twisted convolution is consequently associative and
+unital. The `n`-dimensional cyclic state still is not the `n^2`-element
+`FiniteCharge n` label space itself. No bundled algebra equivalence, physical
+quantization semantics, connection from operator composition to CMCM's
+topological seam pushout, geometric state assignment, or excision theorem is
+claimed.
 
 The phrase **Fully Realized Selected-Case QFMT** is reserved until one
 selected case has all five certificates: mathematical/geometric, quantum

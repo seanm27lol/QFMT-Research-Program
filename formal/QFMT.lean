@@ -11,6 +11,7 @@ import QFMT.FiniteFourier
 import QFMT.FiniteFourierUnitary
 import QFMT.FiniteWeylSewing
 import QFMT.FiniteWeylQuantization
+import QFMT.FiniteWeylBasis
 import QFMT.FiniteFourierEigenstates
 import QFMT.FiniteConvolutionSpectrum
 import QFMT.FiniteConvolutionSewing
